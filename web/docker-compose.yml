@@ -1,0 +1,32 @@
+# Entorno LOCAL: `docker compose up` y la web queda en http://localhost:8000
+services:
+  db:
+    image: mariadb:10.3          # misma versión que en producción
+    environment:
+      MARIADB_DATABASE: motos
+      MARIADB_USER: motos
+      MARIADB_PASSWORD: motos_secret
+      MARIADB_ROOT_PASSWORD: root_local
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/dev/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "33060:3306"
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/dev/Dockerfile
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db                # tiene prioridad sobre .env y .env.testing
+      APP_URL: http://localhost:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    command: ["sh", "/app/docker/dev/entrypoint.sh"]
+
+volumes:
+  db_data:
