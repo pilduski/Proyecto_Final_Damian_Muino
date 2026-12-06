@@ -8,7 +8,9 @@ use App\Models\Reservation;
 use App\Models\User;
 use App\Services\Notifications\MockEmailService;
 use App\Services\Notifications\MockWhatsAppService;
+use App\Models\Payment;
 use App\Services\Payment\MockPaymentService;
+use App\Services\Payment\StripePaymentService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -19,7 +21,7 @@ use Illuminate\Support\Facades\DB;
  *  - Validación de las reglas de la pista (fin de semana, horario, aforo, etc.).
  *  - Cálculo del precio y del importe a pagar.
  *  - Creación / actualización / cancelación de reservas (en transacción).
- *  - Orquestación de los servicios simulados de pago, email y WhatsApp.
+ *  - Orquestación del pago (simulado o Stripe) y de los avisos de email y WhatsApp.
  *
  * Tanto los controladores web como los de la API (y los tests) usan este
  * servicio, de modo que las reglas viven en un único sitio.
@@ -30,7 +32,14 @@ class ReservationService
         private readonly MockPaymentService $paymentService,
         private readonly MockEmailService $emailService,
         private readonly MockWhatsAppService $whatsAppService,
+        private readonly StripePaymentService $stripe,
     ) {}
+
+    /** ¿Se cobra con Stripe (true) o con la pasarela simulada (false)? */
+    public function usesStripe(): bool
+    {
+        return config('motocross.payment_driver') === 'stripe';
+    }
 
     /* ================================================================== */
     /* Precio                                                             */
@@ -71,6 +80,9 @@ class ReservationService
         $date = $data['reservation_date'];
         $time = $data['reservation_time'];
         $motorbikeId = (int) $data['motorbike_id'];
+
+        // Las reservas que no se pagaron a tiempo dejan de ocupar plaza.
+        Reservation::releaseExpiredHolds();
 
         $carbon = Carbon::parse($date);
 
@@ -161,12 +173,75 @@ class ReservationService
                 'payment_status' => 'pending',
                 'payment_amount' => $pricing['payment_amount'],
                 'total_price' => $pricing['total_price'],
+                // Con Stripe la plaza queda bloqueada mientras el piloto paga.
+                'payment_expires_at' => $this->usesStripe()
+                    ? now()->addMinutes((int) config('motocross.payment_hold_minutes', 30))
+                    : null,
             ]);
 
-            $this->processPaymentAndNotifications($reservation);
+            // Con Stripe el pago y los avisos llegan después, por el webhook.
+            if (! $this->usesStripe()) {
+                $this->processPaymentAndNotifications($reservation);
+            }
 
             return $reservation->fresh(['motorbike', 'payment', 'user']);
         });
+    }
+
+    /**
+     * URL de la página de pago de Stripe para una reserva pendiente.
+     * Se llama fuera de la transacción porque habla con Stripe por red.
+     */
+    public function checkoutUrl(Reservation $reservation): string
+    {
+        if (! $reservation->isAwaitingPayment()) {
+            throw new BusinessRuleException('payment_type', 'Esta reserva no está pendiente de pago.');
+        }
+
+        return $this->stripe->createCheckout($reservation);
+    }
+
+    /**
+     * Stripe confirma el pago (webhook o vuelta del piloto a la web).
+     * Es idempotente: si llega dos veces, la segunda no hace nada.
+     */
+    public function confirmStripePayment(Payment $payment, \Stripe\Checkout\Session $session): void
+    {
+        if ($session->payment_status !== 'paid' || $payment->status === 'paid' || $payment->status === 'refunded') {
+            return;
+        }
+
+        DB::transaction(function () use ($payment, $session) {
+            $this->stripe->markPayment($payment, $session, 'paid');
+            $reservation = Reservation::withTrashed()->lockForUpdate()->find($payment->reservation_id);
+
+            // Pagó tarde: la reserva ya se había liberado. Le devolvemos el dinero.
+            if (! $reservation || $reservation->trashed()) {
+                $this->stripe->refund($reservation ?? $payment->reservation()->withTrashed()->first());
+
+                return;
+            }
+
+            $reservation->update(['payment_status' => 'paid', 'payment_expires_at' => null]);
+            $this->sendConfirmations($reservation);
+        });
+    }
+
+    /** La sesión de Stripe caducó sin pagar: si la reserva seguía pendiente, se libera. */
+    public function expireStripePayment(Payment $payment, \Stripe\Checkout\Session $session): void
+    {
+        if ($payment->status !== 'pending') {
+            return;
+        }
+
+        $this->stripe->markPayment($payment, $session, 'expired');
+        $reservation = $payment->reservation;
+
+        $otherOpen = $reservation?->payments()->where('status', 'pending')->exists();
+        if ($reservation && $reservation->payment_status === 'pending' && ! $otherOpen) {
+            $reservation->update(['payment_status' => 'failed']);
+            $reservation->delete();
+        }
     }
 
     /**
@@ -181,6 +256,12 @@ class ReservationService
             $pricing = $this->pricing($data['payment_type']);
             $paymentTypeChanged = $reservation->payment_type !== $data['payment_type'];
 
+            // Con Stripe, una reserva ya cobrada no puede cambiar de importe.
+            if ($paymentTypeChanged && $this->usesStripe() && $reservation->payment_status === 'paid') {
+                throw new BusinessRuleException('payment_type',
+                    'Esta reserva ya está pagada. Para cambiar la forma de pago, cancélala (se te devuelve el dinero) y vuelve a reservar.');
+            }
+
             $reservation->update([
                 'motorbike_id' => $data['motorbike_id'],
                 'reservation_date' => $data['reservation_date'],
@@ -192,7 +273,8 @@ class ReservationService
             ]);
 
             // Si cambió el importe, registramos un nuevo pago simulado.
-            if ($paymentTypeChanged) {
+            // (Con Stripe, el nuevo importe se cobra al pulsar "Pagar".)
+            if ($paymentTypeChanged && ! $this->usesStripe()) {
                 $this->paymentService->charge($reservation, $pricing['payment_amount'], $data['payment_type']);
                 $reservation->update(['payment_status' => 'mock_paid']);
             }
@@ -205,9 +287,23 @@ class ReservationService
      * Cancela (soft delete) una reserva. Mantenemos el histórico de pagos y
      * avisos asociados para poder explicarlo/auditarlo.
      */
-    public function cancel(Reservation $reservation): void
+    public function cancel(Reservation $reservation): bool
     {
+        $refunded = false;
+
+        if ($this->usesStripe()) {
+            if ($reservation->payment_status === 'paid') {
+                // Reembolso automático de lo pagado (señal o total).
+                $refunded = $this->stripe->refund($reservation);
+            } else {
+                // Que no se pueda pagar una reserva ya cancelada.
+                $this->stripe->expireOpenSessions($reservation);
+            }
+        }
+
         $reservation->delete();
+
+        return $refunded;
     }
 
     /* ================================================================== */
@@ -231,6 +327,12 @@ class ReservationService
             'payment_status' => $payment->status, // mock_paid
         ]);
 
+        $this->sendConfirmations($reservation);
+    }
+
+    /** Email + WhatsApp de confirmación (simulados), con su marca en la reserva. */
+    private function sendConfirmations(Reservation $reservation): void
+    {
         // 2) Email simulado.
         $emailLog = $this->emailService->sendReservationConfirmation($reservation);
 

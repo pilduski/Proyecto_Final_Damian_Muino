@@ -31,7 +31,7 @@
                         <td>{{ $r->motorbike?->name ?? '—' }}</td>
                         <td>{{ number_format((float) $r->payment_amount, 2, ',', '.') }} €
                             <span class="badge badge-info">{{ $r->payment_type === 'full' ? 'Total' : '20%' }}</span></td>
-                        <td><span class="badge badge-ok">{{ $r->payment_status }}</span></td>
+                        <td><span class="badge {{ $r->payment_status_badge }}">{{ $r->payment_status_label }}</span></td>
                         <td>
                             <div class="row-actions">
                                 <a href="{{ route('admin.reservas.show', $r) }}" class="btn btn-ghost btn-sm">Ver</a>

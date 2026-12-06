@@ -81,10 +81,15 @@
 
     <div class="panel" style="background:var(--surface)">
         Importe a pagar ahora: <span class="price-tag" id="amount-display">—</span>
-        <div class="help">El pago se simula al guardar. Recibirás email y WhatsApp de confirmación (simulados).</div>
+        @if (config('motocross.payment_driver') === 'stripe')
+            <div class="help">Al guardar irás a la página segura de Stripe para pagar (modo pruebas, no se cobra dinero real).
+                La moto queda reservada {{ config('motocross.payment_hold_minutes') }} minutos mientras pagas.</div>
+        @else
+            <div class="help">El pago se simula al guardar. Recibirás email y WhatsApp de confirmación (simulados).</div>
+        @endif
     </div>
 
-    <button type="submit" class="btn btn-orange">Guardar reserva</button>
+    <button type="submit" class="btn btn-orange">{{ config('motocross.payment_driver') === 'stripe' && ! $r ? 'Reservar y pagar' : 'Guardar reserva' }}</button>
     <a href="{{ route('reservas.index') }}" class="btn btn-ghost">Cancelar</a>
 </form>
 

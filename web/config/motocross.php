@@ -32,6 +32,13 @@ return [
     // Porcentaje de señal cuando el piloto paga solo una parte ("deposit").
     'deposit_percent' => (int) env('RESERVATION_DEPOSIT_PERCENT', 20),
 
+    // Pasarela de pago: "mock" (simulada) o "stripe" (Stripe Checkout, modo pruebas).
+    'payment_driver' => env('PAYMENT_DRIVER', 'mock'),
+
+    // Minutos que una reserva pendiente de pago bloquea su moto y su plaza.
+    // Stripe exige que una sesión de Checkout dure al menos 30 minutos.
+    'payment_hold_minutes' => (int) env('PAYMENT_HOLD_MINUTES', 30),
+
     // Interruptores de los servicios simulados.
     'mock' => [
         'payment' => (bool) env('MOCK_PAYMENT_ENABLED', true),

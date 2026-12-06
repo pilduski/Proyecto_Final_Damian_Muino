@@ -8,6 +8,16 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /** @mixin \App\Models\Reservation */
 class ReservationResource extends JsonResource
 {
+    /** URL de pago de Stripe, solo al crear la reserva. */
+    private ?string $checkoutUrl = null;
+
+    public function withCheckoutUrl(string $url): static
+    {
+        $this->checkoutUrl = $url;
+
+        return $this;
+    }
+
     public function toArray(Request $request): array
     {
         return [
@@ -17,6 +27,8 @@ class ReservationResource extends JsonResource
             'comments' => $this->comments,
             'payment_type' => $this->payment_type,
             'payment_status' => $this->payment_status,
+            'payment_expires_at' => $this->payment_expires_at?->toIso8601String(),
+            'checkout_url' => $this->when($this->checkoutUrl !== null, $this->checkoutUrl),
             'payment_amount' => number_format((float) $this->payment_amount, 2, '.', ''),
             'total_price' => number_format((float) $this->total_price, 2, '.', ''),
             'confirmation_email_sent' => (bool) $this->confirmation_email_sent,

@@ -48,12 +48,40 @@ class ReservationController extends Controller
     public function store(StoreReservationRequest $request): JsonResponse
     {
         $reservation = $this->reservations->create($request->user(), $request->validated());
+        $resource = new ReservationResource($reservation);
 
-        return $this->ok(
-            new ReservationResource($reservation),
-            'Reserva creada correctamente',
-            201,
-        );
+        if ($this->reservations->usesStripe()) {
+            try {
+                $resource->withCheckoutUrl($this->reservations->checkoutUrl($reservation));
+            } catch (\Stripe\Exception\ApiErrorException $e) {
+                // La reserva queda pendiente; la app puede pedir la URL otra vez con /checkout.
+                report($e);
+            }
+
+            return $this->ok($resource, 'Reserva creada. Completa el pago para confirmarla.', 201);
+        }
+
+        return $this->ok($resource, 'Reserva creada correctamente', 201);
+    }
+
+    /** POST /api/reservations/{reservation}/checkout → URL de pago de Stripe. */
+    public function checkout(Request $request, Reservation $reservation): JsonResponse
+    {
+        $this->authorize('update', $reservation);
+
+        if (! $this->reservations->usesStripe()) {
+            return $this->fail('El pago con Stripe no está activado.', null, 409);
+        }
+
+        try {
+            $url = $this->reservations->checkoutUrl($reservation);
+        } catch (\Stripe\Exception\ApiErrorException $e) {
+            report($e);
+
+            return $this->fail('No se ha podido abrir la página de pago. Inténtalo de nuevo.', null, 502);
+        }
+
+        return $this->ok(['checkout_url' => $url, 'payment_expires_at' => $reservation->fresh()->payment_expires_at?->toIso8601String()]);
     }
 
     /** PUT/PATCH /api/reservations/{reservation} */
@@ -71,8 +99,8 @@ class ReservationController extends Controller
     {
         $this->authorize('delete', $reservation);
 
-        $this->reservations->cancel($reservation);
+        $refunded = $this->reservations->cancel($reservation);
 
-        return $this->ok(null, 'Reserva eliminada');
+        return $this->ok(['refunded' => $refunded], $refunded ? 'Reserva eliminada y pago reembolsado' : 'Reserva eliminada');
     }
 }

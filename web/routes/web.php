@@ -41,6 +41,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/reservas/disponibilidad', [ReservationController::class, 'availability'])
         ->name('reservas.disponibilidad');
 
+    // Pago con Stripe Checkout: ir a pagar, volver tras pagar o tras cancelar el pago.
+    Route::get('/reservas/pago/completado', [ReservationController::class, 'paymentCompleted'])
+        ->name('reservas.pago.completado');
+    Route::get('/reservas/{reserva}/pagar', [ReservationController::class, 'pay'])
+        ->name('reservas.pagar');
+    Route::get('/reservas/{reserva}/pago-cancelado', [ReservationController::class, 'paymentCancelled'])
+        ->name('reservas.pago.cancelado');
+
     // /reservas, /reservas/crear, /reservas/{reserva}/editar ...
     Route::resource('reservas', ReservationController::class)
         ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])

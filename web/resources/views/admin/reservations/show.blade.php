@@ -20,7 +20,7 @@
             <p><strong>Total tanda:</strong> {{ number_format((float) $reservation->total_price, 2, ',', '.') }} €</p>
             <p><strong>Pagado:</strong> {{ number_format((float) $reservation->payment_amount, 2, ',', '.') }} €
                 ({{ $reservation->payment_type === 'full' ? 'pago total' : 'señal 20%' }})</p>
-            <p><strong>Estado del pago:</strong> <span class="badge badge-ok">{{ $reservation->payment_status }}</span></p>
+            <p><strong>Estado del pago:</strong> <span class="badge {{ $reservation->payment_status_badge }}">{{ $reservation->payment_status_label }}</span></p>
         </div>
 
         <div class="panel">

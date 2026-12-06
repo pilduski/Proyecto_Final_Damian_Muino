@@ -31,7 +31,10 @@
                             <td>
                                 {{ number_format((float) $r->payment_amount, 2, ',', '.') }} €<br>
                                 <span class="badge badge-info">{{ $r->payment_type === 'full' ? 'Total' : 'Señal 20%' }}</span>
-                                <span class="badge badge-ok">{{ $r->payment_status }}</span>
+                                <span class="badge {{ $r->payment_status_badge }}">{{ $r->payment_status_label }}</span>
+                                @if ($r->isAwaitingPayment())
+                                    <div class="help">Reservada hasta las {{ $r->payment_expires_at->format('H:i') }}</div>
+                                @endif
                             </td>
                             <td>
                                 <span title="Email" class="badge {{ $r->confirmation_email_sent ? 'badge-ok' : 'badge-broken' }}">✉️</span>
@@ -39,9 +42,12 @@
                             </td>
                             <td>
                                 <div class="row-actions">
+                                    @if ($r->isAwaitingPayment())
+                                        <a href="{{ route('reservas.pagar', $r) }}" class="btn btn-orange btn-sm">Pagar ahora</a>
+                                    @endif
                                     <a href="{{ route('reservas.edit', $r) }}" class="btn btn-ghost btn-sm">Editar</a>
                                     <form method="POST" action="{{ route('reservas.destroy', $r) }}"
-                                          onsubmit="return confirm('¿Seguro que quieres cancelar esta reserva?')">
+                                          onsubmit="return confirm('{{ $r->payment_status === 'paid' ? '¿Seguro que quieres cancelar esta reserva? Se te devolverá lo pagado.' : '¿Seguro que quieres cancelar esta reserva?' }}')">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="btn btn-danger btn-sm">Cancelar</button>
                                     </form>

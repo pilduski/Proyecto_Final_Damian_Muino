@@ -21,3 +21,11 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+
+# Ficheros generados por Laravel
+/bootstrap/cache/*.php
+/storage/framework/cache/data/
+/storage/framework/sessions/*
+/storage/framework/views/*
+!/storage/framework/**/.gitignore
+/storage/logs/*
