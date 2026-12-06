@@ -1,0 +1,309 @@
+/* ============================================================
+   "Motos para disfrutar" — estilos propios
+   Paleta KTM: negro asfalto, naranja vivo y amarillo señal.
+   Diseño limpio, agresivo y responsive sin frameworks.
+   ============================================================ */
+
+:root {
+    --bg: #1A1A1A;            /* fondo principal (negro asfalto) */
+    --surface: #2A2A2A;       /* cards y paneles */
+    --surface-2: #1F1F1F;     /* navbar / footer */
+    --line: #3A3A3A;          /* bordes sutiles */
+    --orange: #FF6F00;        /* naranja KTM (acento principal) */
+    --orange-strong: #E55A00; /* hover del naranja */
+    --yellow: #FFD600;        /* amarillo señal (acento secundario) */
+    --text: #FFFFFF;          /* texto principal */
+    --text-dim: #C0C0C0;      /* texto secundario */
+    --muted: #888888;          /* texto auxiliar */
+    --danger: #E40521;        /* rojo de errores y "averiada" */
+    --danger-bg: #3a1216;     /* fondo de alertas de error */
+    --ok: #84FF00;            /* verde lima (operativa) */
+    --ok-bg: #1f2a14;         /* fondo de alertas OK */
+    --radius: 8px;            /* esquinas suaves pero no muy redondas */
+    --shadow: 0 4px 14px rgba(0,0,0,.55);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+}
+
+a { color: var(--orange); text-decoration: none; }
+a:hover { color: var(--yellow); text-decoration: underline; }
+
+.container { width: min(1100px, 92%); margin: 0 auto; }
+
+/* --- Navegación --- */
+.navbar {
+    background: var(--surface-2);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    border-bottom: 3px solid var(--orange);
+}
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .8rem 0;
+}
+.brand {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.brand:hover { text-decoration: none; color: var(--orange); }
+.nav-links { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; }
+.nav-links a, .nav-links form button {
+    color: var(--text);
+    padding: .4rem .7rem;
+    border-radius: var(--radius);
+    font-size: .95rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+.nav-links a:hover, .nav-links form button:hover { background: rgba(255,111,0,.15); color: var(--orange); text-decoration: none; }
+.nav-user { color: var(--orange); font-size: .9rem; padding: .4rem .5rem; font-weight: 600; }
+.btn-link { color: var(--text); }
+
+/* --- Botones --- */
+.btn {
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    font-size: .95rem;
+    padding: .55rem 1.1rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    transition: background .15s ease, transform .05s ease;
+    font-family: inherit;
+}
+.btn:hover { background: var(--line); text-decoration: none; color: var(--text); }
+.btn:active { transform: translateY(1px); }
+.btn-orange { background: var(--orange); color: #fff; }
+.btn-orange:hover { background: var(--orange-strong); color: #fff; }
+.btn-green { background: var(--orange); color: #fff; } /* alias para compatibilidad */
+.btn-green:hover { background: var(--orange-strong); color: #fff; }
+.btn-ghost { background: transparent; color: var(--orange); border: 1px solid var(--orange); }
+.btn-ghost:hover { background: rgba(255,111,0,.12); color: var(--orange); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #a8050f; color: #fff; }
+.btn-sm { padding: .3rem .75rem; font-size: .78rem; }
+
+/* --- Hero --- */
+.hero {
+    background:
+        linear-gradient(135deg, rgba(255,111,0,.45) 0%, rgba(26,26,26,.78) 60%, rgba(26,26,26,.92) 100%),
+        radial-gradient(circle at 80% 25%, rgba(255,214,0,.18), transparent 55%),
+        url('/images/og-motos.jpg') center/cover no-repeat;
+    color: var(--text);
+    padding: 6rem 0;
+    text-align: center;
+    border-bottom: 4px solid var(--orange);
+    text-shadow: 0 2px 12px rgba(0,0,0,.6);
+}
+.hero h1 { font-size: 2.8rem; margin: 0 0 .5rem; text-transform: uppercase; letter-spacing: .03em; }
+.hero p { font-size: 1.2rem; max-width: 640px; margin: 0 auto 1.5rem; color: var(--text-dim); }
+
+/* --- Secciones / tarjetas --- */
+.section { padding: 3rem 0; }
+.section h2, h2 { color: var(--orange); margin-top: 0; text-transform: uppercase; letter-spacing: .02em; }
+.grid { display: grid; gap: 1.2rem; }
+.grid-3 { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform .15s ease, border-color .15s ease;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--orange); }
+.card .card-body { padding: 1rem 1.2rem; }
+.card h3 { margin: 0 0 .3rem; color: var(--text); font-size: 1.1rem; }
+.card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.card .muted { color: var(--text-dim); font-size: .9rem; }
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Badges --- */
+.badge {
+    display: inline-block;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.badge-ok       { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+.badge-broken   { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+.badge-sick     { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); } /* alias por compatibilidad */
+.badge-info     { background: rgba(255,111,0,.15); color: var(--orange); border: 1px solid var(--orange); }
+
+/* --- Formularios --- */
+.form-group { margin-bottom: 1rem; }
+label { display: block; font-weight: 700; margin-bottom: .3rem; color: var(--text); font-size: .95rem; }
+input, select, textarea {
+    width: 100%;
+    padding: .55rem .7rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+}
+input::placeholder, textarea::placeholder { color: var(--muted); }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--orange); border-color: var(--orange); }
+.help { font-size: .85rem; color: var(--text-dim); margin-top: .25rem; }
+.error-text { color: var(--danger); font-size: .85rem; margin-top: .25rem; }
+.field-error input, .field-error select, .field-error textarea { border-color: var(--danger); }
+
+/* --- Alertas --- */
+.alert { padding: .9rem 1.1rem; border-radius: var(--radius); margin-bottom: 1.2rem; }
+.alert-success { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+.alert-error { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+.alert ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+
+/* --- Tablas --- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { padding: .65rem .8rem; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: var(--surface-2); color: var(--orange); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+tbody tr:hover { background: rgba(255,111,0,.06); }
+
+/* --- Utilidades --- */
+.page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.page-head h1 { margin: 0; color: var(--text); text-transform: uppercase; letter-spacing: .02em; }
+.row-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+.text-muted { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mt-1 { margin-top: .5rem; } .mt-2 { margin-top: 1rem; } .mb-2 { margin-bottom: 1rem; }
+.price-tag { font-size: 1.8rem; font-weight: 800; color: var(--orange); }
+.stat { text-align: center; }
+.stat .num { font-size: 2.4rem; font-weight: 800; color: var(--orange); }
+.stat .label { color: var(--text-dim); font-size: .9rem; text-transform: uppercase; letter-spacing: .04em; }
+.empty { text-align: center; color: var(--text-dim); padding: 2rem; }
+.filter-row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.filter-row .input, .filter-row input, .filter-row select { flex: 1 1 180px; min-width: 0; }
+
+/* --- Sección "Descarga nuestra app" --- */
+.app-promo {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--orange);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+}
+.app-promo h2 { margin: .5rem 0 .6rem; color: var(--orange); }
+.app-promo__badge {
+    display: inline-block;
+    background: var(--orange); color: #fff;
+    font-size: .75rem; font-weight: 800; letter-spacing: .08em;
+    padding: .25rem .7rem; border-radius: 999px;
+    text-transform: uppercase;
+}
+.app-features { list-style: none; padding: 0; margin: 1rem 0 1.5rem; color: var(--text-dim); }
+.app-features li { padding: .25rem 0 .25rem 1.8rem; position: relative; }
+.app-features li::before { content: "▶"; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
+
+.store-badges { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; }
+.btn-store {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: #000; color: #fff;
+    padding: .5rem 1rem; border-radius: var(--radius);
+    border: 1px solid var(--line);
+}
+.btn-store:hover { background: var(--surface-2); color: #fff; text-decoration: none; border-color: var(--orange); }
+.btn-store__icon {
+    font-size: 1.1rem; width: 1.9rem; height: 1.9rem;
+    display: grid; place-items: center; border-radius: 50%;
+    background: rgba(255,111,0,.18); color: var(--orange);
+}
+.btn-store__text { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+.btn-store__text small { font-size: .65rem; opacity: .85; }
+.btn-store__text strong { font-size: 1.02rem; }
+
+/* Mockup de móvil dibujado con CSS */
+.app-promo__phone { display: flex; justify-content: center; }
+.phone {
+    position: relative; width: 230px; height: 460px;
+    background: #000; border-radius: 34px; padding: 12px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.65);
+    border: 2px solid var(--line);
+}
+.phone__notch {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 90px; height: 16px; background: #000; border-radius: 0 0 12px 12px; z-index: 2;
+}
+.phone__screen {
+    height: 100%; background: var(--bg); border-radius: 24px; overflow: hidden;
+    display: flex; flex-direction: column; gap: .55rem; padding: 1.2rem .9rem; position: relative;
+}
+.phone__appbar {
+    background: var(--orange); color: #fff;
+    margin: -1.2rem -.9rem .4rem; padding: 1.5rem .9rem .7rem;
+    font-weight: 800; font-size: .95rem;
+    text-transform: uppercase; letter-spacing: .02em;
+}
+.phone__card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: .55rem .7rem; display: flex; flex-direction: column; gap: .12rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,.5);
+}
+.phone__card strong { color: var(--text); font-size: .82rem; }
+.phone__card span { color: var(--text-dim); font-size: .76rem; }
+.phone__card em { color: var(--orange); font-style: normal; font-weight: 700; }
+.phone__card--ghost { opacity: .5; }
+.phone__fab {
+    position: absolute; right: 1rem; bottom: 1rem;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--orange); color: #fff;
+    display: grid; place-items: center; font-size: 1.7rem; line-height: 1;
+    box-shadow: 0 4px 10px rgba(255,111,0,.5);
+}
+@media (max-width: 700px) {
+    .app-promo { grid-template-columns: 1fr; text-align: center; padding: 1.8rem; }
+    .app-features { display: inline-block; text-align: left; }
+    .store-badges { justify-content: center; }
+}
+
+/* --- Footer --- */
+.footer { background: var(--surface-2); color: var(--text-dim); padding: 2rem 0; margin-top: 3rem; border-top: 3px solid var(--orange); }
+.footer a { color: var(--orange); }
+
+@media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .navbar .container { flex-direction: column; align-items: flex-start; }
+}

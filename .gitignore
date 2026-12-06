@@ -1,0 +1,14 @@
+# Claves y secretos: nunca al repositorio
+*.env
+.env.*
+!web/.env.example
+!web/.env.testing
+Apikey*.txt
+*.key
+*.pem
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
