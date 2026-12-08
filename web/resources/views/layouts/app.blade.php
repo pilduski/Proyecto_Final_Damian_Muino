@@ -102,6 +102,9 @@
             <span class="text-muted">Proyecto académico. Pagos, emails y WhatsApp simulados.</span>
         </div>
     </footer>
+    @if (\App\Services\Chatbot\ChatbotService::isAvailable())
+        @include('partials.chatbot')
+    @endif
     @stack('scripts')
 </body>
 </html>

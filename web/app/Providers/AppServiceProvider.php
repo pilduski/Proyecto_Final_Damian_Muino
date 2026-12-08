@@ -2,6 +2,11 @@
 
 namespace App\Providers;
 
+use App\Services\Chatbot\AnthropicChatModel;
+use App\Services\Chatbot\ChatModel;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -10,13 +15,27 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // El asistente usa Claude Haiku; los tests lo sustituyen por un modelo falso.
+        $this->app->bind(ChatModel::class, AnthropicChatModel::class);
     }
 
     public function boot(): void
     {
         // URLs de los resource controllers en español:
         //   /reservas/crear  y  /reservas/{reserva}/editar
+        // Límite del asistente por visitante: mensajes por minuto y por día.
+        RateLimiter::for('chatbot', function (Request $request) {
+            $tooMany = fn () => response()->json([
+                'reply' => 'Has enviado muchos mensajes seguidos. Espera un poco antes de volver a preguntar.',
+                'status' => 'rate_limited',
+            ], 429);
+
+            return [
+                Limit::perMinute((int) config('chatbot.per_minute', 6))->by('min:'.$request->ip())->response($tooMany),
+                Limit::perDay((int) config('chatbot.per_day', 40))->by('day:'.$request->ip())->response($tooMany),
+            ];
+        });
+
         Route::resourceVerbs([
             'create' => 'crear',
             'edit' => 'editar',

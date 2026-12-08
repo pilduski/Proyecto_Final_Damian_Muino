@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ReservationController;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +23,12 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/servicios', [HomeController::class, 'servicios'])->name('servicios');
 Route::get('/ubicacion', [HomeController::class, 'ubicacion'])->name('ubicacion');
 Route::get('/contacto', [HomeController::class, 'contacto'])->name('contacto');
+
+// --- Asistente virtual (Claude Haiku), con límite de uso por visitante ---
+Route::middleware('throttle:chatbot')->group(function () {
+    Route::post('/asistente/mensaje', [ChatbotController::class, 'message'])->name('chatbot.message');
+    Route::post('/asistente/reiniciar', [ChatbotController::class, 'reset'])->name('chatbot.reset');
+});
 
 // --- Autenticación (invitados) ---
 Route::middleware('guest')->group(function () {
