@@ -40,6 +40,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏍️</text></svg>">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @stack('head')
 </head>
 <body>
     <nav class="navbar">
@@ -101,5 +102,6 @@
             <span class="text-muted">Proyecto académico. Pagos, emails y WhatsApp simulados.</span>
         </div>
     </footer>
+    @stack('scripts')
 </body>
 </html>

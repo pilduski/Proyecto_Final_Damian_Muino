@@ -32,6 +32,27 @@ return [
     // Porcentaje de señal cuando el piloto paga solo una parte ("deposit").
     'deposit_percent' => (int) env('RESERVATION_DEPOSIT_PERCENT', 20),
 
+    // Pistas públicas de motocross que se muestran en el mapa de "Ubicación".
+    // Coordenadas y horarios según sus fichas en mxcircuit.es (consultadas en diciembre de 2026).
+    'public_tracks' => [
+        [
+            'name' => 'Cártama MX Park',
+            'town' => 'Cártama (Málaga)',
+            'lat' => 36.732739,
+            'lng' => -4.657111,
+            'hours' => 'Sábados y domingos, 9:00–14:00',
+            'info' => 'https://mxcircuit.es/en/tracks/cartama-mx-park',
+        ],
+        [
+            'name' => 'MX Los Valles',
+            'town' => 'Alozaina (Málaga)',
+            'lat' => 36.724376,
+            'lng' => -4.862637,
+            'hours' => 'Todos los días, 9:00–14:00',
+            'info' => 'https://mxcircuit.es/en/tracks/mx-los-valles-alozaina',
+        ],
+    ],
+
     // Interruptores de los servicios simulados.
     'mock' => [
         'payment' => (bool) env('MOCK_PAYMENT_ENABLED', true),

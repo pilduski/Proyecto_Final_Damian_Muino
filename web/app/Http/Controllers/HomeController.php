@@ -30,7 +30,7 @@ class HomeController extends Controller
 
     public function ubicacion(): View
     {
-        return view('public.ubicacion');
+        return view('public.ubicacion', ['tracks' => config('motocross.public_tracks', [])]);
     }
 
     public function contacto(): View
