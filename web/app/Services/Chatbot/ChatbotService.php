@@ -33,7 +33,7 @@ class ChatbotService
 
     public const MSG_BUSY = 'Ahora mismo no puedo responder. Inténtalo de nuevo en unos minutos.';
 
-    public const MSG_LIMIT_TODAY = 'El asistente ha llegado a su límite de hoy. Puedes escribirnos a info@motos.exileware.com.';
+    public const MSG_LIMIT_TODAY = 'El asistente ha llegado a su límite de hoy. Puedes escribirnos a reservas@exileware.com.';
 
     public function __construct(
         private readonly ChatModel $model,
@@ -107,7 +107,7 @@ class ChatbotService
             return $this->result(self::MSG_BLOCKED, 'leak_blocked', $clientId, $reply);
         }
         if ($answer === '') {
-            $answer = 'No tengo una respuesta para eso. Prueba a preguntarlo de otra forma o escríbenos a info@motos.exileware.com.';
+            $answer = 'No tengo una respuesta para eso. Prueba a preguntarlo de otra forma o escríbenos a reservas@exileware.com.';
         }
         if ($reply->stopReason === 'max_tokens') {
             $answer = rtrim($answer, '.…').'…';
@@ -131,6 +131,7 @@ class ChatbotService
      */
     public function systemPrompt(): string
     {
+        $contact = (string) config('motocross.contact_email');
         $price = number_format((float) config('motocross.price'), 2, ',', '.');
         $depositPercent = (int) config('motocross.deposit_percent');
         $deposit = number_format((float) config('motocross.price') * $depositPercent / 100, 2, ',', '.');
@@ -151,10 +152,10 @@ class ChatbotService
         - Solo sábados y domingos. Turnos: {$slots}. Máximo {$maxPerSlot} pilotos por turno.
         - Se puede reservar con un máximo de {$advance} días de antelación. Cada moto solo puede estar una vez en cada turno, y las motos en reparación no se pueden reservar.
         - Cómo reservar: crear una cuenta en la web (Registrarse), entrar y en "Mis reservas" pulsar "Nueva reserva"; elegir día, turno, moto y forma de pago. Las reservas se pueden editar o cancelar desde "Mis reservas".
-        - Tras reservar se envía una confirmación por email.
-        - Esta web es un proyecto académico: los pagos y los emails son simulados y no se cobra dinero real. Menciónalo solo si preguntan por pagos o cobros.
-        - Contacto: email info@motos.exileware.com, teléfono 600 000 000.
-        - Motos para disfrutar tiene su propia pista de motocross, pero su dirección no está publicada en la web: si la preguntan, di exactamente eso y que escriban a info@motos.exileware.com.
+        - Tras reservar se envía una confirmación por email. También se puede escribir desde el formulario de la página Contacto.
+        - Esta web es un proyecto académico: los pagos son simulados y no se cobra dinero real. Menciónalo solo si preguntan por pagos o cobros.
+        - Contacto: email {$contact}, teléfono 600 000 000.
+        - Motos para disfrutar tiene su propia pista de motocross, pero su dirección no está publicada en la web: si la preguntan, di exactamente eso y que escriban a {$contact}.
         - Datos que NO tenemos (si preguntan, di que no tienes esa información y remite al email): alquiler o préstamo de equipación, edad mínima, carné o licencia necesarios, seguros, bonos, descuentos y regalos.
         - En la página "Ubicación" hay un mapa con pistas públicas de motocross de la provincia de Málaga, como información para pilotos. Son de otros negocios y no tenemos ninguna relación con ellas: no digas que rodamos allí.
         {$tracks}

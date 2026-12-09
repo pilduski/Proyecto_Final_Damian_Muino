@@ -99,7 +99,7 @@
     <footer class="footer">
         <div class="container">
             <strong>Motos para disfrutar</strong> — Pista de motocross · Tandas los fines de semana.<br>
-            <span class="text-muted">Proyecto académico. Pagos y emails simulados.</span>
+            <span class="text-muted">Proyecto académico. Los pagos son simulados.</span>
         </div>
     </footer>
     @if (\App\Services\Chatbot\ChatbotService::isAvailable())

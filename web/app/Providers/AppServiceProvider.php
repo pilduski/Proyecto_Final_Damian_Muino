@@ -39,6 +39,12 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
 
+        // Formulario de contacto: evita que se use para mandar correo masivo.
+        RateLimiter::for('contacto', fn (Request $request) => [
+            Limit::perMinute(3)->by('min:'.$request->ip()),
+            Limit::perDay(10)->by('day:'.$request->ip()),
+        ]);
+
         Route::resourceVerbs([
             'create' => 'crear',
             'edit' => 'editar',

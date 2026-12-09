@@ -35,10 +35,10 @@
                 <p class="text-muted">Sin pagos registrados.</p>
             @endforelse
 
-            <h2 class="mt-2">Avisos simulados</h2>
+            <h2 class="mt-2">Avisos enviados</h2>
             @forelse ($reservation->notificationLogs as $n)
                 <p class="mb-2">
-                    <span class="badge {{ $n->status === 'mock_sent' ? 'badge-ok' : 'badge-broken' }}">
+                    <span class="badge {{ in_array($n->status, ['sent', 'mock_sent']) ? 'badge-ok' : 'badge-broken' }}">
                         ✉️ Email · {{ $n->status }}
                     </span><br>
                     <span class="text-muted">A: {{ $n->recipient }}</span>

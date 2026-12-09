@@ -6,7 +6,7 @@ use App\Exceptions\BusinessRuleException;
 use App\Models\Motorbike;
 use App\Models\Reservation;
 use App\Models\User;
-use App\Services\Notifications\MockEmailService;
+use App\Services\Notifications\EmailService;
 use App\Models\Payment;
 use App\Services\Payment\MockPaymentService;
 use App\Services\Payment\StripePaymentService;
@@ -29,7 +29,7 @@ class ReservationService
 {
     public function __construct(
         private readonly MockPaymentService $paymentService,
-        private readonly MockEmailService $emailService,
+        private readonly EmailService $emailService,
         private readonly StripePaymentService $stripe,
     ) {}
 
@@ -309,7 +309,7 @@ class ReservationService
     /* ================================================================== */
 
     /**
-     * Simula el cobro y envía el email de confirmación, dejando
+     * Simula el cobro y envía el email de confirmación (real), dejando
      * registro en BD (payments y notification_logs).
      */
     private function processPaymentAndNotifications(Reservation $reservation): void
@@ -328,13 +328,13 @@ class ReservationService
         $this->sendConfirmations($reservation);
     }
 
-    /** Email de confirmación (simulado), con su marca en la reserva. */
+    /** Email de confirmación, con su marca en la reserva. */
     private function sendConfirmations(Reservation $reservation): void
     {
         $emailLog = $this->emailService->sendReservationConfirmation($reservation);
 
         $reservation->update([
-            'confirmation_email_sent' => $emailLog->status === 'mock_sent',
+            'confirmation_email_sent' => $emailLog->status === 'sent',
         ]);
     }
 }

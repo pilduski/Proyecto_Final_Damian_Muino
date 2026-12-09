@@ -23,6 +23,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/servicios', [HomeController::class, 'servicios'])->name('servicios');
 Route::get('/ubicacion', [HomeController::class, 'ubicacion'])->name('ubicacion');
 Route::get('/contacto', [HomeController::class, 'contacto'])->name('contacto');
+Route::post('/contacto', [HomeController::class, 'contactoEnviar'])
+    ->middleware('throttle:contacto')->name('contacto.enviar');
 
 // --- Asistente virtual (Claude Haiku), con límite de uso por visitante ---
 Route::middleware('throttle:chatbot')->group(function () {

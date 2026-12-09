@@ -46,6 +46,9 @@ return [
             'username' => env('MAIL_USERNAME'),
             'password' => env('MAIL_PASSWORD'),
             'timeout' => null,
+            // Con el Postfix del propio servidor (127.0.0.1) la conexión no sale de la
+            // máquina: MAIL_AUTO_TLS=false evita el STARTTLS con un certificado de otro nombre.
+            'auto_tls' => env('MAIL_AUTO_TLS'),
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url(env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 

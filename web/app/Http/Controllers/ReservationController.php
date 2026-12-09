@@ -80,7 +80,7 @@ class ReservationController extends Controller
         }
 
         return redirect()->route('reservas.index')->with('status', $payment->fresh()->status === 'paid'
-            ? 'Pago recibido. Tu reserva está confirmada y te hemos enviado el email de confirmación (simulado).'
+            ? 'Pago recibido. Tu reserva está confirmada y te hemos enviado el email de confirmación.'
             : 'Estamos confirmando tu pago con Stripe. En unos segundos verás la reserva como pagada.');
     }
 
@@ -181,7 +181,7 @@ class ReservationController extends Controller
     private function confirmationMessage(Reservation $reservation): string
     {
         return sprintf(
-            'Reserva creada. Pago simulado de %.2f €%s. Se ha enviado (de forma simulada) el email de confirmación.',
+            'Reserva creada. Pago simulado de %.2f €%s. Te hemos enviado el email de confirmación.',
             (float) $reservation->payment_amount,
             $reservation->payment_type === 'full' ? ' (pago total)' : ' (señal del 20%)',
         );

@@ -60,6 +60,9 @@ return [
     // Stripe exige que una sesión de Checkout dure al menos 30 minutos.
     'payment_hold_minutes' => (int) env('PAYMENT_HOLD_MINUTES', 30),
 
+    // Buzón del negocio: envía las confirmaciones y recibe el formulario de contacto.
+    'contact_email' => env('CONTACT_EMAIL', 'reservas@exileware.com'),
+
     // Interruptores de los servicios simulados.
     'mock' => [
         'payment' => (bool) env('MOCK_PAYMENT_ENABLED', true),

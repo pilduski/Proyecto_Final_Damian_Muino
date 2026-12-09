@@ -2,8 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactMessage;
 use App\Models\Motorbike;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * Web pública: páginas informativas de la pista de motocross.
@@ -36,5 +41,34 @@ class HomeController extends Controller
     public function contacto(): View
     {
         return view('public.contacto');
+    }
+
+    /**
+     * Formulario de contacto: llega al buzón del negocio (reservas@exileware.com).
+     * El campo "web" es una trampa para bots: es invisible y una persona lo deja vacío.
+     */
+    public function contactoEnviar(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:80'],
+            'email' => ['required', 'email:rfc', 'max:150'],
+            'message' => ['required', 'string', 'min:10', 'max:2000'],
+            'web' => ['nullable', 'max:0'],
+        ], [
+            'web.max' => 'No se ha podido enviar el mensaje.',
+        ]);
+
+        try {
+            Mail::to((string) config('motocross.contact_email'))
+                ->send(new ContactMessage(strip_tags($data['name']), $data['email'], strip_tags($data['message'])));
+        } catch (\Throwable $e) {
+            Log::error('[EMAIL] No se pudo enviar el formulario de contacto', ['error' => $e->getMessage()]);
+
+            return back()->withInput()->withErrors([
+                'message' => 'No hemos podido enviar tu mensaje. Inténtalo más tarde o escríbenos a '.config('motocross.contact_email').'.',
+            ]);
+        }
+
+        return redirect()->route('contacto')->with('status', 'Mensaje enviado. Te responderemos lo antes posible a '.$data['email'].'.');
     }
 }

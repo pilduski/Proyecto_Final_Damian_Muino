@@ -85,7 +85,7 @@
             <div class="help">Al guardar irás a la página segura de Stripe para pagar (modo pruebas, no se cobra dinero real).
                 La moto queda reservada {{ config('motocross.payment_hold_minutes') }} minutos mientras pagas.</div>
         @else
-            <div class="help">El pago se simula al guardar. Recibirás un email de confirmación (simulado).</div>
+            <div class="help">El pago se simula al guardar. Recibirás un email de confirmación.</div>
         @endif
     </div>
 
