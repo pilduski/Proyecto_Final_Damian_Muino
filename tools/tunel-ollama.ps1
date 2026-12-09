@@ -23,10 +23,10 @@ Write-Log 'Arranque del túnel'
 while ($true) {
     # Precarga del modelo en la GPU (en segundo plano): así el primer visitante
     # no espera la carga en frío, que desde disco puede pasar del minuto.
-    Start-Job -ScriptBlock {
-        $body = @{ model = 'qwen3.5:9b'; prompt = 'hola'; think = $false; stream = $false; keep_alive = '2h'; options = @{ num_predict = 1 } } | ConvertTo-Json
-        try { Invoke-RestMethod -Uri 'http://10.20.0.1:11434/api/generate' -Method Post -Body $body -ContentType 'application/json' -TimeoutSec 180 | Out-Null } catch {}
-    } | Out-Null
+    # Proceso independiente (no Start-Job): si este script se cierra, no arrastra nada.
+    $warm = "try { Invoke-RestMethod -Uri 'http://10.20.0.1:11434/api/generate' -Method Post -ContentType 'application/json' -TimeoutSec 180 " +
+            "-Body '{""model"":""qwen3.5:9b"",""prompt"":""hola"",""think"":false,""stream"":false,""keep_alive"":""2h"",""options"":{""num_predict"":1}}' | Out-Null } catch {}"
+    Start-Process -FilePath 'powershell.exe' -WindowStyle Hidden -ArgumentList '-NoProfile', '-Command', $warm
 
 
     & $ssh -i $key -N -T `
