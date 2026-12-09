@@ -37,6 +37,14 @@
                 <input type="password" id="password_confirmation" name="password_confirmation" required>
             </div>
 
+            <div class="form-group @error('privacy') field-error @enderror">
+                <label class="consent">
+                    <input type="checkbox" name="privacy" value="1" @checked(old('privacy')) required>
+                    <span>He leído y acepto la <a href="{{ route('privacidad') }}" target="_blank">política de privacidad</a>. Tengo 14 años o más.</span>
+                </label>
+                @error('privacy') <div class="error-text">{{ $message }}</div> @enderror
+            </div>
+
             <button type="submit" class="btn btn-orange">Registrarme</button>
         </form>
 

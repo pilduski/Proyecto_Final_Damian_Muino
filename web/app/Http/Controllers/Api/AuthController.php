@@ -29,6 +29,7 @@ class AuthController extends Controller
             'phone' => $request->phone,
             'role' => 'user',
             'password' => $request->password, // hasheado por el cast 'hashed'
+            'privacy_accepted_at' => now(),
         ]);
 
         $token = $user->createToken('api')->plainTextToken;

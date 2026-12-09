@@ -60,6 +60,12 @@ return [
     // Stripe exige que una sesión de Checkout dure al menos 30 minutos.
     'payment_hold_minutes' => (int) env('PAYMENT_HOLD_MINUTES', 30),
 
+    // Datos del aviso legal y la política de privacidad.
+    'legal' => [
+        'owner' => env('LEGAL_OWNER', 'Damián Jesús Muiño Zalazar'),
+        'updated' => '9 de diciembre de 2026',
+    ],
+
     // Buzón del negocio: envía las confirmaciones y recibe el formulario de contacto.
     'contact_email' => env('CONTACT_EMAIL', 'reservas@exileware.com'),
 

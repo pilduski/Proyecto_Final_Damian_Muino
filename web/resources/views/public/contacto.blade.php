@@ -42,6 +42,13 @@
                     <input type="text" id="c_web" name="web" tabindex="-1" autocomplete="off">
                 </div>
                 @error('web') <div class="error-text">{{ $message }}</div> @enderror
+                <div class="form-group @error('privacy') field-error @enderror">
+                    <label class="consent">
+                        <input type="checkbox" name="privacy" value="1" @checked(old('privacy')) required>
+                        <span>Acepto que se usen mis datos para responder a mi consulta, según la <a href="{{ route('privacidad') }}" target="_blank">política de privacidad</a>.</span>
+                    </label>
+                    @error('privacy') <div class="error-text">{{ $message }}</div> @enderror
+                </div>
                 <button type="submit" class="btn btn-orange">Enviar</button>
             </form>
         </div>

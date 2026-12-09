@@ -19,6 +19,12 @@ class RegisterRequest extends FormRequest
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'phone' => ['nullable', 'string', 'max:30'],
             'password' => ['required', 'confirmed', Password::min(8)],
+            'privacy' => ['accepted'],
         ];
+    }
+
+    public function messages(): array
+    {
+        return ['privacy.accepted' => 'Para crear la cuenta tienes que aceptar la política de privacidad.'];
     }
 }

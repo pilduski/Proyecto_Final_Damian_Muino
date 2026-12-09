@@ -307,3 +307,18 @@ tbody tr:hover { background: rgba(255,111,0,.06); }
     .hero h1 { font-size: 2rem; }
     .navbar .container { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- Páginas legales y aviso de cookies ---------- */
+.footer-links { display: inline-block; margin-top: .5rem; font-size: .9rem; }
+.legal h2 { font-size: 1.15rem; margin: 1.6rem 0 .5rem; color: var(--orange); }
+.legal h2:first-child { margin-top: 0; }
+.legal p { line-height: 1.6; }
+.legal-table { width: 100%; border-collapse: collapse; margin: .8rem 0 1rem; font-size: .92rem; }
+.legal-table th, .legal-table td { border: 1px solid var(--line); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+.legal-table th { background: var(--surface-2); color: var(--orange); }
+.cookie-note { position: fixed; left: 20px; bottom: 20px; max-width: min(520px, calc(100vw - 110px)); z-index: 999;
+    background: var(--surface); border: 1px solid var(--line); border-left: 0; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: .8rem 1rem; display: flex; gap: .8rem; align-items: center; font-size: .9rem; color: var(--text-dim); }
+.cookie-note[hidden] { display: none; }
+.consent { display: flex; gap: .5rem; align-items: flex-start; font-size: .92rem; }
+.consent input { width: auto; margin-top: .2rem; }

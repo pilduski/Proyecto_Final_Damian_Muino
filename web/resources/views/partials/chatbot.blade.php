@@ -31,7 +31,7 @@
             <button type="button" id="cb-close" title="Cerrar">✕</button>
         </span>
     </div>
-    <div id="cb-note">Asistente automático con IA ({{ config('chatbot.driver') === 'anthropic' ? 'Claude Haiku' : 'modelo local' }}). Puede equivocarse: para reservar usa la web. No escribas datos personales.</div>
+    <div id="cb-note">Asistente automático con IA ({{ config('chatbot.driver') === 'anthropic' ? 'Claude Haiku' : 'modelo local' }}). Puede equivocarse: para reservar usa la web. No escribas datos personales. <a href="{{ route('privacidad') }}" style="color:var(--orange)">Privacidad</a></div>
     <div id="cb-log" aria-live="polite"></div>
     <form id="cb-form">
         <textarea id="cb-input" rows="2" maxlength="{{ config('chatbot.max_input_chars') }}" placeholder="Pregunta sobre tandas, precios, horarios…" aria-label="Tu pregunta"></textarea>

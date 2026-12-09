@@ -24,6 +24,7 @@ class RegisterController extends Controller
             'phone' => $request->phone,
             'role' => 'user',
             'password' => $request->password,
+            'privacy_accepted_at' => now(),
         ]);
 
         Auth::login($user);

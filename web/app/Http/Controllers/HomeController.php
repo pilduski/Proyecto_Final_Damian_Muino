@@ -54,8 +54,10 @@ class HomeController extends Controller
             'email' => ['required', 'email:rfc', 'max:150'],
             'message' => ['required', 'string', 'min:10', 'max:2000'],
             'web' => ['nullable', 'max:0'],
+            'privacy' => ['accepted'],
         ], [
             'web.max' => 'No se ha podido enviar el mensaje.',
+            'privacy.accepted' => 'Para enviar el mensaje tienes que aceptar la política de privacidad.',
         ]);
 
         try {

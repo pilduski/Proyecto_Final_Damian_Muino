@@ -99,9 +99,34 @@
     <footer class="footer">
         <div class="container">
             <strong>Motos para disfrutar</strong> — Pista de motocross · Tandas los fines de semana.<br>
-            <span class="text-muted">Proyecto académico. Los pagos son simulados.</span>
+            <span class="text-muted">Proyecto académico. Los pagos son simulados.</span><br>
+            <span class="footer-links">
+                <a href="{{ route('aviso-legal') }}">Aviso legal</a> ·
+                <a href="{{ route('privacidad') }}">Privacidad</a> ·
+                <a href="{{ route('cookies') }}">Cookies</a> ·
+                <a href="{{ route('contacto') }}">Contacto</a>
+            </span>
         </div>
     </footer>
+
+    {{-- Aviso informativo: solo hay cookies técnicas, así que no bloquea nada. --}}
+    <div id="cookie-note" class="cookie-note" role="region" aria-label="Aviso de cookies" hidden>
+        <span>Solo usamos cookies técnicas, necesarias para iniciar sesión y enviar formularios. Sin análisis ni publicidad. <a href="{{ route('cookies') }}">Más información</a></span>
+        <button type="button" class="btn btn-orange btn-sm" id="cookie-ok">Entendido</button>
+    </div>
+    <script>
+    (() => {
+        const note = document.getElementById('cookie-note');
+        let seen = false;
+        try { seen = localStorage.getItem('cookie-note') === '1'; } catch {}
+        if (seen) return;
+        note.hidden = false;
+        document.getElementById('cookie-ok').addEventListener('click', () => {
+            note.hidden = true;
+            try { localStorage.setItem('cookie-note', '1'); } catch {}
+        });
+    })();
+    </script>
     @if (\App\Services\Chatbot\ChatbotService::isAvailable())
         @include('partials.chatbot')
     @endif

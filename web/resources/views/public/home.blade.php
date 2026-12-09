@@ -57,13 +57,14 @@
                 <li>Avisos de confirmación</li>
             </ul>
             <div class="store-badges">
-                <a href="https://play.google.com/store/apps" target="_blank" rel="noopener" class="btn-store">
-                    <span class="btn-store__icon">▶</span>
-                    <span class="btn-store__text"><small>Disponible en</small><strong>Google Play</strong></span>
-                </a>
-                <a href="{{ asset('downloads/motos-app.apk') }}" class="btn btn-orange">Descargar APK</a>
+                {{-- El botón solo aparece cuando la APK está publicada de verdad. --}}
+                @if (file_exists(public_path('downloads/motos-app.apk')))
+                    <a href="{{ asset('downloads/motos-app.apk') }}" class="btn btn-orange">Descargar APK</a>
+                @else
+                    <span class="btn btn-ghost" aria-disabled="true">App Android: próximamente</span>
+                @endif
             </div>
-            <p class="help">App de demostración del proyecto académico.</p>
+            <p class="help">App de demostración del proyecto académico. No está publicada en Google Play.</p>
         </div>
 
         <div class="app-promo__phone">

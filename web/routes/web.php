@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\ReservationController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +26,11 @@ Route::get('/ubicacion', [HomeController::class, 'ubicacion'])->name('ubicacion'
 Route::get('/contacto', [HomeController::class, 'contacto'])->name('contacto');
 Route::post('/contacto', [HomeController::class, 'contactoEnviar'])
     ->middleware('throttle:contacto')->name('contacto.enviar');
+
+// --- Información legal ---
+Route::get('/aviso-legal', [LegalController::class, 'avisoLegal'])->name('aviso-legal');
+Route::get('/privacidad', [LegalController::class, 'privacidad'])->name('privacidad');
+Route::get('/cookies', [LegalController::class, 'cookies'])->name('cookies');
 
 // --- Asistente virtual (Claude Haiku), con límite de uso por visitante ---
 Route::middleware('throttle:chatbot')->group(function () {

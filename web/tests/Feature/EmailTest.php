@@ -74,7 +74,7 @@ class EmailTest extends TestCase
         Mail::fake();
 
         $this->post('/contacto', [
-            'name' => 'Ana', 'email' => 'ana@example.com', 'message' => 'Quiero reservar para un grupo de cuatro.',
+            'name' => 'Ana', 'email' => 'ana@example.com', 'message' => 'Quiero reservar para un grupo de cuatro.', 'privacy' => '1',
         ])->assertRedirect('/contacto')->assertSessionHas('status');
 
         Mail::assertSent(ContactMessage::class, fn ($mail) => $mail->hasTo('reservas@exileware.com')
@@ -87,7 +87,7 @@ class EmailTest extends TestCase
         Mail::fake();
 
         $this->post('/contacto', [
-            'name' => 'Bot', 'email' => 'bot@example.com', 'message' => 'Compra barato ahora mismo', 'web' => 'http://spam.example',
+            'name' => 'Bot', 'email' => 'bot@example.com', 'message' => 'Compra barato ahora mismo', 'web' => 'http://spam.example', 'privacy' => '1',
         ])->assertSessionHasErrors('web');
 
         Mail::assertNothingSent();
@@ -98,7 +98,7 @@ class EmailTest extends TestCase
         Mail::fake();
 
         $this->post('/contacto', ['name' => '', 'email' => 'no-es-un-email', 'message' => 'corto'])
-            ->assertSessionHasErrors(['name', 'email', 'message']);
+            ->assertSessionHasErrors(['name', 'email', 'message', 'privacy']);
 
         Mail::assertNothingSent();
     }
@@ -106,7 +106,7 @@ class EmailTest extends TestCase
     public function test_el_formulario_no_se_puede_usar_para_enviar_en_masa(): void
     {
         Mail::fake();
-        $data = ['name' => 'Ana', 'email' => 'ana@example.com', 'message' => 'Mensaje de prueba suficientemente largo'];
+        $data = ['name' => 'Ana', 'email' => 'ana@example.com', 'message' => 'Mensaje de prueba suficientemente largo', 'privacy' => '1'];
 
         foreach (range(1, 3) as $i) {
             $this->post('/contacto', $data)->assertRedirect('/contacto');
