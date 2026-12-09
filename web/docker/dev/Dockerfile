@@ -1,5 +1,5 @@
-# Imagen de DESARROLLO: PHP 8.2 (CLI) con las mismas extensiones que producción + Composer.
-FROM php:8.2-cli
+# Imagen de DESARROLLO: PHP 8.4 (CLI) con las mismas extensiones que producción + Composer.
+FROM php:8.4-cli
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git unzip libzip-dev libpng-dev libjpeg-dev libonig-dev libicu-dev \

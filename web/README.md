@@ -1,11 +1,11 @@
 # Motos para disfrutar · Web y API
 
-Aplicación Laravel 11 con la web pública, el área del piloto, el panel de administración y la API REST
+Aplicación Laravel 12 con la web pública, el área del piloto, el panel de administración y la API REST
 que usa la app Android.
 
 ## Requisitos
 
-- PHP 8.2 con las extensiones `pdo_mysql`, `mbstring`, `bcmath`, `zip`, `gd`, `intl`
+- PHP 8.2 o superior (producción: 8.4) con las extensiones `pdo_mysql`, `mbstring`, `bcmath`, `zip`, `gd`, `intl`
 - Composer 2
 - MariaDB o MySQL
 
@@ -42,5 +42,5 @@ registro y login, motos, disponibilidad de un turno, reservas y gestión de moto
 
 ## Despliegue
 
-`docker/prod/Dockerfile` crea la imagen de producción (PHP 8.2 + Apache). En el servidor, el código se monta
+`docker/prod/Dockerfile` crea la imagen de producción (PHP 8.4 + Apache). En el servidor, el código se monta
 como volumen y el Apache del host hace de proxy con HTTPS.

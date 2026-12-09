@@ -1,8 +1,8 @@
 # Imagen de PRODUCCIÓN para "Motos para disfrutar".
-# PHP 8.2 + Apache, totalmente aislada del PHP 7.4 del VPS.
+# PHP 8.4 + Apache, totalmente aislada del PHP 7.4 del VPS.
 # El código se monta como volumen en /var/www/html; este contenedor escucha
 # en el puerto 8080 y el Apache del host hace de reverse-proxy con HTTPS.
-FROM php:8.2-apache
+FROM php:8.4-apache
 
 # Extensiones de PHP necesarias para Laravel 11.
 RUN apt-get update && apt-get install -y --no-install-recommends \

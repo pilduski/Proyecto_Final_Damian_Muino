@@ -23,6 +23,10 @@ return [
         // En producción, el túnel SSH inverso publica Ollama en el propio servidor.
         'url' => env('OLLAMA_URL', 'http://127.0.0.1:11434'),
         'model' => env('OLLAMA_MODEL', 'qwen3.5:9b'),
+        // Cargar el modelo en frío desde disco puede tardar más de un minuto.
+        'timeout_seconds' => (int) env('OLLAMA_TIMEOUT', 90),
+        // Tiempo que el modelo se queda en la GPU tras el último mensaje.
+        'keep_alive' => env('OLLAMA_KEEP_ALIVE', '2h'),
     ],
 
     'api_key' => env('ANTHROPIC_API_KEY'),

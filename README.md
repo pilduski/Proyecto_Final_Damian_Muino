@@ -12,15 +12,15 @@ En producción: **https://motos.exileware.com**
 
 | Carpeta | Contenido |
 |---|---|
-| [`web/`](web/) | Web, panel de administración y API REST (Laravel 11) |
+| [`web/`](web/) | Web, panel de administración y API REST (Laravel 12) |
 | `android/` | App Android en Kotlin (en desarrollo) |
 
 ## Tecnologías
 
-- Laravel 11 (PHP 8.2), Blade, Laravel Sanctum
+- Laravel 12 (PHP 8.4), Blade, Laravel Sanctum
 - MariaDB / MySQL
 - Kotlin, MVVM, Retrofit (app Android)
 - Docker y Apache con HTTPS en un VPS propio
-- PHPUnit (28 tests)
+- PHPUnit (60 tests)
 
 Cómo levantar la web en local: ver [`web/README.md`](web/README.md).

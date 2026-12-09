@@ -20,12 +20,12 @@ class OllamaChatModel implements ChatModel
         try {
             $response = Http::baseUrl(rtrim((string) config('chatbot.ollama.url'), '/'))
                 ->connectTimeout(3)
-                ->timeout((int) config('chatbot.timeout_seconds', 20))
+                ->timeout((int) config('chatbot.ollama.timeout_seconds', 90))
                 ->post('/api/chat', [
                     'model' => (string) config('chatbot.ollama.model'),
                     'stream' => false,
                     'think' => false,          // sin razonamiento: respuestas cortas y rápidas
-                    'keep_alive' => '30m',     // el modelo se queda cargado en la GPU entre mensajes
+                    'keep_alive' => (string) config('chatbot.ollama.keep_alive', '2h'), // se queda en la GPU entre mensajes
                     'messages' => array_merge([['role' => 'system', 'content' => $system]], $messages),
                     'options' => [
                         'num_predict' => (int) config('chatbot.max_output_tokens', 400),
