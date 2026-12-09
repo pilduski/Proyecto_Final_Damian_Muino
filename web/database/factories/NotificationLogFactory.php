@@ -13,7 +13,7 @@ class NotificationLogFactory extends Factory
 {
     public function definition(): array
     {
-        $channel = fake()->randomElement(['email', 'whatsapp']);
+        $channel = 'email';
 
         return [
             'reservation_id' => Reservation::factory(),

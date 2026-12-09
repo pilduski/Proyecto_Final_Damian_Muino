@@ -18,7 +18,7 @@
                 <thead>
                     <tr>
                         <th>Fecha</th><th>Hora</th><th>Moto</th><th>Comentarios</th>
-                        <th>Pago</th><th>Confirmaciones</th><th>Acciones</th>
+                        <th>Pago</th><th>Confirmación</th><th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -37,8 +37,7 @@
                                 @endif
                             </td>
                             <td>
-                                <span title="Email" class="badge {{ $r->confirmation_email_sent ? 'badge-ok' : 'badge-broken' }}">✉️</span>
-                                <span title="WhatsApp" class="badge {{ $r->confirmation_whatsapp_sent ? 'badge-ok' : 'badge-broken' }}">💬</span>
+                                <span title="{{ $r->confirmation_email_sent ? 'Email enviado' : 'Email pendiente' }}" class="badge {{ $r->confirmation_email_sent ? 'badge-ok' : 'badge-broken' }}">✉️ Email</span>
                             </td>
                             <td>
                                 <div class="row-actions">

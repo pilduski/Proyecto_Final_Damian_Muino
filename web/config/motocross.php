@@ -64,7 +64,6 @@ return [
     'mock' => [
         'payment' => (bool) env('MOCK_PAYMENT_ENABLED', true),
         'email' => (bool) env('MOCK_EMAIL_ENABLED', true),
-        'whatsapp' => (bool) env('MOCK_WHATSAPP_ENABLED', true),
     ],
 
 ];

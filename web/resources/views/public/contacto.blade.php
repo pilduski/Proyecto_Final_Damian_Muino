@@ -9,12 +9,12 @@
             <h2>Datos de contacto</h2>
             <p>
                 📞 Teléfono: 600 000 000<br>
-                ✉️ Email: <a href="mailto:info@motos.exileware.com">info@motos.exileware.com</a><br>
-                💬 WhatsApp: 600 000 000
+                ✉️ Email: <a href="mailto:info@motos.exileware.com">info@motos.exileware.com</a>
             </p>
             <p class="text-muted">
-                Las confirmaciones de reserva se envían por email y WhatsApp de forma
-                <strong>simulada</strong> en este proyecto académico.
+                Las confirmaciones de reserva se envían por email de forma
+                <strong>simulada</strong> en este proyecto académico. Para dudas rápidas tienes
+                el asistente virtual (botón 💬 abajo a la derecha).
             </p>
         </div>
         <div class="panel">

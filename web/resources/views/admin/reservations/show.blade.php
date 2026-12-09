@@ -39,7 +39,7 @@
             @forelse ($reservation->notificationLogs as $n)
                 <p class="mb-2">
                     <span class="badge {{ $n->status === 'mock_sent' ? 'badge-ok' : 'badge-broken' }}">
-                        {{ $n->channel === 'email' ? '✉️ Email' : '💬 WhatsApp' }} · {{ $n->status }}
+                        ✉️ Email · {{ $n->status }}
                     </span><br>
                     <span class="text-muted">A: {{ $n->recipient }}</span>
                 </p>

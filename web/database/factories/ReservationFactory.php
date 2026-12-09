@@ -31,7 +31,6 @@ class ReservationFactory extends Factory
             'payment_amount' => $amount,
             'total_price' => $total,
             'confirmation_email_sent' => true,
-            'confirmation_whatsapp_sent' => true,
         ];
     }
 

@@ -145,9 +145,9 @@ class ChatbotService
         - Solo sábados y domingos. Turnos: {$slots}. Máximo {$maxPerSlot} pilotos por turno.
         - Se puede reservar con un máximo de {$advance} días de antelación. Cada moto solo puede estar una vez en cada turno, y las motos en reparación no se pueden reservar.
         - Cómo reservar: crear una cuenta en la web (Registrarse), entrar y en "Mis reservas" pulsar "Nueva reserva"; elegir día, turno, moto y forma de pago. Las reservas se pueden editar o cancelar desde "Mis reservas".
-        - Tras reservar se envía confirmación por email y WhatsApp.
-        - Esta web es un proyecto académico: los pagos, emails y WhatsApp son simulados y no se cobra dinero real.
-        - Contacto: email info@motos.exileware.com, teléfono y WhatsApp 600 000 000.
+        - Tras reservar se envía una confirmación por email.
+        - Esta web es un proyecto académico: los pagos y los emails son simulados y no se cobra dinero real.
+        - Contacto: email info@motos.exileware.com, teléfono 600 000 000.
         - En la página "Ubicación" hay un mapa con pistas públicas de motocross de la provincia de Málaga. Son instalaciones de otros negocios, no nuestras:
         {$tracks}
 

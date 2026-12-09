@@ -49,7 +49,6 @@ class StripePaymentTest extends TestCase
             'payment_status' => 'pending',
             'payment_expires_at' => now()->addMinutes(30),
             'confirmation_email_sent' => false,
-            'confirmation_whatsapp_sent' => false,
         ], $attrs));
 
         $reservation->payments()->create([
@@ -111,7 +110,7 @@ class StripePaymentTest extends TestCase
         $this->assertSame('paid', $reservation->payment_status);
         $this->assertNull($reservation->payment_expires_at);
         $this->assertSame('paid', Payment::where('reservation_id', $reservation->id)->value('status'));
-        $this->assertSame(2, NotificationLog::where('reservation_id', $reservation->id)->count()); // email + WhatsApp, no 4
+        $this->assertSame(1, NotificationLog::where('reservation_id', $reservation->id)->count()); // un email, no dos
     }
 
     public function test_un_webhook_con_firma_falsa_se_rechaza(): void

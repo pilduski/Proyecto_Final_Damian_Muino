@@ -54,13 +54,11 @@ class ReservationApiTest extends TestCase
         $reservation = Reservation::first();
         $this->assertSame('mock_paid', $reservation->payment_status);
         $this->assertTrue((bool) $reservation->confirmation_email_sent);
-        $this->assertTrue((bool) $reservation->confirmation_whatsapp_sent);
 
         // Pago y avisos mockeados registrados en BD.
         $this->assertDatabaseCount('payments', 1);
         $this->assertSame(1, Payment::where('status', 'mock_paid')->count());
         $this->assertSame(1, NotificationLog::where('channel', 'email')->count());
-        $this->assertSame(1, NotificationLog::where('channel', 'whatsapp')->count());
     }
 
     public function test_no_se_puede_reservar_moto_averiada(): void

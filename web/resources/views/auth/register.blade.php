@@ -21,7 +21,7 @@
             </div>
 
             <div class="form-group @error('phone') field-error @enderror">
-                <label for="phone">Teléfono (para el WhatsApp de confirmación)</label>
+                <label for="phone">Teléfono (opcional)</label>
                 <input type="text" id="phone" name="phone" value="{{ old('phone') }}" placeholder="600123456">
                 @error('phone') <div class="error-text">{{ $message }}</div> @enderror
             </div>

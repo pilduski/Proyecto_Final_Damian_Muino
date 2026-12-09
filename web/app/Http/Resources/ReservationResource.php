@@ -32,7 +32,6 @@ class ReservationResource extends JsonResource
             'payment_amount' => number_format((float) $this->payment_amount, 2, '.', ''),
             'total_price' => number_format((float) $this->total_price, 2, '.', ''),
             'confirmation_email_sent' => (bool) $this->confirmation_email_sent,
-            'confirmation_whatsapp_sent' => (bool) $this->confirmation_whatsapp_sent,
             'motorbike' => new MotorbikeResource($this->whenLoaded('motorbike')),
             'payment' => new PaymentResource($this->whenLoaded('payment')),
             'user' => new UserResource($this->whenLoaded('user')),

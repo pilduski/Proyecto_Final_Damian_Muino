@@ -62,7 +62,6 @@ class ReservationSeeder extends Seeder
             'payment_amount' => $amount,
             'total_price' => $total,
             'confirmation_email_sent' => true,
-            'confirmation_whatsapp_sent' => true,
         ]);
 
         // Pago simulado asociado.
@@ -76,7 +75,7 @@ class ReservationSeeder extends Seeder
             'raw_response' => ['provider' => 'mock', 'status' => 'succeeded', 'livemode' => false],
         ]);
 
-        // Avisos simulados (email + WhatsApp).
+        // Aviso simulado por email.
         NotificationLog::create([
             'reservation_id' => $reservation->id,
             'user_id' => $user->id,
@@ -86,13 +85,5 @@ class ReservationSeeder extends Seeder
             'message' => "Confirmación de reserva del {$date->format('d/m/Y')} a las {$time}.",
         ]);
 
-        NotificationLog::create([
-            'reservation_id' => $reservation->id,
-            'user_id' => $user->id,
-            'channel' => 'whatsapp',
-            'recipient' => $user->phone ?? 'sin-telefono',
-            'status' => $user->phone ? 'mock_sent' : 'failed',
-            'message' => "Confirmación de reserva del {$date->format('d/m/Y')} a las {$time}.",
-        ]);
     }
 }

@@ -7,7 +7,6 @@ use App\Models\Motorbike;
 use App\Models\Reservation;
 use App\Models\User;
 use App\Services\Notifications\MockEmailService;
-use App\Services\Notifications\MockWhatsAppService;
 use App\Models\Payment;
 use App\Services\Payment\MockPaymentService;
 use App\Services\Payment\StripePaymentService;
@@ -21,7 +20,7 @@ use Illuminate\Support\Facades\DB;
  *  - Validación de las reglas de la pista (fin de semana, horario, aforo, etc.).
  *  - Cálculo del precio y del importe a pagar.
  *  - Creación / actualización / cancelación de reservas (en transacción).
- *  - Orquestación del pago (simulado o Stripe) y de los avisos de email y WhatsApp.
+ *  - Orquestación del pago (simulado o Stripe) y de los aviso por email.
  *
  * Tanto los controladores web como los de la API (y los tests) usan este
  * servicio, de modo que las reglas viven en un único sitio.
@@ -31,7 +30,6 @@ class ReservationService
     public function __construct(
         private readonly MockPaymentService $paymentService,
         private readonly MockEmailService $emailService,
-        private readonly MockWhatsAppService $whatsAppService,
         private readonly StripePaymentService $stripe,
     ) {}
 
@@ -311,7 +309,7 @@ class ReservationService
     /* ================================================================== */
 
     /**
-     * Simula el cobro y envía email + WhatsApp de confirmación, dejando
+     * Simula el cobro y envía el email de confirmación, dejando
      * registro en BD (payments y notification_logs).
      */
     private function processPaymentAndNotifications(Reservation $reservation): void
@@ -330,19 +328,13 @@ class ReservationService
         $this->sendConfirmations($reservation);
     }
 
-    /** Email + WhatsApp de confirmación (simulados), con su marca en la reserva. */
+    /** Email de confirmación (simulado), con su marca en la reserva. */
     private function sendConfirmations(Reservation $reservation): void
     {
-        // 2) Email simulado.
         $emailLog = $this->emailService->sendReservationConfirmation($reservation);
 
-        // 3) WhatsApp simulado.
-        $whatsAppLog = $this->whatsAppService->sendReservationConfirmation($reservation);
-
-        // 4) Marcamos las confirmaciones en la reserva.
         $reservation->update([
             'confirmation_email_sent' => $emailLog->status === 'mock_sent',
-            'confirmation_whatsapp_sent' => $whatsAppLog->status === 'mock_sent',
         ]);
     }
 }

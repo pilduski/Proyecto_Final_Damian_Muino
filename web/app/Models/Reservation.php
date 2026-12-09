@@ -27,7 +27,6 @@ class Reservation extends Model
         'payment_amount',
         'total_price',
         'confirmation_email_sent',
-        'confirmation_whatsapp_sent',
     ];
 
     protected function casts(): array
@@ -39,7 +38,6 @@ class Reservation extends Model
             'payment_amount' => 'decimal:2',
             'total_price' => 'decimal:2',
             'confirmation_email_sent' => 'boolean',
-            'confirmation_whatsapp_sent' => 'boolean',
         ];
     }
 
