@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Services\Chatbot\AnthropicChatModel;
 use App\Services\Chatbot\ChatModel;
+use App\Services\Chatbot\OllamaChatModel;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -15,8 +16,10 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // El asistente usa Claude Haiku; los tests lo sustituyen por un modelo falso.
-        $this->app->bind(ChatModel::class, AnthropicChatModel::class);
+        // Motor del asistente: modelo local (Ollama) o Claude Haiku. Los tests usan uno falso.
+        $this->app->bind(ChatModel::class, fn () => config('chatbot.driver') === 'anthropic'
+            ? new AnthropicChatModel
+            : new OllamaChatModel);
     }
 
     public function boot(): void

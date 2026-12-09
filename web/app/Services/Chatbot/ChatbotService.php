@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Asistente virtual de "Motos para disfrutar" con Claude Haiku.
+ * Asistente virtual de "Motos para disfrutar" (modelo local con Ollama, o Claude Haiku por API).
  *
  * Capas de protección, en orden:
  *  1. Apagado general y tope global de mensajes al día.
@@ -42,7 +42,13 @@ class ChatbotService
 
     public static function isAvailable(): bool
     {
-        return (bool) config('chatbot.enabled') && (string) config('chatbot.api_key') !== '';
+        if (! config('chatbot.enabled')) {
+            return false;
+        }
+
+        return config('chatbot.driver') === 'anthropic'
+            ? (string) config('chatbot.api_key') !== ''
+            : (string) config('chatbot.ollama.url') !== '';
     }
 
     /**
@@ -76,7 +82,7 @@ class ChatbotService
 
         try {
             $reply = $this->model->reply($this->systemPrompt(), $history);
-        } catch (RateLimitException|InternalServerException|APIConnectionException $e) {
+        } catch (ChatModelUnavailable|RateLimitException|InternalServerException|APIConnectionException $e) {
             Log::warning('[CHATBOT] API no disponible', ['error' => class_basename($e)]);
 
             return $this->result(self::MSG_BUSY, 'api_busy', $clientId);
@@ -146,9 +152,11 @@ class ChatbotService
         - Se puede reservar con un máximo de {$advance} días de antelación. Cada moto solo puede estar una vez en cada turno, y las motos en reparación no se pueden reservar.
         - Cómo reservar: crear una cuenta en la web (Registrarse), entrar y en "Mis reservas" pulsar "Nueva reserva"; elegir día, turno, moto y forma de pago. Las reservas se pueden editar o cancelar desde "Mis reservas".
         - Tras reservar se envía una confirmación por email.
-        - Esta web es un proyecto académico: los pagos y los emails son simulados y no se cobra dinero real.
+        - Esta web es un proyecto académico: los pagos y los emails son simulados y no se cobra dinero real. Menciónalo solo si preguntan por pagos o cobros.
         - Contacto: email info@motos.exileware.com, teléfono 600 000 000.
-        - En la página "Ubicación" hay un mapa con pistas públicas de motocross de la provincia de Málaga. Son instalaciones de otros negocios, no nuestras:
+        - Motos para disfrutar tiene su propia pista de motocross, pero su dirección no está publicada en la web: si la preguntan, di exactamente eso y que escriban a info@motos.exileware.com.
+        - Datos que NO tenemos (si preguntan, di que no tienes esa información y remite al email): alquiler o préstamo de equipación, edad mínima, carné o licencia necesarios, seguros, bonos, descuentos y regalos.
+        - En la página "Ubicación" hay un mapa con pistas públicas de motocross de la provincia de Málaga, como información para pilotos. Son de otros negocios y no tenemos ninguna relación con ellas: no digas que rodamos allí.
         {$tracks}
 
         CÓMO RESPONDER:

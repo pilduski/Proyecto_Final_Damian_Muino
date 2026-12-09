@@ -2,11 +2,11 @@
 
 /*
 |--------------------------------------------------------------------------
-| Asistente virtual (chatbot) con Claude Haiku
+| Asistente virtual (chatbot)
 |--------------------------------------------------------------------------
 |
 | Todo lo que limita al asistente está aquí para poder ajustarlo sin tocar
-| código. Si falta la API key o CHATBOT_ENABLED=false, el widget no aparece.
+| código. Con CHATBOT_ENABLED=false (o sin motor configurado) el widget no aparece.
 |
 */
 
@@ -14,6 +14,16 @@ return [
 
     // Interruptor general (apagado de emergencia).
     'enabled' => (bool) env('CHATBOT_ENABLED', false),
+
+    // Motor: "ollama" (modelo local en el equipo del desarrollador, gratis)
+    // o "anthropic" (Claude Haiku por API, de pago).
+    'driver' => env('CHATBOT_DRIVER', 'ollama'),
+
+    'ollama' => [
+        // En producción, el túnel SSH inverso publica Ollama en el propio servidor.
+        'url' => env('OLLAMA_URL', 'http://127.0.0.1:11434'),
+        'model' => env('OLLAMA_MODEL', 'qwen3.5:9b'),
+    ],
 
     'api_key' => env('ANTHROPIC_API_KEY'),
     'model' => env('CHATBOT_MODEL', 'claude-haiku-4-5'),

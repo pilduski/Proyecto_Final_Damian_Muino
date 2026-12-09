@@ -1,4 +1,4 @@
-{{-- Asistente virtual (Claude Haiku). Las respuestas se pintan como texto plano, nunca como HTML. --}}
+{{-- Asistente virtual. Las respuestas se pintan como texto plano, nunca como HTML. --}}
 <style>
     #cb-toggle { position: fixed; right: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%;
         background: var(--orange); color: #fff; border: 0; font-size: 26px; cursor: pointer; box-shadow: var(--shadow); z-index: 1000; }
@@ -31,7 +31,7 @@
             <button type="button" id="cb-close" title="Cerrar">✕</button>
         </span>
     </div>
-    <div id="cb-note">Asistente automático con IA (Claude Haiku). Puede equivocarse: para reservar usa la web. No escribas datos personales.</div>
+    <div id="cb-note">Asistente automático con IA ({{ config('chatbot.driver') === 'anthropic' ? 'Claude Haiku' : 'modelo local' }}). Puede equivocarse: para reservar usa la web. No escribas datos personales.</div>
     <div id="cb-log" aria-live="polite"></div>
     <form id="cb-form">
         <textarea id="cb-input" rows="2" maxlength="{{ config('chatbot.max_input_chars') }}" placeholder="Pregunta sobre tandas, precios, horarios…" aria-label="Tu pregunta"></textarea>

@@ -6,6 +6,9 @@ use App\Services\Chatbot\ChatbotService;
 use App\Services\Chatbot\ChatGuard;
 use App\Services\Chatbot\ChatModel;
 use App\Services\Chatbot\ChatReply;
+use App\Services\Chatbot\OllamaChatModel;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 /** Modelo falso: guarda lo que recibe y responde lo que le digamos. */
@@ -198,5 +201,43 @@ class ChatbotTest extends TestCase
     public function test_encendido_el_widget_aparece_en_la_web(): void
     {
         $this->get('/')->assertOk()->assertSee('cb-toggle');
+    }
+
+    /* ------------------------ Modelo local (Ollama) ------------------------ */
+
+    public function test_el_modelo_local_recibe_la_peticion_correcta(): void
+    {
+        config(['chatbot.ollama.url' => 'http://ollama.test', 'chatbot.ollama.model' => 'qwen3.5:9b']);
+        Http::fake(['ollama.test/api/chat' => Http::response([
+            'message' => ['role' => 'assistant', 'content' => "<think>pensando…</think>Las tandas cuestan 50 €."],
+            'done_reason' => 'stop', 'prompt_eval_count' => 800, 'eval_count' => 12,
+        ])]);
+
+        $reply = (new OllamaChatModel)->reply('INSTRUCCIONES', [['role' => 'user', 'content' => 'precio']]);
+
+        $this->assertSame('Las tandas cuestan 50 €.', $reply->text); // nunca se muestra el razonamiento
+        $this->assertSame('end_turn', $reply->stopReason);
+        Http::assertSent(fn ($request) => $request['model'] === 'qwen3.5:9b'
+            && $request['think'] === false
+            && $request['stream'] === false
+            && $request['messages'][0] === ['role' => 'system', 'content' => 'INSTRUCCIONES']
+            && $request['messages'][1]['content'] === 'precio');
+    }
+
+    public function test_respuesta_cortada_por_longitud_se_marca(): void
+    {
+        config(['chatbot.ollama.url' => 'http://ollama.test']);
+        Http::fake(['ollama.test/api/chat' => Http::response(['message' => ['content' => 'Texto largo'], 'done_reason' => 'length'])]);
+
+        $this->assertSame('max_tokens', (new OllamaChatModel)->reply('s', [['role' => 'user', 'content' => 'x']])->stopReason);
+    }
+
+    public function test_si_el_equipo_esta_apagado_el_visitante_ve_un_aviso(): void
+    {
+        config(['chatbot.ollama.url' => 'http://ollama.test']);
+        Http::fake(fn () => throw new ConnectionException('Connection refused'));
+        $this->app->instance(ChatModel::class, new OllamaChatModel);
+
+        $this->ask('¿Abrís el domingo?')->assertOk()->assertJson(['status' => 'api_busy', 'reply' => ChatbotService::MSG_BUSY]);
     }
 }
