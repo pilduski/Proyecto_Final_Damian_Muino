@@ -23,6 +23,7 @@ class Reservation extends Model
         'comments',
         'payment_type',
         'payment_status',
+        'payment_expires_at',
         'payment_amount',
         'total_price',
         'confirmation_email_sent',
@@ -34,6 +35,7 @@ class Reservation extends Model
         return [
             'reservation_date' => 'date:Y-m-d',
             // reservation_time se guarda como TIME; lo normalizamos a H:i con accessor.
+            'payment_expires_at' => 'datetime',
             'payment_amount' => 'decimal:2',
             'total_price' => 'decimal:2',
             'confirmation_email_sent' => 'boolean',
@@ -87,6 +89,59 @@ class Reservation extends Model
         return Carbon::parse(
             $this->reservation_date->format('Y-m-d').' '.$this->reservation_time
         );
+    }
+
+    /** Texto del estado del pago para mostrar en las vistas. */
+    public function getPaymentStatusLabelAttribute(): string
+    {
+        return match ($this->payment_status) {
+            'pending' => 'Pendiente de pago',
+            'paid' => 'Pagado',
+            'mock_paid' => 'Pagado (simulado)',
+            'failed' => 'Pago no completado',
+            default => (string) $this->payment_status,
+        };
+    }
+
+    /** Clase CSS de la etiqueta del estado del pago. */
+    public function getPaymentStatusBadgeAttribute(): string
+    {
+        return match ($this->payment_status) {
+            'paid', 'mock_paid' => 'badge-ok',
+            'pending' => 'badge-info',
+            default => 'badge-broken',
+        };
+    }
+
+    public function isAwaitingPayment(): bool
+    {
+        return $this->payment_status === 'pending' && $this->payment_expires_at !== null;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Reservas pendientes de pago caducadas                               */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Libera las reservas que se quedaron "pendientes de pago" más tiempo del
+     * permitido: dejan de ocupar moto y plaza. Se llama antes de comprobar la
+     * disponibilidad, así no hace falta ninguna tarea programada.
+     */
+    public static function releaseExpiredHolds(): int
+    {
+        $expired = static::query()
+            ->where('payment_status', 'pending')
+            ->whereNotNull('payment_expires_at')
+            ->where('payment_expires_at', '<', now())
+            ->get();
+
+        foreach ($expired as $reservation) {
+            $reservation->payments()->where('status', 'pending')->update(['status' => 'expired']);
+            $reservation->update(['payment_status' => 'failed']);
+            $reservation->delete();
+        }
+
+        return $expired->count();
     }
 
     /* ------------------------------------------------------------------ */

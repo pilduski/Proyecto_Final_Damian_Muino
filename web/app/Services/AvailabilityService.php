@@ -23,6 +23,9 @@ class AvailabilityService
      */
     public function forSlot(string $date, string $time, ?int $ignoreReservationId = null): array
     {
+        // Las reservas que no se pagaron a tiempo dejan de ocupar plaza.
+        Reservation::releaseExpiredHolds();
+
         $maxPerSlot = (int) config('motocross.max_per_slot', 5);
 
         $carbon = Carbon::parse($date);

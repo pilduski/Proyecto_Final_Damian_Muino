@@ -27,7 +27,7 @@
                                 <td>{{ number_format((float) $r->payment_amount, 2, ',', '.') }} €
                                     <span class="text-muted">({{ $r->payment_type === 'full' ? 'total' : '20%' }})</span>
                                 </td>
-                                <td><span class="badge badge-ok">{{ $r->payment_status }}</span></td>
+                                <td><span class="badge {{ $r->payment_status_badge }}">{{ $r->payment_status_label }}</span></td>
                             </tr>
                         @endforeach
                     </tbody>

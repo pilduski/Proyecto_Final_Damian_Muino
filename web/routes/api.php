@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\AvailabilityController;
 use App\Http\Controllers\Api\MotorbikeController;
 use App\Http\Controllers\Api\ReservationController;
+use App\Http\Controllers\Api\StripeWebhookController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,6 +19,9 @@ use Illuminate\Support\Facades\Route;
 // --- Públicas (sin token) ---
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+
+// Avisos de Stripe (se verifican con la firma del webhook, no con token).
+Route::post('/stripe/webhook', StripeWebhookController::class);
 
 // --- Protegidas (requieren token Sanctum) ---
 Route::middleware('auth:sanctum')->group(function () {
@@ -33,6 +37,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Reservas (index/show/store/update/destroy).
     Route::apiResource('reservations', ReservationController::class);
+
+    // URL de la página de pago de Stripe para una reserva pendiente (la app la abre en el navegador).
+    Route::post('/reservations/{reservation}/checkout', [ReservationController::class, 'checkout']);
 
     // --- Solo administradores ---
     Route::middleware('admin')->prefix('admin')->group(function () {
