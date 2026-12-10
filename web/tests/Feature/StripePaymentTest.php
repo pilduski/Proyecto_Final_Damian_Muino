@@ -194,4 +194,18 @@ class StripePaymentTest extends TestCase
         $this->get('/app/pago/cancelado')->assertOk()->assertSee('Pago no completado');
         $this->get('/app/pago/otra-cosa')->assertNotFound();
     }
+
+    public function test_la_clave_de_stripe_no_se_repite_entre_entornos(): void
+    {
+        $payment = $this->pendingReservation()->payments()->first();
+        $stripe = app(StripePaymentService::class);
+
+        config(['app.url' => 'https://motos.exileware.com']);
+        $production = $stripe->idempotencyKey('checkout', $payment);
+        config(['app.url' => 'http://localhost:8000']);
+        $local = $stripe->idempotencyKey('checkout', $payment);
+
+        $this->assertSame("checkout-motos.exileware.com-payment-{$payment->id}", $production);
+        $this->assertNotSame($production, $local);
+    }
 }

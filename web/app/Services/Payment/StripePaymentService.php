@@ -73,7 +73,7 @@ class StripePaymentService
             'cancel_url' => $fromApp
                 ? route('app.pago', 'cancelado')
                 : route('reservas.pago.cancelado', $reservation),
-        ], ['idempotency_key' => 'checkout-payment-'.$payment->id]);
+        ], ['idempotency_key' => $this->idempotencyKey('checkout', $payment)]);
 
         $payment->update([
             'transaction_reference' => $session->id,
@@ -146,7 +146,7 @@ class StripePaymentService
 
         $refund = $this->stripe()->refunds->create(
             ['payment_intent' => $paymentIntent, 'metadata' => ['reservation_id' => $reservation->id]],
-            ['idempotency_key' => 'refund-payment-'.$payment->id],
+            ['idempotency_key' => $this->idempotencyKey('refund', $payment)],
         );
 
         $payment->update([
@@ -158,6 +158,17 @@ class StripePaymentService
         ]);
 
         return true;
+    }
+
+    /**
+     * Clave para que Stripe no repita una operación. Lleva el dominio de la web porque
+     * local y producción comparten la cuenta de pruebas y los ids de pago se repiten.
+     */
+    public function idempotencyKey(string $operation, Payment $payment): string
+    {
+        $host = parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'local';
+
+        return "{$operation}-{$host}-payment-{$payment->id}";
     }
 
     /** Datos que se guardan de la sesión (sin datos de tarjeta). */
