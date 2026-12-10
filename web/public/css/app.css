@@ -213,7 +213,7 @@ tbody tr:hover { background: rgba(255,111,0,.06); }
 /* Calendario de ocupación */
 .cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem; }
 .cal-day { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; }
-.cal-day h3 { margin: 0 0 .6rem; font-size: 1rem; color: var(--text); text-transform: capitalize; }
+.cal-day h3 { margin: 0 0 .6rem; font-size: 1rem; color: var(--text); }
 .cal-slot { display: grid; grid-template-columns: 3.2rem 1fr 5.5rem; gap: .6rem; align-items: center; padding: .35rem 0; border-top: 1px solid var(--line); font-size: .9rem; }
 .cal-bar { height: .55rem; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
 .cal-bar span { display: block; height: 100%; background: var(--ok); }

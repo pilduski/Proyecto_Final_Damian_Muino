@@ -21,7 +21,7 @@
             @foreach ($days as $day)
                 @php $date = \Illuminate\Support\Carbon::parse($day['date'])->locale('es'); @endphp
                 <div class="cal-day">
-                    <h3>{{ $date->isoFormat('dddd D [de] MMMM') }}</h3>
+                    <h3>{{ \Illuminate\Support\Str::ucfirst($date->isoFormat('dddd D [de] MMMM')) }}</h3>
                     @foreach ($day['slots'] as $slot)
                         @php
                             $pct = $max_per_slot > 0 ? min(100, round($slot['taken'] * 100 / $max_per_slot)) : 0;
