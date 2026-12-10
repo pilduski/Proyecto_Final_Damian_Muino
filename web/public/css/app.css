@@ -214,6 +214,10 @@ tbody tr:hover { background: rgba(255,111,0,.06); }
 .video-loop { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid var(--line); }
 .video-loop iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
 .video-credit { font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
+.video-loop__consent { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: .8rem; padding: 1.5rem; text-align: center; color: var(--text-dim); background: var(--surface-2); }
+.video-loop__consent p { max-width: 440px; margin: 0; }
+.video-loop__consent a { font-size: .85rem; }
 .video-credit a { color: var(--text-dim); }
 
 /* Descarga de la app */
@@ -322,5 +326,7 @@ tbody tr:hover { background: rgba(255,111,0,.06); }
     background: var(--surface); border: 1px solid var(--line); border-left: 0; border-radius: var(--radius); box-shadow: var(--shadow);
     padding: .8rem 1rem; display: flex; gap: .8rem; align-items: center; font-size: .9rem; color: var(--text-dim); }
 .cookie-note[hidden] { display: none; }
+.cookie-note__buttons { display: flex; gap: .5rem; flex: none; }
+@media (max-width: 600px) { .cookie-note { flex-direction: column; align-items: stretch; } }
 .consent { display: flex; gap: .5rem; align-items: flex-start; font-size: .92rem; }
 .consent input { width: auto; margin-top: .2rem; }

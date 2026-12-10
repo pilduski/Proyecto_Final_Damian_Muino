@@ -52,7 +52,7 @@ return [
     // Aviso legal y privacidad.
     'legal' => [
         'owner' => env('LEGAL_OWNER', 'Damián Jesús Muiño Zalazar'),
-        'updated' => '9 de diciembre de 2026',
+        'updated' => '10 de diciembre de 2026',
     ],
 
     // Buzón que envía las confirmaciones y recibe el formulario de contacto.

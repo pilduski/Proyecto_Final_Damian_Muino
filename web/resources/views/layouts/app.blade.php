@@ -107,22 +107,28 @@
         </div>
     </footer>
 
-    {{-- Aviso de cookies: solo hay técnicas, es informativo. --}}
+    {{-- Aviso de cookies. El vídeo de YouTube solo se carga si se acepta; rechazar cuesta lo mismo. --}}
     <div id="cookie-note" class="cookie-note" role="region" aria-label="Aviso de cookies" hidden>
-        <span>Solo usamos cookies técnicas, necesarias para iniciar sesión y enviar formularios. Sin análisis ni publicidad. <a href="{{ route('cookies') }}">Más información</a></span>
-        <button type="button" class="btn btn-orange btn-sm" id="cookie-ok">Entendido</button>
+        <span>Usamos cookies técnicas, necesarias para iniciar sesión y enviar formularios. La portada tiene además un vídeo de YouTube, que solo se carga si lo aceptas. <a href="{{ route('cookies') }}">Más información</a></span>
+        <span class="cookie-note__buttons">
+            <button type="button" class="btn btn-ghost btn-sm" data-consent="no">Rechazar</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-consent="si">Aceptar vídeo</button>
+        </span>
     </div>
     <script>
+    // Consentimiento para YouTube, guardado en este navegador (consent-youtube: si / no).
+    window.motosConsent = {
+        get() { try { return localStorage.getItem('consent-youtube'); } catch { return null; } },
+        set(value) {
+            try { localStorage.setItem('consent-youtube', value); } catch {}
+            document.getElementById('cookie-note').hidden = true;
+            document.dispatchEvent(new CustomEvent('consent-change', { detail: value }));
+        },
+    };
     (() => {
         const note = document.getElementById('cookie-note');
-        let seen = false;
-        try { seen = localStorage.getItem('cookie-note') === '1'; } catch {}
-        if (seen) return;
-        note.hidden = false;
-        document.getElementById('cookie-ok').addEventListener('click', () => {
-            note.hidden = true;
-            try { localStorage.setItem('cookie-note', '1'); } catch {}
-        });
+        note.querySelectorAll('[data-consent]').forEach(b => b.addEventListener('click', () => motosConsent.set(b.dataset.consent)));
+        if (!motosConsent.get()) note.hidden = false;
     })();
     </script>
     @if (\App\Services\Chatbot\ChatbotService::isAvailable())

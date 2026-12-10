@@ -73,13 +73,16 @@ class LegalTest extends TestCase
         $this->get('/')->assertDontSee('play.google.com')->assertSee('próximamente');
     }
 
-    public function test_el_video_de_la_portada_usa_youtube_nocookie_y_esta_en_las_cookies(): void
+    public function test_el_video_de_youtube_solo_se_carga_con_consentimiento(): void
     {
+        // Sin consentimiento no hay iframe: la dirección va en un data-atributo y la carga el JS al aceptar.
         $this->get('/')->assertOk()
-            ->assertSee('youtube-nocookie.com/embed/azqPQzTWq_s', false)
-            ->assertSee('mute=1', false)
+            ->assertSee('data-video-src="https://www.youtube-nocookie.com/embed/azqPQzTWq_s', false)
+            ->assertDontSee('<iframe', false)
+            ->assertSee('Rechazar')->assertSee('Aceptar vídeo')
             ->assertSee('Wolfgang Schmerer');
-        $this->get('/cookies')->assertSee('youtube-nocookie.com');
+        $this->get('/cookies')->assertSee('youtube-nocookie.com')->assertSee('Solo se carga si lo aceptas', false)
+            ->assertSee('Rechazar o retirar el consentimiento');
 
         // Sin id no se muestra.
         config(['motocross.home_video.youtube_id' => '']);

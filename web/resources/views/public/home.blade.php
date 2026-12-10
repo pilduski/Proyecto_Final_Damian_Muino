@@ -27,12 +27,15 @@
 
     @php $video = config('motocross.home_video'); @endphp
     @if (! empty($video['youtube_id']))
-        {{-- Vídeo de YouTube en bucle y sin sonido (youtube-nocookie). --}}
+        {{-- Vídeo de YouTube en bucle y sin sonido (youtube-nocookie). Solo se carga con consentimiento. --}}
         <h2 class="mt-2">La pista en vídeo</h2>
-        <div class="video-loop">
-            <iframe src="https://www.youtube-nocookie.com/embed/{{ $video['youtube_id'] }}?autoplay=1&mute=1&loop=1&playlist={{ $video['youtube_id'] }}&controls=0&modestbranding=1&rel=0&playsinline=1"
-                    title="{{ $video['title'] }}" loading="lazy" tabindex="-1"
-                    allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="video-loop" id="home-video" data-title="{{ $video['title'] }}"
+             data-video-src="https://www.youtube-nocookie.com/embed/{{ $video['youtube_id'] }}?autoplay=1&mute=1&loop=1&playlist={{ $video['youtube_id'] }}&controls=0&modestbranding=1&rel=0&playsinline=1">
+            <div class="video-loop__consent">
+                <p>Este vídeo se carga desde YouTube, que recibe tu IP y puede guardar datos en tu navegador.</p>
+                <button type="button" class="btn btn-orange btn-sm" id="home-video-ok">Ver el vídeo</button>
+                <a href="{{ route('cookies') }}">Más información</a>
+            </div>
         </div>
         <p class="video-credit">Vídeo: <a href="https://www.youtube.com/watch?v={{ $video['youtube_id'] }}" target="_blank" rel="noopener">{{ $video['title'] }}</a>, de {{ $video['author'] }} (YouTube).</p>
     @endif
@@ -106,3 +109,26 @@
         <a href="{{ route('servicios') }}" class="btn btn-ghost">Ver servicios y precios</a>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+(() => {
+    const box = document.getElementById('home-video');
+    if (!box) return;
+    const load = () => {
+        if (box.querySelector('iframe')) return;
+        const f = document.createElement('iframe');
+        f.src = box.dataset.videoSrc;
+        f.title = box.dataset.title;
+        f.tabIndex = -1;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture';
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.replaceChildren(f);
+    };
+    document.getElementById('home-video-ok').addEventListener('click', () => motosConsent.set('si'));
+    document.addEventListener('consent-change', e => { if (e.detail === 'si') load(); });
+    if (motosConsent.get() === 'si') load();
+})();
+</script>
+@endpush
+

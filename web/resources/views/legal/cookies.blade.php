@@ -21,9 +21,29 @@
 
         <h2>Servicios de terceros</h2>
         <p>La página <em>Ubicación</em> carga el mapa desde OpenStreetMap y cdnjs (Cloudflare). Estos servicios no instalan cookies en esta web, pero reciben tu IP al descargar el mapa. Más información en la <a href="{{ route('privacidad') }}">política de privacidad</a>.</p>
-        <p>La portada incluye un vídeo de YouTube en su modo de privacidad mejorada (youtube-nocookie.com). Al reproducirse, YouTube (Google) recibe tu IP y puede guardar datos en tu navegador según su propia política. Puedes evitarlo bloqueando ese dominio en tu navegador.</p>
+        <p>La portada tiene un vídeo de YouTube en su modo de privacidad mejorada (youtube-nocookie.com). <strong>Solo se carga si lo aceptas</strong>, en el aviso de cookies o con el botón del propio vídeo. Al cargarse, YouTube (Google) recibe tu IP y puede guardar datos en tu navegador según su política de privacidad. Si no lo aceptas, no se conecta con YouTube.</p>
+
+        <h2>Tu elección</h2>
+        <p>Vídeo de YouTube: <strong id="consent-state">sin decidir</strong>. Tu elección se guarda solo en tu navegador y puedes cambiarla cuando quieras.</p>
+        <p>
+            <button type="button" class="btn btn-ghost btn-sm" data-consent-change="si">Aceptar el vídeo</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-consent-change="no">Rechazar o retirar el consentimiento</button>
+        </p>
 
         <h2>Cómo borrarlas</h2>
         <p>Puedes borrar o bloquear las cookies desde la configuración de tu navegador. Si bloqueas las cookies técnicas, no podrás iniciar sesión ni enviar formularios.</p>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+(() => {
+    const state = document.getElementById('consent-state');
+    const show = v => { state.textContent = v === 'si' ? 'aceptado' : v === 'no' ? 'rechazado' : 'sin decidir'; };
+    document.querySelectorAll('[data-consent-change]').forEach(b => b.addEventListener('click', () => motosConsent.set(b.dataset.consentChange)));
+    document.addEventListener('consent-change', e => show(e.detail));
+    show(motosConsent.get());
+})();
+</script>
+@endpush
+
