@@ -72,4 +72,17 @@ class LegalTest extends TestCase
     {
         $this->get('/')->assertDontSee('play.google.com')->assertSee('próximamente');
     }
+
+    public function test_el_video_de_la_portada_usa_youtube_nocookie_y_esta_en_las_cookies(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('youtube-nocookie.com/embed/azqPQzTWq_s', false)
+            ->assertSee('mute=1', false)
+            ->assertSee('Wolfgang Schmerer');
+        $this->get('/cookies')->assertSee('youtube-nocookie.com');
+
+        // Sin id no se muestra.
+        config(['motocross.home_video.youtube_id' => '']);
+        $this->get('/')->assertDontSee('youtube-nocookie.com', false);
+    }
 }

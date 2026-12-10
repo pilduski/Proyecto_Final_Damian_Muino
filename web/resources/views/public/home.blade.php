@@ -25,6 +25,18 @@
         seguridad y atención personalizada.
     </p>
 
+    @php $video = config('motocross.home_video'); @endphp
+    @if (! empty($video['youtube_id']))
+        {{-- Vídeo de YouTube en bucle y sin sonido (youtube-nocookie). --}}
+        <h2 class="mt-2">La pista en vídeo</h2>
+        <div class="video-loop">
+            <iframe src="https://www.youtube-nocookie.com/embed/{{ $video['youtube_id'] }}?autoplay=1&mute=1&loop=1&playlist={{ $video['youtube_id'] }}&controls=0&modestbranding=1&rel=0&playsinline=1"
+                    title="{{ $video['title'] }}" loading="lazy" tabindex="-1"
+                    allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="video-credit">Vídeo: <a href="https://www.youtube.com/watch?v={{ $video['youtube_id'] }}" target="_blank" rel="noopener">{{ $video['title'] }}</a>, de {{ $video['author'] }} (YouTube).</p>
+    @endif
+
     <h2 class="mt-2">Algunas de nuestras motos</h2>
     @if ($motorbikes->isEmpty())
         <p class="empty">Todavía no hay motos publicadas.</p>

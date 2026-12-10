@@ -7,6 +7,7 @@ use App\Services\Chatbot\ChatGuard;
 use App\Services\Chatbot\ChatModel;
 use App\Services\Chatbot\ChatReply;
 use App\Services\Chatbot\OllamaChatModel;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -37,6 +38,8 @@ class FakeChatModel implements ChatModel
  */
 class ChatbotTest extends TestCase
 {
+    use RefreshDatabase;
+
     private FakeChatModel $model;
 
     protected function setUp(): void

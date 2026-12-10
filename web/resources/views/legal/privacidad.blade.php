@@ -45,6 +45,7 @@
         <h2>5. A quién se comunican tus datos</h2>
         <p>A nadie con fines comerciales. Los datos se guardan en un servidor de <strong>IONOS</strong> en España (Unión Europea), que actúa como proveedor de alojamiento. El correo sale de nuestro propio servidor de exileware.com.</p>
         <p>La página <em>Ubicación</em> carga el mapa de <strong>OpenStreetMap</strong> y la librería Leaflet desde <strong>cdnjs (Cloudflare)</strong>; al verla, esos servicios reciben tu IP. El botón <em>Cómo llegar</em> abre Google Maps solo si lo pulsas.</p>
+        <p>La portada muestra un vídeo de <strong>YouTube</strong> (Google) en modo de privacidad mejorada; al cargarlo, YouTube recibe tu IP.</p>
 
         <h2>6. Tus derechos</h2>
         <p>Puedes pedir el acceso, la rectificación o la supresión de tus datos, oponerte a su tratamiento, limitarlo o pedir su portabilidad, y retirar tu consentimiento en cualquier momento, escribiendo a <a href="mailto:{{ $email }}">{{ $email }}</a>. Te responderemos en un plazo máximo de un mes.</p>

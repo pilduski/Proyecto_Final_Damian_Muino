@@ -29,6 +29,7 @@
 
         <h2>Enlaces externos</h2>
         <p>La web enlaza a servicios de terceros (OpenStreetMap, Google Maps y fichas de pistas de motocross). La página <em>Ubicación</em> muestra pistas públicas de otros negocios solo como información: no tenemos relación con ellas ni respondemos de su contenido.</p>
+        <p>El vídeo de la portada es de su autor y se muestra con el reproductor de YouTube, con su nombre y un enlace al original.</p>
 
         <h2>Responsabilidad</h2>
         <p>Al ser un proyecto académico, la información se ofrece tal cual y puede contener errores. El asistente virtual es automático y sus respuestas son orientativas.</p>

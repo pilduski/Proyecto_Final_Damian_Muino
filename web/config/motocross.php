@@ -58,6 +58,13 @@ return [
     // Buzón que envía las confirmaciones y recibe el formulario de contacto.
     'contact_email' => env('CONTACT_EMAIL', 'reservas@exileware.com'),
 
+    // Vídeo de la portada (YouTube, modo de privacidad mejorada). Sin id no se muestra.
+    'home_video' => [
+        'youtube_id' => env('HOME_VIDEO_ID', 'azqPQzTWq_s'),
+        'title' => 'Motocross Extrem Circuit Cartama',
+        'author' => 'Wolfgang Schmerer',
+    ],
+
     // Interruptores del pago simulado y del email.
     'mock' => [
         'payment' => (bool) env('MOCK_PAYMENT_ENABLED', true),

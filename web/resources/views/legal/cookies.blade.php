@@ -21,6 +21,7 @@
 
         <h2>Servicios de terceros</h2>
         <p>La página <em>Ubicación</em> carga el mapa desde OpenStreetMap y cdnjs (Cloudflare). Estos servicios no instalan cookies en esta web, pero reciben tu IP al descargar el mapa. Más información en la <a href="{{ route('privacidad') }}">política de privacidad</a>.</p>
+        <p>La portada incluye un vídeo de YouTube en su modo de privacidad mejorada (youtube-nocookie.com). Al reproducirse, YouTube (Google) recibe tu IP y puede guardar datos en tu navegador según su propia política. Puedes evitarlo bloqueando ese dominio en tu navegador.</p>
 
         <h2>Cómo borrarlas</h2>
         <p>Puedes borrar o bloquear las cookies desde la configuración de tu navegador. Si bloqueas las cookies técnicas, no podrás iniciar sesión ni enviar formularios.</p>
