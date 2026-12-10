@@ -13,8 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 /**
- * Autenticación de la API mediante Laravel Sanctum (tokens personales).
- * La app Android guarda el token y lo envía en "Authorization: Bearer <token>".
+ * Login de la API con Sanctum. La app guarda el token y lo manda como Bearer.
  */
 class AuthController extends Controller
 {
@@ -57,7 +56,7 @@ class AuthController extends Controller
         ], 'Sesión iniciada');
     }
 
-    /** POST /api/logout — revoca el token usado en la petición. */
+    /** POST /api/logout: revoca el token de la petición. */
     public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete();
@@ -65,7 +64,7 @@ class AuthController extends Controller
         return $this->ok(null, 'Sesión cerrada');
     }
 
-    /** GET /api/user — datos del usuario autenticado. */
+    /** GET /api/user */
     public function user(Request $request): JsonResponse
     {
         return $this->ok(new UserResource($request->user()));

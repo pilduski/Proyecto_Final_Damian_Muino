@@ -3,16 +3,14 @@
 namespace App\Services\Chatbot;
 
 /**
- * Barandillas del asistente que no dependen del modelo:
- *  - limpian y validan lo que escribe el usuario ANTES de enviarlo a Anthropic,
- *  - revisan lo que responde el modelo ANTES de enseñarlo.
+ * Filtros del asistente que no dependen del modelo: revisan lo que escribe el usuario
+ * antes de mandarlo y lo que responde el modelo antes de enseñarlo.
  */
 class ChatGuard
 {
     /**
-     * Frases típicas de intentos de manipular al asistente. No es infalible
-     * (por eso las instrucciones del sistema también lo cubren), pero corta lo
-     * más habitual sin gastar una llamada a la API.
+     * Frases típicas para manipular al asistente. No lo cubre todo, pero corta lo
+     * más habitual sin llamar al modelo.
      */
     private const INJECTION_PATTERNS = [
         '/\b(ignora|olvida|omite|salta(te)?)\b.{0,40}\b(instrucciones|reglas|indicaciones|prompt)\b/iu',
@@ -25,7 +23,7 @@ class ChatGuard
         '/<\/?(system|instructions|assistant)>/i',
     ];
 
-    /** Normaliza el texto: sin etiquetas HTML, sin caracteres de control, espacios recortados. */
+    /** Quita HTML, caracteres de control y espacios sobrantes. */
     public function clean(string $text): string
     {
         $text = strip_tags($text);
@@ -46,7 +44,7 @@ class ChatGuard
     }
 
     /**
-     * Datos que NO deben salir hacia la API: tarjetas (con Luhn), IBAN y DNI/NIE.
+     * Tarjetas (con Luhn), IBAN y DNI/NIE, que no se mandan al modelo.
      * Devuelve el tipo detectado o null.
      */
     public function sensitiveData(string $text): ?string
@@ -68,7 +66,7 @@ class ChatGuard
         return null;
     }
 
-    /** Sustituye emails y teléfonos por marcadores antes de enviar el texto. */
+    /** Tapa emails y teléfonos antes de mandar el texto. */
     public function redactContactData(string $text): string
     {
         $text = preg_replace('/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i', '[email]', $text) ?? $text;
@@ -77,8 +75,8 @@ class ChatGuard
     }
 
     /**
-     * Revisa la respuesta del modelo. Devuelve null si debe descartarse entera
-     * (p. ej. porque contiene el marcador secreto de las instrucciones).
+     * Revisa la respuesta del modelo. Devuelve null si hay que descartarla
+     * (por ejemplo, si trae el marcador secreto de las instrucciones).
      *
      * @param  list<string>  $allowedHosts
      */
@@ -88,7 +86,7 @@ class ChatGuard
             return null;
         }
 
-        // Quita enlaces a dominios que no están en la lista permitida.
+        // Quita enlaces a dominios no permitidos.
         $text = preg_replace_callback('~https?://[^\s<>()"\']+~i', function (array $m) use ($allowedHosts) {
             $host = strtolower((string) parse_url($m[0], PHP_URL_HOST));
 

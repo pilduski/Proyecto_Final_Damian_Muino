@@ -2,7 +2,6 @@ package com.exileware.motos.data.model
 
 import com.google.gson.annotations.SerializedName
 
-/** Body de POST login -> { email, password } */
 data class LoginRequest(
     val email: String,
     val password: String
@@ -14,7 +13,7 @@ data class RegisterRequest(
     val phone: String?,
     val password: String,
     @SerializedName("password_confirmation") val passwordConfirmation: String,
-    // La API exige aceptar la política de privacidad (RGPD).
+    // Aceptación de la privacidad, obligatoria.
     val privacy: Boolean
 )
 

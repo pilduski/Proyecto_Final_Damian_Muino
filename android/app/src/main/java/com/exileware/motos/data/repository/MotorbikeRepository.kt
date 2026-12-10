@@ -13,7 +13,6 @@ class MotorbikeRepository(private val api: ApiService) {
         )
     }
 
-    /** Detalle de una moto por id. */
     suspend fun getMotorbike(id: Int): Resource<Motorbike> {
         return safeApiCall(
             apiCall = { api.getMotorbike(id) },

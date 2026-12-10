@@ -43,7 +43,7 @@
         </div>
     @endif
 
-    {{-- Descarga de la app móvil --}}
+    {{-- Descarga de la app --}}
     <section class="app-promo mt-2">
         <div class="app-promo__text">
             <span class="app-promo__badge">App para Android</span>
@@ -57,7 +57,7 @@
                 <li>Avisos de confirmación</li>
             </ul>
             <div class="store-badges">
-                {{-- El botón solo aparece cuando la APK está publicada de verdad. --}}
+                {{-- El botón solo sale si la APK está publicada. --}}
                 @if (file_exists(public_path('downloads/motos-app.apk')))
                     <a href="{{ asset('downloads/motos-app.apk') }}" class="btn btn-orange">Descargar APK</a>
                 @else
@@ -71,7 +71,7 @@
             <div class="phone">
                 <span class="phone__notch"></span>
                 <div class="phone__screen">
-                    <div class="phone__appbar">🏍️ Mis reservas</div>
+                    <div class="phone__appbar">Mis reservas</div>
                     <div class="phone__card">
                         <strong>Sáb 06/06 · 10:00</strong>
                         <span>Rayo · <em>Pagado</em></span>

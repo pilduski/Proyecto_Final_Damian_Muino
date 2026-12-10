@@ -23,7 +23,7 @@ class MotorbikeFactory extends Factory
         ];
     }
 
-    /** Moto averiada / en reparación (no reservable). */
+    /** Moto averiada. */
     public function broken(): static
     {
         return $this->state(fn (array $attributes) => [

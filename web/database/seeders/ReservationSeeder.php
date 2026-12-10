@@ -14,7 +14,7 @@ class ReservationSeeder extends Seeder
 {
     public function run(): void
     {
-        // Idempotente: si ya hay reservas, no volvemos a crear ejemplos.
+        // Si ya hay reservas no se crean más.
         if (Reservation::exists()) {
             return;
         }
@@ -26,20 +26,19 @@ class ReservationSeeder extends Seeder
             return;
         }
 
-        // Próximos fin de semana (estrictamente posteriores a hoy).
+        // Próximos fines de semana.
         $saturday = Carbon::today()->next(Carbon::SATURDAY);
         $sunday = Carbon::today()->next(Carbon::SUNDAY);
         $nextSaturday = $saturday->copy()->addWeek();
 
-        // Reservas FUTURAS. Mismo turno (sábado 10:00) con dos pilotos y motos
-        // distintas para demostrar el aforo. Tres turnos distintos en total.
+        // Reservas futuras: dos pilotos en el mismo turno y tres turnos en total.
         $this->make($users[0], $motorbikes[0], $saturday, '10:00', 'deposit');
         $this->make($users[1 % $users->count()], $motorbikes[1], $saturday, '10:00', 'full');
         $this->make($users[0], $motorbikes[2], $saturday, '11:00', 'full');
         $this->make($users[2 % $users->count()], $motorbikes[3], $sunday, '12:00', 'deposit');
         $this->make($users[1 % $users->count()], $motorbikes[0], $nextSaturday, '10:00', 'deposit');
 
-        // Reserva PASADA (no debe aparecer en "reservas futuras").
+        // Una reserva pasada.
         $lastSaturday = Carbon::today()->previous(Carbon::SATURDAY);
         $this->make($users[0], $motorbikes[0], $lastSaturday, '11:00', 'full', past: true);
     }
@@ -75,7 +74,7 @@ class ReservationSeeder extends Seeder
             'raw_response' => ['provider' => 'mock', 'status' => 'succeeded', 'livemode' => false],
         ]);
 
-        // Aviso simulado por email.
+        // Aviso por email.
         NotificationLog::create([
             'reservation_id' => $reservation->id,
             'user_id' => $user->id,

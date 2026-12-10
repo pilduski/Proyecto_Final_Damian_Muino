@@ -1,14 +1,6 @@
-# Túnel del asistente de motos.exileware.com
-#
-# Publica el Ollama de este PC (10.20.0.1:11434, red del laboratorio IAOS) en
-# 127.0.0.1:11434 del servidor, a través de SSH. Ollama nunca queda expuesto a
-# internet y no se abre ningún puerto en el firewall.
-#
-# La clave ~/.ssh/tunel_ollama solo puede hacer este reenvío (usuario
-# "tunel-ollama" del servidor, sin terminal ni comandos).
-#
-# Se queda en bucle: si el túnel se cae (PC suspendido, corte de red, reinicio
-# del servidor), vuelve a conectar a los pocos segundos.
+# Túnel SSH del asistente: deja el Ollama de este PC (10.20.0.1:11434) en
+# 127.0.0.1:11434 del servidor. La clave ~/.ssh/tunel_ollama solo sirve para
+# este reenvío (usuario tunel-ollama, sin terminal). Si se cae, reconecta.
 
 $ErrorActionPreference = 'Continue'
 $key = Join-Path $env:USERPROFILE '.ssh\tunel_ollama'
@@ -21,9 +13,8 @@ function Write-Log([string] $msg) {
 
 Write-Log 'Arranque del túnel'
 while ($true) {
-    # Precarga del modelo en la GPU (en segundo plano): así el primer visitante
-    # no espera la carga en frío, que desde disco puede pasar del minuto.
-    # Proceso independiente (no Start-Job): si este script se cierra, no arrastra nada.
+    # Precarga el modelo para que la primera pregunta no espere la carga en frío.
+    # Va en un proceso aparte (no Start-Job) para que no dependa de este script.
     $warm = "try { Invoke-RestMethod -Uri 'http://10.20.0.1:11434/api/generate' -Method Post -ContentType 'application/json' -TimeoutSec 180 " +
             "-Body '{""model"":""qwen3.5:9b"",""prompt"":""hola"",""think"":false,""stream"":false,""keep_alive"":""2h"",""options"":{""num_predict"":1}}' | Out-Null } catch {}"
     Start-Process -FilePath 'powershell.exe' -WindowStyle Hidden -ArgumentList '-NoProfile', '-Command', $warm

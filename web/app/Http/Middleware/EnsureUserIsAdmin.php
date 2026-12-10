@@ -7,10 +7,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Permite el paso solo a usuarios con rol "admin".
- *
- * Se registra con el alias "admin" en bootstrap/app.php y se usa tanto en las
- * rutas web del panel de administración como en las rutas /api/admin/*.
+ * Solo deja pasar al rol admin. Alias "admin" en bootstrap/app.php, para el panel y /api/admin.
  */
 class EnsureUserIsAdmin
 {
@@ -19,7 +16,7 @@ class EnsureUserIsAdmin
         $user = $request->user();
 
         if (! $user || ! $user->isAdmin()) {
-            // Para la API devolvemos JSON; para la web, un 403 normal.
+            // JSON en la API, 403 normal en la web.
             if ($request->expectsJson()) {
                 return response()->json([
                     'success' => false,

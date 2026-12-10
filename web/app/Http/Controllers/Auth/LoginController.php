@@ -22,7 +22,7 @@ class LoginController extends Controller
     {
         $credentials = $request->only('email', 'password');
 
-        // Si la cuenta existe y está bloqueada, no permitir ni intentar el login.
+        // Cuenta bloqueada: no se intenta el login.
         $user = User::where('email', $credentials['email'])->first();
         if ($user && $user->isBlocked()) {
             throw ValidationException::withMessages([

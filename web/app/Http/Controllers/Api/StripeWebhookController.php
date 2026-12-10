@@ -15,9 +15,8 @@ use Stripe\Webhook;
 /**
  * POST /api/stripe/webhook
  *
- * Stripe avisa aquí de lo que pasa con cada pago. Solo se acepta si la firma
- * (cabecera Stripe-Signature) cuadra con nuestro secreto de webhook, así nadie
- * puede marcar una reserva como pagada haciéndose pasar por Stripe.
+ * Avisos de Stripe sobre los pagos. Solo se aceptan si la cabecera Stripe-Signature
+ * cuadra con el secreto del webhook.
  */
 class StripeWebhookController extends Controller
 {
@@ -48,7 +47,7 @@ class StripeWebhookController extends Controller
         }
 
         match ($event->type) {
-            // Pago con tarjeta: llega ya pagado. Pagos diferidos: llega después el "async_payment_succeeded".
+            // Con tarjeta llega ya pagado; los pagos diferidos llegan con async_payment_succeeded.
             'checkout.session.completed', 'checkout.session.async_payment_succeeded' => $reservations->confirmStripePayment($payment, $object),
             'checkout.session.expired', 'checkout.session.async_payment_failed' => $reservations->expireStripePayment($payment, $object),
             default => null,

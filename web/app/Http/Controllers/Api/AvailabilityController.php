@@ -16,7 +16,7 @@ class AvailabilityController extends Controller
 
     /**
      * GET /api/availability?date=YYYY-MM-DD&time=HH:MM
-     * Devuelve las motos disponibles, las plazas libres y si el turno está lleno.
+     * Motos libres, plazas y si el turno está lleno.
      */
     public function index(Request $request, AvailabilityService $availability): JsonResponse
     {

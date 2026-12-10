@@ -2,5 +2,5 @@
 
 namespace App\Services\Chatbot;
 
-/** El modelo no está disponible (equipo apagado, túnel caído, tiempo agotado…). */
+/** Modelo no disponible (equipo apagado, túnel caído o tiempo agotado). */
 class ChatModelUnavailable extends \RuntimeException {}

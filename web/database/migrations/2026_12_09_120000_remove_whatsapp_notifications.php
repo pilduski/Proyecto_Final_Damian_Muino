@@ -8,8 +8,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Se deja de avisar por WhatsApp: las confirmaciones van solo por email.
-     * Se borran los avisos simulados de WhatsApp y la marca de la reserva.
+     * Las confirmaciones pasan a ir solo por email: se quitan los avisos de WhatsApp.
      */
     public function up(): void
     {

@@ -38,11 +38,10 @@ class ReservationAdapter(
         fun bind(reservation: Reservation) {
             val ctx = binding.root.context
 
-            // Fecha y hora: "Sáb 19/12 · 10:00".
+            // Sáb 19/12 · 10:00
             binding.tvDateTime.text =
                 "${formatDate(reservation.reservationDate)} · ${reservation.reservationTime}"
 
-            // Moto (puede venir null si la API no la incluyera).
             val motorbike = reservation.motorbike
             binding.tvMotorbike.text = when {
                 motorbike == null -> "—"
@@ -50,7 +49,7 @@ class ReservationAdapter(
                 else -> "${motorbike.name} · ${motorbike.model}"
             }
 
-            // Tipo de pago + importe (señal o total) y estado con su color.
+            // Tipo de pago, importe y estado.
             val tipo = ctx.getString(
                 if (reservation.paymentType == "deposit") R.string.payment_type_deposit
                 else R.string.payment_type_full
@@ -65,7 +64,7 @@ class ReservationAdapter(
             binding.tvStatus.text = ctx.getString(statusText)
             binding.tvStatus.setTextColor(ContextCompat.getColor(ctx, statusColor))
 
-            // "Pagar" solo si la reserva espera el pago con Stripe.
+            // Pagar solo si está pendiente en Stripe.
             binding.btnPay.visibility = if (reservation.isAwaitingPayment) View.VISIBLE else View.GONE
             binding.btnPay.setOnClickListener { onPay(reservation) }
             binding.btnEdit.setOnClickListener { onEdit(reservation) }
@@ -84,7 +83,6 @@ class ReservationAdapter(
         private val SPANISH = Locale("es", "ES")
         private val DATE_FORMAT = DateTimeFormatter.ofPattern("EEE dd/MM", SPANISH)
 
-        // DiffUtil compara items para animar solo lo que cambia.
         private val DIFF = object : DiffUtil.ItemCallback<Reservation>() {
             override fun areItemsTheSame(old: Reservation, new: Reservation) = old.id == new.id
             override fun areContentsTheSame(old: Reservation, new: Reservation) = old == new

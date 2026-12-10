@@ -39,19 +39,19 @@ class User extends Authenticatable
         ];
     }
 
-    /** ¿Es administrador? Usado por el middleware y las vistas. */
+    /** Rol admin. */
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
     }
 
-    /** ¿Tiene el acceso bloqueado por el administrador? */
+    /** Bloqueado por el admin. */
     public function isBlocked(): bool
     {
         return (bool) $this->is_blocked;
     }
 
-    /** Reservas que pertenecen al usuario. */
+    /** Reservas del usuario. */
     public function reservations(): HasMany
     {
         return $this->hasMany(Reservation::class);

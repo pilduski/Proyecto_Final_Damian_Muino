@@ -8,7 +8,7 @@ import com.exileware.motos.data.model.ReservationRequest
 import com.exileware.motos.util.Resource
 class ReservationRepository(private val api: ApiService) {
 
-    /** Reservas futuras del usuario (o todas, si es admin). */
+    /** Reservas futuras (todas si es admin). */
     suspend fun getReservations(): Resource<List<Reservation>> {
         return safeApiCall(
             apiCall = { api.getReservations() },
@@ -16,7 +16,7 @@ class ReservationRepository(private val api: ApiService) {
         )
     }
 
-    /** Detalle de una reserva (lo usa el formulario al editar). */
+    /** Detalle, para editar. */
     suspend fun getReservation(id: Int): Resource<Reservation> {
         return safeApiCall(
             apiCall = { api.getReservation(id) },
@@ -24,7 +24,6 @@ class ReservationRepository(private val api: ApiService) {
         )
     }
 
-    /** Disponibilidad para una fecha y hora concretas. */
     suspend fun getAvailability(date: String, time: String): Resource<Availability> {
         return safeApiCall(
             apiCall = { api.getAvailability(date, time) },
@@ -32,7 +31,6 @@ class ReservationRepository(private val api: ApiService) {
         )
     }
 
-    /** Crea una reserva nueva (HTTP 201). */
     suspend fun createReservation(request: ReservationRequest): Resource<Reservation> {
         return safeApiCall(
             apiCall = { api.createReservation(request) },
@@ -40,7 +38,6 @@ class ReservationRepository(private val api: ApiService) {
         )
     }
 
-    /** Actualiza una reserva existente. */
     suspend fun updateReservation(id: Int, request: ReservationRequest): Resource<Reservation> {
         return safeApiCall(
             apiCall = { api.updateReservation(id, request) },
@@ -48,7 +45,7 @@ class ReservationRepository(private val api: ApiService) {
         )
     }
 
-    /** URL de la página de pago de Stripe para una reserva pendiente. */
+    /** URL de pago de Stripe. */
     suspend fun checkout(id: Int): Resource<Checkout> {
         return safeApiCall(
             apiCall = { api.checkout(id) },
@@ -56,7 +53,7 @@ class ReservationRepository(private val api: ApiService) {
         )
     }
 
-    /** Elimina (cancela) una reserva. Si estaba pagada con Stripe, la API la reembolsa. */
+    /** Cancela la reserva. Si estaba pagada, la API devuelve el dinero. */
     suspend fun deleteReservation(id: Int): Resource<Unit> {
         return safeApiCall(
             apiCall = { api.deleteReservation(id) },

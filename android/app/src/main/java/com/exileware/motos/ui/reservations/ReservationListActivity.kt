@@ -47,13 +47,12 @@ class ReservationListActivity : AppCompatActivity() {
         observeDelete()
         observeCheckout()
 
-        // Carga inicial.
         viewModel.loadReservations()
     }
 
     override fun onResume() {
         super.onResume()
-        // Al volver del formulario, refrescamos para ver cambios.
+        // Al volver del formulario o del pago.
         viewModel.loadReservations()
     }
 
@@ -72,7 +71,7 @@ class ReservationListActivity : AppCompatActivity() {
         binding.swipeRefresh.setOnRefreshListener { viewModel.loadReservations() }
     }
 
-    /** Abre el formulario; si id es null -> crear, si no -> editar. */
+    /** Formulario: null para crear, id para editar. */
     private fun openForm(reservationId: Int?) {
         val intent = Intent(this, ReservationFormActivity::class.java)
         if (reservationId != null) {
@@ -95,7 +94,6 @@ class ReservationListActivity : AppCompatActivity() {
             .show()
     }
 
-    // OBSERVADORES
 
     private fun observeReservations() {
         lifecycleScope.launch {
@@ -103,7 +101,7 @@ class ReservationListActivity : AppCompatActivity() {
                 viewModel.reservations.collect { state ->
                     when (state) {
                         is Resource.Loading -> {
-                            // Solo mostramos el spinner central si no es un swipe.
+                            // Al refrescar deslizando no se enseña la rueda central.
                             if (!binding.swipeRefresh.isRefreshing) {
                                 binding.progressBar.visibility = View.VISIBLE
                             }
@@ -149,7 +147,7 @@ class ReservationListActivity : AppCompatActivity() {
         }
     }
 
-    /** Pide la página de pago de Stripe y la abre en el navegador. */
+    /** Abre el pago de Stripe en el navegador. */
     private fun observeCheckout() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -173,7 +171,6 @@ class ReservationListActivity : AppCompatActivity() {
         }
     }
 
-    // MENÚ
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.menu_reservation_list, menu)
@@ -198,10 +195,10 @@ class ReservationListActivity : AppCompatActivity() {
         }
     }
 
-    /** Cierra sesión: avisa al servidor, limpia local y vuelve al login. */
+    /** Cierra la sesión y vuelve al login. */
     private fun doLogout() {
         lifecycleScope.launch {
-            // El repositorio limpia el token aunque la llamada falle.
+            // El token se borra aunque falle la llamada.
             ServiceLocator.authRepository.logout()
             val intent = Intent(this@ReservationListActivity, LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

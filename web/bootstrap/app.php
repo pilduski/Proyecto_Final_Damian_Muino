@@ -19,25 +19,23 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // Alias de los middlewares de control de acceso.
+        // Alias de los middlewares de acceso.
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
             'active' => EnsureUserIsActive::class,
         ]);
 
-        // El control de "usuario bloqueado" se aplica a TODA petición autenticada
-        // (web + API) para que un bloqueo en vivo cierre la sesión en el siguiente click.
+        // Usuario bloqueado: se comprueba en cada petición, web y API.
         $middleware->appendToGroup('web', EnsureUserIsActive::class);
         $middleware->appendToGroup('api', EnsureUserIsActive::class);
 
-        // La app corre tras el reverse-proxy Apache del VPS: confiamos en sus
-        // cabeceras X-Forwarded-* para detectar el HTTPS y la IP real.
+        // Detrás del Apache del VPS: se fía de X-Forwarded-* para el HTTPS y la IP.
         $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $isApi = fn (Request $request) => $request->is('api/*') || $request->expectsJson();
 
-        // Reglas de negocio incumplidas (turno lleno, moto averiada, etc.).
+        // Reglas de la pista incumplidas.
         $exceptions->render(function (BusinessRuleException $e, Request $request) use ($isApi) {
             if ($isApi($request)) {
                 return response()->json([
@@ -50,7 +48,7 @@ return Application::configure(basePath: dirname(__DIR__))
             return back()->withInput()->withErrors([$e->field => $e->getMessage()]);
         });
 
-        // Validación → JSON uniforme en la API.
+        // Errores de validación en JSON en la API.
         $exceptions->render(function (ValidationException $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([
@@ -71,7 +69,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        // 403, 404, 405... en la API (incluye route model binding y autorización).
+        // 403, 404, 405 en la API.
         $exceptions->render(function (HttpExceptionInterface $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([

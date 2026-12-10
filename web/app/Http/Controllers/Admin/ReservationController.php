@@ -12,15 +12,14 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 /**
- * Gestión de TODAS las reservas para el administrador (web).
+ * Reservas de todos los pilotos, para el administrador.
  */
 class ReservationController extends Controller
 {
     public function __construct(private readonly ReservationService $reservations) {}
 
     /**
-     * Listado. Por defecto solo reservas futuras; con ?all=1 muestra todas
-     * (incluidas las pasadas) para poder consultarlas.
+     * Listado de reservas futuras. Con ?all=1 salen también las pasadas.
      */
     public function index(Request $request): View
     {

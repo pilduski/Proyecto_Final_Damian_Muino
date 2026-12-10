@@ -20,8 +20,7 @@ class ReservationController extends Controller
 
     /**
      * GET /api/reservations
-     * Usuario normal: solo sus reservas futuras. Admin: todas las futuras.
-     * Siempre ordenadas de más próxima a más lejana.
+     * Reservas futuras del piloto (el admin ve todas), de la más próxima a la más lejana.
      */
     public function index(Request $request): JsonResponse
     {
@@ -64,7 +63,7 @@ class ReservationController extends Controller
         return $this->ok($resource, 'Reserva creada correctamente', 201);
     }
 
-    /** POST /api/reservations/{reservation}/checkout → URL de pago de Stripe. */
+    /** POST /api/reservations/{reservation}/checkout: URL de pago de Stripe. */
     public function checkout(Request $request, Reservation $reservation): JsonResponse
     {
         $this->authorize('update', $reservation);

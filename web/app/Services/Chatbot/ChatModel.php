@@ -3,8 +3,7 @@
 namespace App\Services\Chatbot;
 
 /**
- * El modelo de lenguaje que responde al asistente. Separado en una interfaz
- * para que los tests usen uno falso y no gasten llamadas a la API.
+ * Modelo que responde en el asistente. Es una interfaz para usar uno falso en los tests.
  */
 interface ChatModel
 {

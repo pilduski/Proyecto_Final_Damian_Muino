@@ -10,7 +10,7 @@ class ExampleTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * La home pública debe responder correctamente (consulta motos en BD).
+     * La portada responde bien.
      */
     public function test_the_application_returns_a_successful_response(): void
     {

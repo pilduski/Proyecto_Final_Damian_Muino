@@ -9,7 +9,7 @@ import com.exileware.motos.R
 
 object Browser {
 
-    /** Abre una URL (pago de Stripe, política de privacidad...) en el navegador del móvil. */
+    /** Abre una URL en el navegador (pago, privacidad). */
     fun open(context: Context, url: String) {
         try {
             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))

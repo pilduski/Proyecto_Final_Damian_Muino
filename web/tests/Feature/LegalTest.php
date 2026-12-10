@@ -7,7 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
-/** Información legal y consentimientos (RGPD / LOPDGDD / LSSI). */
+/** Páginas legales y consentimiento (RGPD, LOPDGDD y LSSI). */
 class LegalTest extends TestCase
 {
     use RefreshDatabase;

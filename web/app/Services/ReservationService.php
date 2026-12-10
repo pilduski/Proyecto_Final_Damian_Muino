@@ -14,16 +14,8 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Servicio central de reservas.
- *
- * Concentra TODA la lógica de negocio para no ensuciar los controladores:
- *  - Validación de las reglas de la pista (fin de semana, horario, aforo, etc.).
- *  - Cálculo del precio y del importe a pagar.
- *  - Creación / actualización / cancelación de reservas (en transacción).
- *  - Orquestación del pago (simulado o Stripe) y de los aviso por email.
- *
- * Tanto los controladores web como los de la API (y los tests) usan este
- * servicio, de modo que las reglas viven en un único sitio.
+ * Reglas de las reservas: validación, precio, alta, cambios, cancelación y cobro
+ * (simulado o con Stripe). Lo usan la web, la API y los tests.
  */
 class ReservationService
 {
@@ -33,18 +25,14 @@ class ReservationService
         private readonly StripePaymentService $stripe,
     ) {}
 
-    /** ¿Se cobra con Stripe (true) o con la pasarela simulada (false)? */
+    /** true si se cobra con Stripe, false con el pago simulado. */
     public function usesStripe(): bool
     {
         return config('motocross.payment_driver') === 'stripe';
     }
 
-    /* ================================================================== */
-    /* Precio                                                             */
-    /* ================================================================== */
-
     /**
-     * Devuelve ['total_price' => x, 'payment_amount' => y] según el tipo de pago.
+     * Precio total e importe a pagar según el tipo de pago.
      *
      * @param  'deposit'|'full'  $paymentType
      * @return array{total_price: float, payment_amount: float}
@@ -61,17 +49,13 @@ class ReservationService
         return ['total_price' => $total, 'payment_amount' => $amount];
     }
 
-    /* ================================================================== */
-    /* Validación de reglas de negocio                                    */
-    /* ================================================================== */
-
     /**
-     * Comprueba TODAS las reglas de negocio para crear/editar una reserva.
-     * Lanza BusinessRuleException (con el campo asociado) en el primer fallo.
+     * Comprueba las reglas de la pista al crear o editar.
+     * Lanza BusinessRuleException en el primer fallo.
      *
      * @param  array{reservation_date:string, reservation_time:string, motorbike_id:int|string}  $data
-     * @param  Reservation|null  $ignore  Reserva que se está editando (se excluye de los conteos).
-     * @param  bool  $lock  Si true, bloquea las filas del turno (uso dentro de transacción).
+     * @param  Reservation|null  $ignore  Reserva que se está editando, no cuenta.
+     * @param  bool  $lock  Bloquea las filas del turno (dentro de una transacción).
      */
     public function assertCanReserve(array $data, ?Reservation $ignore = null, bool $lock = false): void
     {
@@ -144,20 +128,15 @@ class ReservationService
         }
     }
 
-    /* ================================================================== */
-    /* Crear / Actualizar / Cancelar                                      */
-    /* ================================================================== */
-
     /**
-     * Crea una reserva para $user, simula el pago y envía las confirmaciones.
+     * Crea la reserva, cobra y envía la confirmación.
      *
      * @param  array{reservation_date:string, reservation_time:string, motorbike_id:int|string, payment_type:string, comments?:string|null}  $data
      */
     public function create(User $user, array $data): Reservation
     {
         return DB::transaction(function () use ($user, $data) {
-            // Revalidamos con bloqueo de filas para evitar carreras (dos reservas
-            // simultáneas que llenen el último hueco del turno).
+            // Se valida otra vez con lockForUpdate: dos reservas a la vez no pueden coger el mismo hueco.
             $this->assertCanReserve($data, null, lock: true);
 
             $pricing = $this->pricing($data['payment_type']);
@@ -187,8 +166,7 @@ class ReservationService
     }
 
     /**
-     * URL de la página de pago de Stripe para una reserva pendiente.
-     * Se llama fuera de la transacción porque habla con Stripe por red.
+     * URL de pago de Stripe Checkout. Va fuera de la transacción porque llama a Stripe.
      */
     public function checkoutUrl(Reservation $reservation, bool $fromApp = false): string
     {
@@ -200,8 +178,7 @@ class ReservationService
     }
 
     /**
-     * Stripe confirma el pago (webhook o vuelta del piloto a la web).
-     * Es idempotente: si llega dos veces, la segunda no hace nada.
+     * Pago confirmado por Stripe (webhook o vuelta a la web). Si llega dos veces no hace nada.
      */
     public function confirmStripePayment(Payment $payment, \Stripe\Checkout\Session $session): void
     {
@@ -213,7 +190,7 @@ class ReservationService
             $this->stripe->markPayment($payment, $session, 'paid');
             $reservation = Reservation::withTrashed()->lockForUpdate()->find($payment->reservation_id);
 
-            // Pagó tarde: la reserva ya se había liberado. Le devolvemos el dinero.
+            // Pagó tarde y la reserva ya se había liberado: se devuelve el dinero.
             if (! $reservation || $reservation->trashed()) {
                 $this->stripe->refund($reservation ?? $payment->reservation()->withTrashed()->first());
 
@@ -225,7 +202,7 @@ class ReservationService
         });
     }
 
-    /** La sesión de Stripe caducó sin pagar: si la reserva seguía pendiente, se libera. */
+    /** La sesión de Stripe caducó sin pagar: se libera la reserva. */
     public function expireStripePayment(Payment $payment, \Stripe\Checkout\Session $session): void
     {
         if ($payment->status !== 'pending') {
@@ -243,8 +220,7 @@ class ReservationService
     }
 
     /**
-     * Actualiza una reserva existente. Si cambia el tipo de pago, recalcula el
-     * importe y vuelve a simular el pago.
+     * Actualiza la reserva. Si cambia el tipo de pago se recalcula el importe.
      */
     public function update(Reservation $reservation, array $data): Reservation
     {
@@ -270,8 +246,7 @@ class ReservationService
                 'total_price' => $pricing['total_price'],
             ]);
 
-            // Si cambió el importe, registramos un nuevo pago simulado.
-            // (Con Stripe, el nuevo importe se cobra al pulsar "Pagar".)
+            // Nuevo importe: pago simulado otra vez. Con Stripe se cobra al pulsar "Pagar".
             if ($paymentTypeChanged && ! $this->usesStripe()) {
                 $this->paymentService->charge($reservation, $pricing['payment_amount'], $data['payment_type']);
                 $reservation->update(['payment_status' => 'mock_paid']);
@@ -282,8 +257,7 @@ class ReservationService
     }
 
     /**
-     * Cancela (soft delete) una reserva. Mantenemos el histórico de pagos y
-     * avisos asociados para poder explicarlo/auditarlo.
+     * Cancela con soft delete. Los pagos y avisos se conservan.
      */
     public function cancel(Reservation $reservation): bool
     {
@@ -291,10 +265,10 @@ class ReservationService
 
         if ($this->usesStripe()) {
             if ($reservation->payment_status === 'paid') {
-                // Reembolso automático de lo pagado (señal o total).
+                // Reembolso de lo pagado.
                 $refunded = $this->stripe->refund($reservation);
             } else {
-                // Que no se pueda pagar una reserva ya cancelada.
+                // Cierra la sesión de pago abierta.
                 $this->stripe->expireOpenSessions($reservation);
             }
         }
@@ -304,13 +278,8 @@ class ReservationService
         return $refunded;
     }
 
-    /* ================================================================== */
-    /* Pago + notificaciones simuladas                                    */
-    /* ================================================================== */
-
     /**
-     * Simula el cobro y envía el email de confirmación (real), dejando
-     * registro en BD (payments y notification_logs).
+     * Pago simulado y email de confirmación. Queda registro en payments y notification_logs.
      */
     private function processPaymentAndNotifications(Reservation $reservation): void
     {
@@ -328,7 +297,7 @@ class ReservationService
         $this->sendConfirmations($reservation);
     }
 
-    /** Email de confirmación, con su marca en la reserva. */
+    /** Email de confirmación y marca en la reserva. */
     private function sendConfirmations(Reservation $reservation): void
     {
         $emailLog = $this->emailService->sendReservationConfirmation($reservation);

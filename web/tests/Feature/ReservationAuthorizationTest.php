@@ -11,7 +11,7 @@ use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 /**
- * Tests de autorización: propiedad de las reservas y permisos de administrador.
+ * Permisos sobre las reservas y del administrador.
  */
 class ReservationAuthorizationTest extends TestCase
 {

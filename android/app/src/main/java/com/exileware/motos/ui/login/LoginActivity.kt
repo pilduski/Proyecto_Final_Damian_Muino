@@ -21,7 +21,6 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
 
-    // El ViewModel se crea con nuestra Factory (que inyecta el repositorio).
     private val viewModel: AuthViewModel by viewModels { ViewModelFactory() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,7 +36,6 @@ class LoginActivity : AppCompatActivity() {
         observeState()
     }
 
-    /** Valida y lanza el login a través del ViewModel. */
     private fun attemptLogin() {
         val email = binding.etEmail.text?.toString()?.trim().orEmpty()
         val password = binding.etPassword.text?.toString().orEmpty()
@@ -49,7 +47,6 @@ class LoginActivity : AppCompatActivity() {
         viewModel.login(email, password)
     }
 
-    /** Observa el StateFlow del ViewModel respetando el ciclo de vida. */
     private fun observeState() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -62,7 +59,7 @@ class LoginActivity : AppCompatActivity() {
                         }
                         is Resource.Error -> {
                             setLoading(false)
-                            // Mensaje claro: validación (errors) o mensaje general.
+                            // Errores de validación o mensaje general.
                             val msg = ApiErrorParser.flattenFieldErrors(state.fieldErrors)
                                 ?: state.message
                             toast(msg)

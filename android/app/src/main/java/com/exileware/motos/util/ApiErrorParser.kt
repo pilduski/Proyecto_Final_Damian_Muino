@@ -10,7 +10,7 @@ object ApiErrorParser {
     private val gson = Gson()
 
     fun parseError(errorBody: ResponseBody?, httpCode: Int): Resource.Error {
-        // Mensaje por defecto según el código si no podemos parsear nada.
+        // Mensaje por defecto según el código.
         val fallback = when (httpCode) {
             401 -> "No autorizado. Vuelve a iniciar sesión."
             403 -> "No tienes permiso para realizar esta acción."
@@ -31,14 +31,14 @@ object ApiErrorParser {
         }
 
         return try {
-            // Deserializamos a ApiResponse<Unit> para reutilizar el mismo modelo.
+            // Mismo formato ApiResponse.
             val type = object : TypeToken<ApiResponse<Unit>>() {}.type
             val parsed: ApiResponse<Unit> = gson.fromJson(raw, type)
 
             val message = parsed.message?.takeIf { it.isNotBlank() } ?: fallback
             Resource.Error(message = message, fieldErrors = parsed.errors)
         } catch (e: Exception) {
-            // Si el cuerpo no era JSON válido, devolvemos el fallback.
+            // No era JSON.
             Resource.Error(fallback)
         }
     }

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fila de la lista de reservas. ViewBinding genera ItemReservationBinding. -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -20,7 +19,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Fecha y hora destacadas. -->
         <TextView
             android:id="@+id/tvDateTime"
             android:layout_width="match_parent"
@@ -69,7 +67,6 @@
                 tools:text="Pagada" />
         </LinearLayout>
 
-        <!-- Botones de acción por reserva. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

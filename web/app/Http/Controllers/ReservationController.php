@@ -16,14 +16,13 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 /**
- * Reservas desde el navegador (panel del usuario).
- * Toda la lógica de negocio vive en ReservationService.
+ * Reservas del piloto en la web. Las reglas están en ReservationService.
  */
 class ReservationController extends Controller
 {
     public function __construct(private readonly ReservationService $reservations) {}
 
-    /** Listado de las reservas FUTURAS del usuario (más próximas primero). */
+    /** Reservas futuras del piloto, las más próximas primero. */
     public function index(Request $request): View
     {
         Reservation::releaseExpiredHolds();
@@ -73,7 +72,7 @@ class ReservationController extends Controller
             $session = $stripe->retrieveSession($sessionId);
             $payment = $stripe->paymentForSession($session);
             abort_unless($payment && (int) $payment->reservation()->withTrashed()->value('user_id') === (int) $request->user()->id, 404);
-            // El webhook es quien manda, pero si aún no ha llegado lo adelantamos (es idempotente).
+            // Manda el webhook, pero si aún no ha llegado se confirma aquí (no se duplica).
             $this->reservations->confirmStripePayment($payment, $session);
         } catch (\Stripe\Exception\ApiErrorException) {
             abort(404);
@@ -144,8 +143,7 @@ class ReservationController extends Controller
     }
 
     /**
-     * Disponibilidad de un turno para el formulario web (consumido por JS).
-     * GET /reservas/disponibilidad?date=YYYY-MM-DD&time=HH:MM
+     * GET /reservas/disponibilidad?date=YYYY-MM-DD&time=HH:MM (lo usa el JS del formulario).
      */
     public function availability(Request $request, AvailabilityService $availability): JsonResponse
     {
@@ -177,7 +175,7 @@ class ReservationController extends Controller
         ];
     }
 
-    /** Mensaje de confirmación que resume el pago y los avisos simulados. */
+    /** Mensaje de confirmación con el pago y el email. */
     private function confirmationMessage(Reservation $reservation): string
     {
         return sprintf(

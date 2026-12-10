@@ -2,7 +2,7 @@
 
 namespace App\Services\Chatbot;
 
-/** Respuesta del modelo, ya reducida a lo que necesita el asistente. */
+/** Respuesta del modelo. */
 final class ChatReply
 {
     public function __construct(

@@ -11,6 +11,6 @@ data class Motorbike(
     @SerializedName("is_broken") val isBroken: Boolean,
     val observations: String?
 ) {
-    /** Texto para el desplegable del formulario: "Rayo · Honda CRF250R". */
+    /** Texto del desplegable del formulario. */
     override fun toString(): String = if (model.isNullOrBlank()) name else "$name · $model"
 }

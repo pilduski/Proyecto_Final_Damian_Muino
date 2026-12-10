@@ -30,20 +30,18 @@ class ReservationFormActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_RESERVATION_ID = "extra_reservation_id"
-        // Horas válidas según las reglas de la pista.
+        // Turnos de la pista.
         private val TIME_OPTIONS = listOf("10:00", "11:00", "12:00", "13:00")
     }
 
     private lateinit var binding: ActivityReservationFormBinding
     private val viewModel: ReservationViewModel by viewModels { ViewModelFactory() }
 
-    // -1 = creación; cualquier otro id = edición.
+    // -1 al crear, el id al editar.
     private var reservationId: Int = -1
 
-    // Motos cargadas (para el spinner y para resolver el id seleccionado).
     private var motorbikes: List<Motorbike> = emptyList()
 
-    // Fecha seleccionada en formato "YYYY-MM-DD".
     private var selectedDate: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -67,7 +65,6 @@ class ReservationFormActivity : AppCompatActivity() {
         observeSave()
         if (isEdit) observeDetail()
 
-        // Carga de datos: primero las motos del spinner.
         viewModel.loadOperationalMotorbikes()
     }
 
@@ -76,7 +73,6 @@ class ReservationFormActivity : AppCompatActivity() {
         return true
     }
 
-    // CONFIGURACIÓN DE CAMPOS
 
     private fun setupTimeSpinner() {
         val adapter = ArrayAdapter(
@@ -85,14 +81,14 @@ class ReservationFormActivity : AppCompatActivity() {
         binding.spinnerTime.adapter = adapter
     }
 
-    /** EditText de fecha que abre un DatePickerDialog limitado a hoy..+30 días. */
+    /** Calendario de hoy a 30 días. */
     private fun setupDatePicker() {
         binding.etDate.setOnClickListener {
             val cal = Calendar.getInstance()
             val dialog = DatePickerDialog(
                 this,
                 { _, year, month, day ->
-                    // Guardamos en "YYYY-MM-DD" (mes +1 porque DatePicker es 0-based).
+                    // YYYY-MM-DD (el mes del DatePicker empieza en 0).
                     selectedDate = String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, day)
                     binding.etDate.setText(selectedDate)
                 },
@@ -100,13 +96,11 @@ class ReservationFormActivity : AppCompatActivity() {
                 cal.get(Calendar.MONTH),
                 cal.get(Calendar.DAY_OF_MONTH)
             )
-            // No fechas pasadas.
             dialog.datePicker.minDate = System.currentTimeMillis()
-            // Máximo 30 días de antelación.
             val max = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, 30) }
             dialog.datePicker.maxDate = max.timeInMillis
             dialog.show()
-            // El diálogo del sistema no toma el color de acento del tema: botones en naranja.
+            // El diálogo del sistema no coge el color del tema.
             val orange = ContextCompat.getColor(this, R.color.orange)
             dialog.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(orange)
             dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setTextColor(orange)
@@ -117,7 +111,6 @@ class ReservationFormActivity : AppCompatActivity() {
         binding.btnSave.setOnClickListener { attemptSave() }
     }
 
-    // OBSERVADORES
 
     private fun observeMotorbikes() {
         lifecycleScope.launch {
@@ -129,7 +122,7 @@ class ReservationFormActivity : AppCompatActivity() {
                             setLoading(false)
                             motorbikes = state.data
                             fillMotorbikeSpinner(state.data)
-                            // Si estamos editando, ahora que hay motos, cargamos el detalle.
+                            // Al editar, el detalle se carga cuando ya están las motos.
                             if (reservationId != -1) {
                                 viewModel.loadReservationDetail(reservationId)
                             }
@@ -151,7 +144,7 @@ class ReservationFormActivity : AppCompatActivity() {
         binding.spinnerMotorbike.adapter = adapter
     }
 
-    /** Solo en modo edición: precarga los datos de la reserva en el formulario. */
+    /** Rellena el formulario al editar. */
     private fun observeDetail() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -174,22 +167,17 @@ class ReservationFormActivity : AppCompatActivity() {
     }
 
     private fun prefill(reservation: Reservation) {
-        // Fecha.
         selectedDate = reservation.reservationDate
         binding.etDate.setText(reservation.reservationDate)
 
-        // Hora.
         val timeIndex = TIME_OPTIONS.indexOf(reservation.reservationTime)
         if (timeIndex >= 0) binding.spinnerTime.setSelection(timeIndex)
 
-        // Moto.
         val motorbikeIndex = motorbikes.indexOfFirst { it.id == reservation.motorbike?.id }
         if (motorbikeIndex >= 0) binding.spinnerMotorbike.setSelection(motorbikeIndex)
 
-        // Comentarios.
         binding.etComments.setText(reservation.comments.orEmpty())
 
-        // Tipo de pago.
         if (reservation.paymentType == "full") {
             binding.rbFull.isChecked = true
         } else {
@@ -208,7 +196,7 @@ class ReservationFormActivity : AppCompatActivity() {
                             viewModel.clearSaveState()
                             val checkoutUrl = state.data.checkoutUrl
                             if (checkoutUrl != null) {
-                                // Pago con Stripe: la moto queda guardada mientras paga en el navegador.
+                                // Stripe: se paga en el navegador.
                                 toast(getString(R.string.reservation_created_pay))
                                 Browser.open(this@ReservationFormActivity, checkoutUrl)
                             } else {
@@ -220,7 +208,7 @@ class ReservationFormActivity : AppCompatActivity() {
                         }
                         is Resource.Error -> {
                             setLoading(false)
-                            // Mensajes claros: turno completo, moto averiada, etc.
+                            // Turno completo, moto averiada...
                             val msg = ApiErrorParser.flattenFieldErrors(state.fieldErrors)
                                 ?: state.message
                             toast(msg)
@@ -233,7 +221,6 @@ class ReservationFormActivity : AppCompatActivity() {
         }
     }
 
-    // GUARDADO
 
     private fun attemptSave() {
         val date = selectedDate
@@ -265,7 +252,6 @@ class ReservationFormActivity : AppCompatActivity() {
             comments = comments
         )
 
-        // id null si es creación; el id real si es edición.
         viewModel.saveReservation(
             id = if (reservationId == -1) null else reservationId,
             request = request

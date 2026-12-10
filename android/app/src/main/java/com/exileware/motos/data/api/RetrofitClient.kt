@@ -19,7 +19,7 @@ object RetrofitClient {
 
     private fun buildApiService(tokenManager: TokenManager): ApiService {
 
-        // Log de red solo al depurar, y nunca con el token de sesión.
+        // Log de red solo en debug y sin el token.
         val logging = HttpLoggingInterceptor().apply {
             level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY
             else HttpLoggingInterceptor.Level.NONE
@@ -30,7 +30,7 @@ object RetrofitClient {
             .addInterceptor(AuthInterceptor(tokenManager))
             .addInterceptor(logging)
             .connectTimeout(30, TimeUnit.SECONDS)
-            // Crear una reserva con Stripe abre la sesión de pago en el servidor: margen amplio.
+            // Crear una reserva con Stripe tarda más.
             .readTimeout(60, TimeUnit.SECONDS)
             .build()
 

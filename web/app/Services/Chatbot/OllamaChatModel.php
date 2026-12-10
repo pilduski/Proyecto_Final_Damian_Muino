@@ -7,11 +7,8 @@ use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 
 /**
- * Modelo local servido por Ollama en el equipo del desarrollador.
- *
- * En producción el servidor no ve el equipo directamente: un túnel SSH inverso
- * (abierto desde el equipo) publica Ollama en 127.0.0.1:11434 del servidor.
- * Así Ollama nunca queda expuesto a internet y no hay que abrir puertos.
+ * Modelo local con Ollama en mi equipo. En producción llega por un túnel SSH inverso
+ * a 127.0.0.1:11434 del servidor, sin abrir puertos.
  */
 class OllamaChatModel implements ChatModel
 {
@@ -38,7 +35,7 @@ class OllamaChatModel implements ChatModel
         }
 
         $text = (string) $response->json('message.content', '');
-        // Por si el modelo razona igualmente: nunca se enseña su razonamiento.
+        // Si el modelo devuelve razonamiento, no se enseña.
         $text = trim(preg_replace('~<think>.*?(</think>|$)~s', '', $text) ?? '');
 
         return new ChatReply(

@@ -5,9 +5,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// Firma de la versión publicada: la clave vive fuera del repositorio.
-// Ruta por defecto: C:/Users/<usuario>/.secrets/motos-app-keystore.properties
-// (storeFile, storePassword, keyAlias, keyPassword). Se puede cambiar con -PmotosKeystore=...
+// Firma de release: la clave está fuera del repo, en ~/.secrets/motos-app-keystore.properties
+// (o la ruta de -PmotosKeystore).
 val keystoreFile: File = file(
     (project.findProperty("motosKeystore") as String?)
         ?: "${System.getProperty("user.home")}/.secrets/motos-app-keystore.properties"
@@ -21,7 +20,7 @@ android {
 
     defaultConfig {
         applicationId = "com.exileware.motos"
-        // java.time (fechas de las reservas) sin desugaring: Android 8.0 o superior.
+        // Android 8.0 para usar java.time sin desugaring.
         minSdk = 26
         targetSdk = 34
         versionCode = 1
@@ -29,8 +28,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Servidor de la API. Por defecto producción; para el Laravel local desde el emulador:
-        //   ./gradlew assembleDebug -PmotosWebUrl=http://10.0.2.2:8000/
+        // Servidor de la API. Para el Laravel local: -PmotosWebUrl=http://10.0.2.2:8000/
         val webUrl = (project.findProperty("motosWebUrl") as String?) ?: "https://motos.exileware.com/"
         buildConfigField("String", "WEB_URL", "\"$webUrl\"")
     }
@@ -58,7 +56,6 @@ android {
     }
 
     compileOptions {
-        // JDK 17 para compilar y ejecutar.
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -68,15 +65,14 @@ android {
     }
 
     buildFeatures {
-        // Activamos ViewBinding para acceder a las vistas sin findViewById.
         viewBinding = true
-        // BuildConfig.WEB_URL (servidor de la API).
+        // Para BuildConfig.WEB_URL
         buildConfig = true
     }
 }
 
 dependencies {
-    // --- AndroidX y Material Design ---
+    // AndroidX y Material
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
@@ -84,25 +80,25 @@ dependencies {
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
 
-    // --- Lifecycle / ViewModel (capa MVVM) ---
+    // ViewModel
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.4")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
     implementation("androidx.activity:activity-ktx:1.9.1")
 
-    // --- Corrutinas (operaciones asíncronas) ---
+    // Corrutinas
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
-    // --- Retrofit + OkHttp + Gson (capa de red) ---
+    // Retrofit, OkHttp y Gson
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
     implementation("com.google.code.gson:gson:2.11.0")
 
-    // --- Coil (fotos de las motos) ---
+    // Coil para las fotos
     implementation("io.coil-kt:coil:2.7.0")
 
-    // --- Tests ---
+    // Tests
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")

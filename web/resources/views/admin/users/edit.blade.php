@@ -11,7 +11,7 @@
     @php $isSelf = $user->id === auth()->id(); @endphp
 
     <div class="grid grid-2 mt-2">
-        {{-- Columna izquierda: datos básicos + rol --}}
+        {{-- Datos y rol --}}
         <div class="panel">
             <h2>Datos y rol</h2>
 
@@ -33,7 +33,7 @@
                     <option value="admin" @selected(old('role', $user->role) === 'admin')>Administrador</option>
                 </select>
                 @if ($isSelf)
-                    {{-- Si el select está disabled no se envía; mandamos el actual --}}
+                    {{-- Un select disabled no se envía: se manda el valor actual --}}
                     <input type="hidden" name="role" value="{{ $user->role }}">
                     <p class="text-muted" style="font-size:.85em">No puedes cambiarte el rol a ti mismo.</p>
                 @endif
@@ -42,7 +42,7 @@
             </form>
         </div>
 
-        {{-- Columna derecha: estado de la cuenta --}}
+        {{-- Estado de la cuenta --}}
         <div class="panel">
             <h2>Estado de la cuenta</h2>
 

@@ -11,7 +11,7 @@ use Illuminate\Contracts\View\View;
 
 class DashboardController extends Controller
 {
-    /** Panel de administración: cifras de un vistazo. */
+    /** Panel de administración con las cifras principales. */
     public function index(): View
     {
         return view('admin.dashboard', [

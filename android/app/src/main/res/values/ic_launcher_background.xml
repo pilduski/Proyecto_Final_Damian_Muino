@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Color de fondo del icono adaptativo (naranja de la web). -->
     <color name="ic_launcher_background">#FF6F00</color>
 </resources>

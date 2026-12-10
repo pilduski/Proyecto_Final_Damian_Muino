@@ -10,15 +10,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/**
- * Capa VIEWMODEL (MVVM): estado de la lista de motos.
- */
+/** Estado de la lista de motos. */
 class MotorbikeViewModel(private val repository: MotorbikeRepository) : ViewModel() {
 
     private val _motorbikes = MutableStateFlow<Resource<List<Motorbike>>>(Resource.Loading)
     val motorbikes: StateFlow<Resource<List<Motorbike>>> = _motorbikes.asStateFlow()
 
-    /** Carga las motos. @param onlyOperational filtra las averiadas en el servidor. */
+    /** Carga las motos; onlyOperational quita las averiadas. */
     fun loadMotorbikes(onlyOperational: Boolean = false) {
         _motorbikes.value = Resource.Loading
         viewModelScope.launch {

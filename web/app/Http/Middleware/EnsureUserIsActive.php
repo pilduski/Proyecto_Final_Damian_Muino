@@ -8,9 +8,8 @@ use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Si el administrador bloquea a un usuario que YA tiene sesión abierta, en su
- * siguiente petición se cierra automáticamente y se le envía al login con
- * mensaje. Para sesiones de cookie (web) y para tokens Sanctum (API).
+ * Si se bloquea a un usuario con la sesión abierta, en la siguiente petición
+ * se le saca (sesión web o token Sanctum).
  */
 class EnsureUserIsActive
 {
@@ -20,7 +19,7 @@ class EnsureUserIsActive
 
         if ($user && $user->isBlocked()) {
             if ($request->is('api/*') || $request->expectsJson()) {
-                // Revocar el token Bearer usado en esta petición.
+                // Revoca el token de esta petición.
                 if (method_exists($user, 'currentAccessToken') && $user->currentAccessToken()) {
                     $user->currentAccessToken()->delete();
                 }

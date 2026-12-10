@@ -16,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // Motor del asistente: modelo local (Ollama) o Claude Haiku. Los tests usan uno falso.
+        // Modelo del asistente: Ollama o Claude Haiku. Los tests usan uno falso.
         $this->app->bind(ChatModel::class, fn () => config('chatbot.driver') === 'anthropic'
             ? new AnthropicChatModel
             : new OllamaChatModel);
@@ -24,9 +24,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // URLs de los resource controllers en español:
-        //   /reservas/crear  y  /reservas/{reserva}/editar
-        // Límite del asistente por visitante: mensajes por minuto y por día.
+        // Límite del asistente por visitante, por minuto y por día.
         RateLimiter::for('chatbot', function (Request $request) {
             $tooMany = fn () => response()->json([
                 'reply' => 'Has enviado muchos mensajes seguidos. Espera un poco antes de volver a preguntar.',
@@ -39,20 +37,19 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
 
-        // Formulario de contacto: evita que se use para mandar correo masivo.
+        // Límite del formulario de contacto para que no se use para spam.
         RateLimiter::for('contacto', fn (Request $request) => [
             Limit::perMinute(3)->by('min:'.$request->ip()),
             Limit::perDay(10)->by('day:'.$request->ip()),
         ]);
 
+        // URLs en español: /reservas/crear y /reservas/{reserva}/editar
         Route::resourceVerbs([
             'create' => 'crear',
             'edit' => 'editar',
         ]);
 
-        // En producción la app corre tras un reverse-proxy Apache que termina
-        // el HTTPS. Forzamos el esquema https para que los enlaces y assets
-        // (CSS, formularios) se generen correctamente como https://.
+        // En producción va detrás del Apache del servidor, que hace el HTTPS.
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }

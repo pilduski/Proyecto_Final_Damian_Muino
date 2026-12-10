@@ -14,7 +14,6 @@ pluginManagement {
 }
 
 dependencyResolutionManagement {
-    // Centraliza los repositorios para todos los módulos.
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()

@@ -73,15 +73,15 @@ class AdminUserManagementTest extends TestCase
     {
         $user = User::factory()->create();
 
-        // Inicia sesión normalmente.
+        // Inicia sesión.
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk();
 
-        // Lo bloqueamos en BD directamente (simula que el admin lo bloquea en otra pestaña).
+        // Se bloquea en la BD, como si lo hiciera el admin desde otra pestaña.
         $user->update(['is_blocked' => true, 'blocked_at' => now()]);
 
-        // En su siguiente petición autenticada, el middleware lo expulsa al login.
+        // En la siguiente petición el middleware lo saca al login.
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertRedirect(route('login'));
@@ -101,7 +101,7 @@ class AdminUserManagementTest extends TestCase
     {
         $user = User::factory()->create();
 
-        // Simulamos una sesión activa de ese usuario en la tabla sessions.
+        // Sesión activa del usuario en la tabla sessions.
         DB::table('sessions')->insert([
             'id' => 'fake-session-id-1',
             'user_id' => $user->id,
@@ -148,7 +148,7 @@ class AdminUserManagementTest extends TestCase
             ])
             ->assertRedirect(route('admin.usuarios.edit', $user));
 
-        // Logout admin, intento login con la nueva pw.
+        // Sale el admin y se entra con la contraseña nueva.
         auth()->logout();
         $this->post(route('login'), [
             'email' => 'pepe@motos.test',
@@ -187,7 +187,7 @@ class AdminUserManagementTest extends TestCase
 
     public function test_no_se_puede_degradar_al_ultimo_admin(): void
     {
-        // Solo queda $this->admin como admin. Lo intentamos degradar.
+        // Solo queda un admin: no se puede degradar.
         $this->actingAs($this->admin)
             ->put(route('admin.usuarios.update', $this->admin), [
                 'name' => $this->admin->name,

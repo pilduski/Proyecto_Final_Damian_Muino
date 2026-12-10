@@ -43,7 +43,7 @@ class RegisterActivity : AppCompatActivity() {
         val password = binding.etPassword.text?.toString().orEmpty()
         val confirmation = binding.etPasswordConfirmation.text?.toString().orEmpty()
 
-        // Validaciones básicas en cliente (la API valida también).
+        // Validación básica; la API valida también.
         if (name.isEmpty() || email.isEmpty() || password.isEmpty() || confirmation.isEmpty()) {
             toast(getString(R.string.error_empty_fields))
             return
@@ -52,7 +52,7 @@ class RegisterActivity : AppCompatActivity() {
             toast(getString(R.string.error_passwords_dont_match))
             return
         }
-        // Sin aceptar la política de privacidad no se crea la cuenta (la API también lo exige).
+        // Sin aceptar la privacidad no hay cuenta.
         if (!binding.cbPrivacy.isChecked) {
             toast(getString(R.string.error_privacy_required))
             return
@@ -92,7 +92,7 @@ class RegisterActivity : AppCompatActivity() {
 
     private fun goToReservations() {
         val intent = Intent(this, ReservationListActivity::class.java)
-        // Limpiamos la pila para que "atrás" no vuelva a login/registro.
+        // Sin volver atrás al registro.
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
         finish()

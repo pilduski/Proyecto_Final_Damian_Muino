@@ -1,39 +1,29 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Configuración del negocio "Motos para disfrutar"
-|--------------------------------------------------------------------------
-|
-| Fuente ÚNICA de verdad para las reglas de la pista de motocross. Cualquier
-| validación, vista o servicio debe leer de aquí para no duplicar los
-| horarios, precios o límites por todo el código.
-|
-*/
+// Datos y reglas de la pista. Todo el código los lee de aquí.
 
 return [
 
-    // Horas válidas de los turnos (formato H:i). Sábados y domingos.
+    // Horas de los turnos (H:i).
     'slot_times' => ['10:00', '11:00', '12:00', '13:00'],
 
-    // Días de la semana permitidos (ISO-8601: 6 = sábado, 7 = domingo).
+    // Días permitidos (ISO: 6 sábado, 7 domingo).
     'allowed_weekdays' => [6, 7],
 
     // Aforo máximo de pilotos por turno.
     'max_per_slot' => (int) env('RESERVATION_MAX_PER_SLOT', 5),
 
-    // Antelación máxima (en días) con la que se puede reservar.
+    // Días máximos de antelación.
     'max_advance_days' => (int) env('RESERVATION_MAX_ADVANCE_DAYS', 30),
 
-    // Precio base de una tanda y moneda.
+    // Precio de una tanda y moneda.
     'price' => (float) env('RESERVATION_PRICE', 50.00),
     'currency' => env('RESERVATION_CURRENCY', 'EUR'),
 
-    // Porcentaje de señal cuando el piloto paga solo una parte ("deposit").
+    // Porcentaje de la señal.
     'deposit_percent' => (int) env('RESERVATION_DEPOSIT_PERCENT', 20),
 
-    // Pistas públicas de motocross que se muestran en el mapa de "Ubicación".
-    // Coordenadas y horarios según sus fichas en mxcircuit.es (consultadas en diciembre de 2026).
+    // Pistas públicas del mapa de Ubicación. Datos de sus fichas en mxcircuit.es (diciembre 2026).
     'public_tracks' => [
         [
             'name' => 'Cártama MX Park',
@@ -53,23 +43,22 @@ return [
         ],
     ],
 
-    // Pasarela de pago: "mock" (simulada) o "stripe" (Stripe Checkout, modo pruebas).
+    // Pago: mock (simulado) o stripe (Stripe Checkout, modo pruebas).
     'payment_driver' => env('PAYMENT_DRIVER', 'mock'),
 
-    // Minutos que una reserva pendiente de pago bloquea su moto y su plaza.
-    // Stripe exige que una sesión de Checkout dure al menos 30 minutos.
+    // Minutos que una reserva pendiente de pago guarda la moto (Stripe pide mínimo 30).
     'payment_hold_minutes' => (int) env('PAYMENT_HOLD_MINUTES', 30),
 
-    // Datos del aviso legal y la política de privacidad.
+    // Aviso legal y privacidad.
     'legal' => [
         'owner' => env('LEGAL_OWNER', 'Damián Jesús Muiño Zalazar'),
         'updated' => '9 de diciembre de 2026',
     ],
 
-    // Buzón del negocio: envía las confirmaciones y recibe el formulario de contacto.
+    // Buzón que envía las confirmaciones y recibe el formulario de contacto.
     'contact_email' => env('CONTACT_EMAIL', 'reservas@exileware.com'),
 
-    // Interruptores de los servicios simulados.
+    // Interruptores del pago simulado y del email.
     'mock' => [
         'payment' => (bool) env('MOCK_PAYMENT_ENABLED', true),
         'email' => (bool) env('MOCK_EMAIL_ENABLED', true),

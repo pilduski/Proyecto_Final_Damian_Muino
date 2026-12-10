@@ -5,8 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Validación de motos (alta y edición). Solo la usa el administrador, pero
- * la autorización de rol la hace el middleware "admin" de la ruta.
+ * Validación de motos (alta y edición). El rol lo comprueba el middleware admin.
  */
 abstract class MotorbikeRequest extends FormRequest
 {

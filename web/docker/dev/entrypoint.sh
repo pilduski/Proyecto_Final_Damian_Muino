@@ -1,11 +1,6 @@
 #!/bin/sh
-# Arranque automático del entorno LOCAL de "Motos para disfrutar".
-# Hace que, en cualquier máquina con Docker, baste un `docker compose up`:
-#   1) instala dependencias de Composer (si faltan),
-#   2) crea el .env (si falta) y genera la APP_KEY (si falta),
-#   3) espera a la base de datos y ejecuta migraciones,
-#   4) siembra datos de ejemplo (idempotente),
-#   5) levanta el servidor en el puerto 8000.
+# Entorno local con docker compose up: Composer, .env y APP_KEY si faltan,
+# migraciones, datos de ejemplo y servidor en el puerto 8000.
 set -e
 cd /app
 

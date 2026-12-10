@@ -9,9 +9,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 /**
- * Email de confirmación de reserva, enviado con el correo de exileware.com
- * (Postfix del servidor, firmado con DKIM). Cada envío queda en notification_logs.
- * Si el envío falla, la reserva no se pierde: queda registrado como "failed".
+ * Email de confirmación de la reserva por el Postfix del servidor (firmado con DKIM).
+ * Cada envío queda en notification_logs; si falla se guarda como failed.
  */
 class EmailService
 {

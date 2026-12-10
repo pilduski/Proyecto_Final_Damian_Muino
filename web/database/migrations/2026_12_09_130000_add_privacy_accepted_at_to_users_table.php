@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Cuándo aceptó el usuario la política de privacidad (prueba del consentimiento, RGPD art. 7.1). */
+    /** Fecha en que aceptó la privacidad (RGPD art. 7.1). */
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {

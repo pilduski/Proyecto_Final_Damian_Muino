@@ -14,8 +14,8 @@ use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 /**
- * Pago con Stripe Checkout. Las llamadas a la API de Stripe se sustituyen por
- * dobles; el webhook se prueba con eventos firmados igual que los firma Stripe.
+ * Pago con Stripe Checkout. Las llamadas a Stripe van con dobles y el webhook
+ * con eventos firmados como los de Stripe.
  */
 class StripePaymentTest extends TestCase
 {
@@ -80,7 +80,7 @@ class StripePaymentTest extends TestCase
     public function test_con_stripe_la_reserva_queda_pendiente_y_devuelve_la_url_de_pago(): void
     {
         $this->partialMock(StripePaymentService::class, fn ($mock) => $mock
-            // Desde la API (app Android) Stripe debe volver a la página pública de la app.
+            // Desde la API, Stripe vuelve a la página pública de la app.
             ->shouldReceive('createCheckout')->once()->with(\Mockery::type(Reservation::class), true)
             ->andReturn('https://checkout.stripe.com/c/pay/cs_test_x'));
 
@@ -96,7 +96,7 @@ class StripePaymentTest extends TestCase
             ->assertJsonPath('data.payment_status', 'pending')
             ->assertJsonPath('data.checkout_url', 'https://checkout.stripe.com/c/pay/cs_test_x');
 
-        // Hasta que Stripe confirme no se envía ningún aviso.
+        // Hasta que Stripe confirma no sale ningún aviso.
         $this->assertSame(0, NotificationLog::count());
     }
 
@@ -183,7 +183,7 @@ class StripePaymentTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.checkout_url', 'https://checkout.stripe.com/c/pay/cs_test_z');
 
-        // Otro piloto no puede pagar (ni ver) la reserva ajena.
+        // Otro piloto no puede pagar la reserva.
         Sanctum::actingAs(User::factory()->create(), ['*']);
         $this->postJson("/api/reservations/{$reservation->id}/checkout")->assertForbidden();
     }

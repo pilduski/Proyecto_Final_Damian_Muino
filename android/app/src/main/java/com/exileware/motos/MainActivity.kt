@@ -12,7 +12,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Inicializa las dependencias compartidas (TokenManager, repos, etc.).
+        // Dependencias (token, repositorios).
         ServiceLocator.init(applicationContext)
 
         val destination = if (ServiceLocator.tokenManager.isLoggedIn()) {
@@ -22,7 +22,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         startActivity(Intent(this, destination))
-        // Cerramos esta Activity para que no quede en la pila al pulsar "atrás".
         finish()
     }
 }

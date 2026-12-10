@@ -18,7 +18,7 @@
         </div>
         <div class="panel">
             <h2>Escríbenos</h2>
-            {{-- El mensaje llega por email al buzón del negocio. --}}
+            {{-- Llega por email al buzón del negocio. --}}
             <form method="POST" action="{{ route('contacto.enviar') }}">
                 @csrf
                 <div class="form-group @error('name') field-error @enderror">
@@ -36,7 +36,7 @@
                     <textarea id="c_msg" name="message" rows="4" minlength="10" maxlength="2000" required placeholder="¿En qué podemos ayudarte?">{{ old('message') }}</textarea>
                     @error('message') <div class="error-text">{{ $message }}</div> @enderror
                 </div>
-                {{-- Trampa para bots: invisible para las personas. --}}
+                {{-- Campo oculto contra bots. --}}
                 <div style="position:absolute;left:-9999px" aria-hidden="true">
                     <label for="c_web">No rellenar</label>
                     <input type="text" id="c_web" name="web" tabindex="-1" autocomplete="off">

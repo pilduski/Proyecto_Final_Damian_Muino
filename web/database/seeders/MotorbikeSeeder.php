@@ -9,10 +9,7 @@ class MotorbikeSeeder extends Seeder
 {
     public function run(): void
     {
-        // 8 motos con datos fijos (6 operativas, 2 averiadas) para que el ejercicio
-        // sea reproducible. Las fotos son recursos públicos del repo (public/images/motorbikes),
-        // elegidas para que concuerden con el modelo de cada moto. Origen: Wikimedia Commons
-        // (ver public/images/motorbikes/CREDITS.md).
+        // 8 motos fijas, 2 averiadas. Fotos de Wikimedia Commons (public/images/motorbikes/CREDITS.md).
         $motorbikes = [
             ['name' => 'Rayo',     'model' => 'Honda CRF250R',  'manufactured_at' => '2022-04-12', 'is_broken' => false, 'photo' => '/images/motorbikes/rayo.jpg',     'observations' => 'Suave, ideal para iniciación.'],
             ['name' => 'Tronante', 'model' => 'KTM 250 SX-F',   'manufactured_at' => '2021-09-03', 'is_broken' => false, 'photo' => '/images/motorbikes/tronante.jpg', 'observations' => 'Respuesta agresiva, para pilotos avanzados.'],
@@ -24,7 +21,7 @@ class MotorbikeSeeder extends Seeder
             ['name' => 'Azabache', 'model' => 'Yamaha YZ450F',  'manufactured_at' => '2021-02-14', 'is_broken' => true,  'photo' => '/images/motorbikes/azabache.jpg', 'observations' => 'Pendiente de revisión completa.'],
         ];
 
-        // updateOrCreate (por nombre) para que sembrar varias veces no duplique.
+        // updateOrCreate por nombre para no duplicar.
         foreach ($motorbikes as $motorbike) {
             Motorbike::updateOrCreate(['name' => $motorbike['name']], $motorbike);
         }

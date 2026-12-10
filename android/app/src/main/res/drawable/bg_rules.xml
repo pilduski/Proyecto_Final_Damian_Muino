@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Caja de ayuda con las reglas de la pista: borde izquierdo naranja como en la web. -->
+<!-- Caja de reglas con borde naranja, como en la web -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">

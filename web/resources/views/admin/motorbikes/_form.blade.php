@@ -1,7 +1,4 @@
-{{--
-    Formulario compartido de moto (crear / editar).
-    Variables: $action, $method ('POST'|'PUT'), $motorbike (Motorbike|null)
---}}
+{{-- Formulario de moto (crear y editar). Recibe $action, $method y $motorbike. --}}
 @php $m = $motorbike ?? null; @endphp
 
 <form method="POST" action="{{ $action }}" enctype="multipart/form-data">

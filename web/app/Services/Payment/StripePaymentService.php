@@ -9,20 +9,13 @@ use Stripe\Checkout\Session;
 use Stripe\StripeClient;
 
 /**
- * Pasarela de pago REAL con Stripe Checkout (en modo pruebas).
- *
- * El piloto paga en la página segura de Stripe. Este servicio:
- *  - crea la sesión de Checkout con el importe de la reserva (señal o total),
- *  - registra cada intento en la tabla payments (provider "stripe"),
- *  - caduca sesiones abiertas y hace reembolsos.
- *
- * La reserva solo se da por pagada cuando llega el webhook de Stripe
- * (ver StripeWebhookController + ReservationService::confirmStripePayment).
+ * Pago con Stripe Checkout (modo pruebas): crea la sesión de pago, guarda cada intento
+ * en payments, caduca sesiones abiertas y hace reembolsos. La reserva se da por pagada
+ * cuando llega el webhook (StripeWebhookController).
  */
 class StripePaymentService
 {
-    // Sin parámetro en el constructor a propósito: el contenedor de Laravel
-    // inyectaría un StripeClient vacío, sin clave.
+    // Sin parámetro en el constructor: Laravel inyectaría un StripeClient sin clave.
     private ?StripeClient $client = null;
 
     private function stripe(): StripeClient
@@ -31,13 +24,9 @@ class StripePaymentService
     }
 
     /**
-     * Crea una sesión de Checkout para la reserva y devuelve la URL de pago.
-     * Antes caduca cualquier sesión anterior todavía abierta, para que no se
-     * pueda pagar dos veces la misma reserva.
-     *
-     * Si el pago se abre desde la app ($fromApp), Stripe vuelve a una página
-     * pública que manda al piloto de vuelta a la app: el navegador del móvil
-     * no tiene la sesión de la web iniciada.
+     * Sesión de Checkout para la reserva; devuelve la URL de pago. Antes caduca
+     * las sesiones abiertas para no cobrar dos veces. Desde la app ($fromApp)
+     * Stripe vuelve a una página pública, porque el navegador del móvil no tiene sesión.
      */
     public function createCheckout(Reservation $reservation, bool $fromApp = false): string
     {
@@ -45,7 +34,7 @@ class StripePaymentService
 
         $reservation->loadMissing(['motorbike', 'user']);
         $holdMinutes = max(30, (int) config('motocross.payment_hold_minutes', 30));
-        // Stripe exige al menos 30 minutos; el minuto extra cubre la latencia de la petición.
+        // Stripe pide al menos 30 minutos; el minuto extra es margen.
         $expiresAt = now()->addMinutes($holdMinutes + 1);
 
         $payment = $reservation->payments()->create([
@@ -91,13 +80,13 @@ class StripePaymentService
             'raw_response' => $this->summary($session),
         ]);
 
-        // La plaza queda bloqueada mientras dure la sesión (más un margen).
+        // La plaza queda guardada mientras dura la sesión, con margen.
         $reservation->update(['payment_expires_at' => $expiresAt->copy()->addMinutes(5)]);
 
         return $session->url;
     }
 
-    /** Recupera una sesión de Checkout (para la página de vuelta tras pagar). */
+    /** Sesión de Checkout, para la página de vuelta. */
     public function retrieveSession(string $sessionId): Session
     {
         return $this->stripe()->checkout->sessions->retrieve($sessionId);
@@ -132,7 +121,7 @@ class StripePaymentService
             try {
                 $this->stripe()->checkout->sessions->expire($payment->transaction_reference);
             } catch (\Throwable $e) {
-                // Ya caducada o completada: no es un error para nosotros.
+                // Ya caducada o completada: no es un error.
                 Log::info('[STRIPE] No se pudo caducar la sesión', ['session' => $payment->transaction_reference, 'error' => $e->getMessage()]);
             }
             $payment->update(['status' => 'expired']);
@@ -140,8 +129,7 @@ class StripePaymentService
     }
 
     /**
-     * Devuelve por Stripe el último pago cobrado de la reserva.
-     * Devuelve false si no había nada que reembolsar.
+     * Reembolsa el último pago cobrado. false si no había nada que devolver.
      */
     public function refund(Reservation $reservation): bool
     {
@@ -172,7 +160,7 @@ class StripePaymentService
         return true;
     }
 
-    /** Lo que guardamos de una sesión (sin datos de tarjeta, que nunca nos llegan). */
+    /** Datos que se guardan de la sesión (sin datos de tarjeta). */
     private function summary(Session $session): array
     {
         $data = $session->toArray();

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lista de reservas. ViewBinding genera ActivityReservationListBinding. -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -24,7 +23,6 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="88dp" />
 
-            <!-- Vista cuando no hay reservas. -->
             <TextView
                 android:id="@+id/tvEmpty"
                 android:layout_width="wrap_content"
@@ -47,7 +45,6 @@
         </FrameLayout>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-    <!-- Botón flotante para crear una nueva reserva. -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabNew"
         android:layout_width="wrap_content"

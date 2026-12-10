@@ -10,7 +10,7 @@ data class Reservation(
     @SerializedName("payment_type") val paymentType: String,           // "deposit" | "full"
     @SerializedName("payment_status") val paymentStatus: String,       // pending | paid | mock_paid | failed
     @SerializedName("payment_expires_at") val paymentExpiresAt: String?,
-    // Solo viene al crear la reserva cuando el pago es con Stripe.
+    // Solo al crear la reserva, si se paga con Stripe.
     @SerializedName("checkout_url") val checkoutUrl: String?,
     @SerializedName("payment_amount") val paymentAmount: String,
     @SerializedName("total_price") val totalPrice: String,
@@ -20,7 +20,7 @@ data class Reservation(
     val user: User?,
     @SerializedName("created_at") val createdAt: String?
 ) {
-    /** Reserva guardada a la espera de que el piloto pague en Stripe. */
+    /** Pendiente de pagar en Stripe. */
     val isAwaitingPayment: Boolean
         get() = paymentStatus == "pending" && paymentExpiresAt != null
 }

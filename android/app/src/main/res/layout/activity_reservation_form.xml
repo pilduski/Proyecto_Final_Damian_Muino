@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Formulario de reserva (crear/editar). ViewBinding genera ActivityReservationFormBinding. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -13,7 +12,7 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Ayuda con las reglas de la pista. -->
+        <!-- Reglas de la pista -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -24,7 +23,7 @@
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
-        <!-- Fecha (EditText de solo lectura que abre un DatePickerDialog). -->
+        <!-- Fecha: abre el calendario -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Motos.TextInput"
             android:layout_width="match_parent"
@@ -43,7 +42,6 @@
                 android:textColor="@color/text_primary" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Hora (Spinner 10:00..13:00). -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -60,7 +58,7 @@
             android:minHeight="48dp"
             android:popupBackground="@color/surface_dark" />
 
-        <!-- Moto (Spinner, se carga desde GET /motorbikes solo operativas). -->
+        <!-- Motos operativas -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -77,7 +75,6 @@
             android:minHeight="48dp"
             android:popupBackground="@color/surface_dark" />
 
-        <!-- Comentarios opcionales. -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Motos.TextInput"
             android:layout_width="match_parent"
@@ -95,7 +92,6 @@
                 android:textColor="@color/text_primary" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Tipo de pago. -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

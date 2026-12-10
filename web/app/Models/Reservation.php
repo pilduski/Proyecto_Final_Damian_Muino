@@ -33,17 +33,13 @@ class Reservation extends Model
     {
         return [
             'reservation_date' => 'date:Y-m-d',
-            // reservation_time se guarda como TIME; lo normalizamos a H:i con accessor.
+            // reservation_time es TIME en la BD; el accessor lo deja en H:i.
             'payment_expires_at' => 'datetime',
             'payment_amount' => 'decimal:2',
             'total_price' => 'decimal:2',
             'confirmation_email_sent' => 'boolean',
         ];
     }
-
-    /* ------------------------------------------------------------------ */
-    /* Relaciones                                                          */
-    /* ------------------------------------------------------------------ */
 
     public function user(): BelongsTo
     {
@@ -60,7 +56,7 @@ class Reservation extends Model
         return $this->hasMany(Payment::class);
     }
 
-    /** Último pago registrado (el que se muestra como estado actual). */
+    /** Último pago registrado. */
     public function payment()
     {
         return $this->hasOne(Payment::class)->latestOfMany();
@@ -71,17 +67,13 @@ class Reservation extends Model
         return $this->hasMany(NotificationLog::class);
     }
 
-    /* ------------------------------------------------------------------ */
-    /* Accessors                                                           */
-    /* ------------------------------------------------------------------ */
-
-    /** Devuelve la hora siempre como H:i (ej. "10:00"), sin segundos. */
+    /** Hora en formato H:i, sin segundos. */
     public function getReservationTimeAttribute($value): string
     {
         return Carbon::parse($value)->format('H:i');
     }
 
-    /** Fecha + hora combinadas en un Carbon, útil para comparar con "ahora". */
+    /** Fecha y hora juntas en un Carbon. */
     public function getStartsAtAttribute(): Carbon
     {
         return Carbon::parse(
@@ -89,7 +81,7 @@ class Reservation extends Model
         );
     }
 
-    /** Texto del estado del pago para mostrar en las vistas. */
+    /** Texto del estado del pago para las vistas. */
     public function getPaymentStatusLabelAttribute(): string
     {
         return match ($this->payment_status) {
@@ -116,14 +108,9 @@ class Reservation extends Model
         return $this->payment_status === 'pending' && $this->payment_expires_at !== null;
     }
 
-    /* ------------------------------------------------------------------ */
-    /* Reservas pendientes de pago caducadas                               */
-    /* ------------------------------------------------------------------ */
-
     /**
-     * Libera las reservas que se quedaron "pendientes de pago" más tiempo del
-     * permitido: dejan de ocupar moto y plaza. Se llama antes de comprobar la
-     * disponibilidad, así no hace falta ninguna tarea programada.
+     * Libera las reservas pendientes de pago que han caducado. Se llama antes de
+     * mirar la disponibilidad, así no hace falta una tarea programada.
      */
     public static function releaseExpiredHolds(): int
     {
@@ -142,13 +129,8 @@ class Reservation extends Model
         return $expired->count();
     }
 
-    /* ------------------------------------------------------------------ */
-    /* Scopes                                                              */
-    /* ------------------------------------------------------------------ */
-
     /**
-     * Solo reservas futuras (incluye el día de hoy a partir de la hora actual).
-     * Se ordenan de más próximas a más lejanas.
+     * Reservas futuras, de la más próxima a la más lejana.
      */
     public function scopeUpcoming(Builder $query): Builder
     {

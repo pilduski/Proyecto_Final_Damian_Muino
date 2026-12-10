@@ -1,4 +1,4 @@
-# Imagen de DESARROLLO: PHP 8.4 (CLI) con las mismas extensiones que producción + Composer.
+# Desarrollo: PHP 8.4 CLI con las extensiones de producción y Composer.
 FROM php:8.4-cli
 
 RUN apt-get update && apt-get install -y --no-install-recommends \

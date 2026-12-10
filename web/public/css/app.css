@@ -1,25 +1,21 @@
-/* ============================================================
-   "Motos para disfrutar" — estilos propios
-   Paleta KTM: negro asfalto, naranja vivo y amarillo señal.
-   Diseño limpio, agresivo y responsive sin frameworks.
-   ============================================================ */
+/* Estilos de Motos para disfrutar. Negro, naranja y amarillo, sin frameworks. */
 
 :root {
-    --bg: #1A1A1A;            /* fondo principal (negro asfalto) */
+    --bg: #1A1A1A;            /* fondo */
     --surface: #2A2A2A;       /* cards y paneles */
-    --surface-2: #1F1F1F;     /* navbar / footer */
-    --line: #3A3A3A;          /* bordes sutiles */
-    --orange: #FF6F00;        /* naranja KTM (acento principal) */
+    --surface-2: #1F1F1F;     /* navbar y footer */
+    --line: #3A3A3A;          /* bordes */
+    --orange: #FF6F00;        /* acento principal */
     --orange-strong: #E55A00; /* hover del naranja */
-    --yellow: #FFD600;        /* amarillo señal (acento secundario) */
+    --yellow: #FFD600;        /* acento secundario */
     --text: #FFFFFF;          /* texto principal */
     --text-dim: #C0C0C0;      /* texto secundario */
     --muted: #888888;          /* texto auxiliar */
-    --danger: #E40521;        /* rojo de errores y "averiada" */
+    --danger: #E40521;        /* errores y averiada */
     --danger-bg: #3a1216;     /* fondo de alertas de error */
-    --ok: #84FF00;            /* verde lima (operativa) */
+    --ok: #84FF00;            /* operativa */
     --ok-bg: #1f2a14;         /* fondo de alertas OK */
-    --radius: 8px;            /* esquinas suaves pero no muy redondas */
+    --radius: 8px;
     --shadow: 0 4px 14px rgba(0,0,0,.55);
 }
 
@@ -38,7 +34,7 @@ a:hover { color: var(--yellow); text-decoration: underline; }
 
 .container { width: min(1100px, 92%); margin: 0 auto; }
 
-/* --- Navegación --- */
+/* Navegación */
 .navbar {
     background: var(--surface-2);
     color: var(--text);
@@ -79,7 +75,7 @@ a:hover { color: var(--yellow); text-decoration: underline; }
 .nav-user { color: var(--orange); font-size: .9rem; padding: .4rem .5rem; font-weight: 600; }
 .btn-link { color: var(--text); }
 
-/* --- Botones --- */
+/* Botones */
 .btn {
     display: inline-block;
     border: none;
@@ -107,7 +103,7 @@ a:hover { color: var(--yellow); text-decoration: underline; }
 .btn-danger:hover { background: #a8050f; color: #fff; }
 .btn-sm { padding: .3rem .75rem; font-size: .78rem; }
 
-/* --- Hero --- */
+/* Hero */
 .hero {
     background:
         linear-gradient(135deg, rgba(255,111,0,.45) 0%, rgba(26,26,26,.78) 60%, rgba(26,26,26,.92) 100%),
@@ -122,7 +118,7 @@ a:hover { color: var(--yellow); text-decoration: underline; }
 .hero h1 { font-size: 2.8rem; margin: 0 0 .5rem; text-transform: uppercase; letter-spacing: .03em; }
 .hero p { font-size: 1.2rem; max-width: 640px; margin: 0 auto 1.5rem; color: var(--text-dim); }
 
-/* --- Secciones / tarjetas --- */
+/* Secciones y tarjetas */
 .section { padding: 3rem 0; }
 .section h2, h2 { color: var(--orange); margin-top: 0; text-transform: uppercase; letter-spacing: .02em; }
 .grid { display: grid; gap: 1.2rem; }
@@ -152,7 +148,7 @@ a:hover { color: var(--yellow); text-decoration: underline; }
     margin-bottom: 1.5rem;
 }
 
-/* --- Badges --- */
+/* Badges */
 .badge {
     display: inline-block;
     padding: .2rem .6rem;
@@ -167,7 +163,7 @@ a:hover { color: var(--yellow); text-decoration: underline; }
 .badge-sick     { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); } /* alias por compatibilidad */
 .badge-info     { background: rgba(255,111,0,.15); color: var(--orange); border: 1px solid var(--orange); }
 
-/* --- Formularios --- */
+/* Formularios */
 .form-group { margin-bottom: 1rem; }
 label { display: block; font-weight: 700; margin-bottom: .3rem; color: var(--text); font-size: .95rem; }
 input, select, textarea {
@@ -186,20 +182,20 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--orange); bo
 .error-text { color: var(--danger); font-size: .85rem; margin-top: .25rem; }
 .field-error input, .field-error select, .field-error textarea { border-color: var(--danger); }
 
-/* --- Alertas --- */
+/* Alertas */
 .alert { padding: .9rem 1.1rem; border-radius: var(--radius); margin-bottom: 1.2rem; }
 .alert-success { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
 .alert-error { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
 .alert ul { margin: .3rem 0 0; padding-left: 1.2rem; }
 
-/* --- Tablas --- */
+/* Tablas */
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; background: var(--surface); }
 th, td { padding: .65rem .8rem; text-align: left; border-bottom: 1px solid var(--line); }
 th { background: var(--surface-2); color: var(--orange); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
 tbody tr:hover { background: rgba(255,111,0,.06); }
 
-/* --- Utilidades --- */
+/* Utilidades */
 .page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
 .page-head h1 { margin: 0; color: var(--text); text-transform: uppercase; letter-spacing: .02em; }
 .row-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
@@ -214,7 +210,7 @@ tbody tr:hover { background: rgba(255,111,0,.06); }
 .filter-row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
 .filter-row .input, .filter-row input, .filter-row select { flex: 1 1 180px; min-width: 0; }
 
-/* --- Sección "Descarga nuestra app" --- */
+/* Descarga de la app */
 .app-promo {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -255,7 +251,7 @@ tbody tr:hover { background: rgba(255,111,0,.06); }
 .btn-store__text small { font-size: .65rem; opacity: .85; }
 .btn-store__text strong { font-size: 1.02rem; }
 
-/* Mockup de móvil dibujado con CSS */
+/* Móvil dibujado con CSS */
 .app-promo__phone { display: flex; justify-content: center; }
 .phone {
     position: relative; width: 230px; height: 460px;
@@ -299,7 +295,7 @@ tbody tr:hover { background: rgba(255,111,0,.06); }
     .store-badges { justify-content: center; }
 }
 
-/* --- Footer --- */
+/* Footer */
 .footer { background: var(--surface-2); color: var(--text-dim); padding: 2rem 0; margin-top: 3rem; border-top: 3px solid var(--orange); }
 .footer a { color: var(--orange); }
 
@@ -308,7 +304,7 @@ tbody tr:hover { background: rgba(255,111,0,.06); }
     .navbar .container { flex-direction: column; align-items: flex-start; }
 }
 
-/* ---------- Páginas legales y aviso de cookies ---------- */
+/* Páginas legales y aviso de cookies */
 .footer-links { display: inline-block; margin-top: .5rem; font-size: .9rem; }
 .legal h2 { font-size: 1.15rem; margin: 1.6rem 0 .5rem; color: var(--orange); }
 .legal h2:first-child { margin-top: 0; }

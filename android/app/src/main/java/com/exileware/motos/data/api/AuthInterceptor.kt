@@ -9,7 +9,7 @@ class AuthInterceptor(private val tokenManager: TokenManager) : Interceptor {
         val builder = chain.request().newBuilder()
             .header("Accept", "application/json")
 
-        // Si tenemos token guardado, lo adjuntamos como Bearer.
+        // Token Bearer si hay sesión.
         val token = tokenManager.getToken()
         if (!token.isNullOrBlank()) {
             builder.header("Authorization", "Bearer $token")

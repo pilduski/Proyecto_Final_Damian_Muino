@@ -6,16 +6,12 @@ use App\Models\Motorbike;
 use Illuminate\Http\Request;
 
 /**
- * Lógica compartida (web y API) para resolver la foto de una moto a partir
- * del formulario: archivo subido, URL externa, o nada (se mantiene la actual).
+ * Foto de la moto desde el formulario (web y API): archivo subido, URL o la que ya tenía.
  */
 trait ResolvesMotorbikePhoto
 {
     /**
-     * Devuelve el valor a guardar en la columna "photo":
-     *  - ruta 'motorbikes/xxxx.jpg' si se sube un archivo,
-     *  - la URL tal cual si se indica photo_url,
-     *  - o el valor actual de la moto (sin cambios).
+     * Valor para la columna photo: ruta del archivo subido, la URL indicada o el valor actual.
      */
     protected function resolvePhotoValue(Request $request, ?Motorbike $motorbike = null): ?string
     {

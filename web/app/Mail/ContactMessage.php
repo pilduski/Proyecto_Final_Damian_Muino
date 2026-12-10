@@ -8,9 +8,8 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
 /**
- * Mensaje del formulario de contacto, que llega al buzón del negocio.
- * Se envía DESDE nuestra dirección (para que pase SPF/DKIM/DMARC) y con
- * "Responder a" el email del visitante.
+ * Mensaje del formulario de contacto. Sale desde nuestra dirección (SPF, DKIM y DMARC)
+ * con Reply-To al email del visitante.
  */
 class ContactMessage extends Mailable
 {

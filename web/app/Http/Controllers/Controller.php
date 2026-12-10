@@ -7,6 +7,6 @@ use Illuminate\Foundation\Validation\ValidatesRequests;
 
 abstract class Controller
 {
-    // Habilita $this->authorize(...) (políticas) y $this->validate(...) en los controladores.
+    // $this->authorize() y $this->validate() en los controladores.
     use AuthorizesRequests, ValidatesRequests;
 }

@@ -1,4 +1,4 @@
-# ===== Android / Gradle =====
+# Android / Gradle
 *.iml
 .gradle/
 /local.properties
@@ -17,7 +17,7 @@ build/
 # Kotlin
 *.kotlin_module
 
-# ===== Android Studio =====
+# Android Studio
 .idea/caches
 .idea/libraries
 .idea/modules.xml
@@ -26,11 +26,11 @@ build/
 .idea/assetWizardSettings.xml
 .idea/deploymentTargetDropDown.xml
 
-# ===== Logs y temporales =====
+# Logs y temporales
 *.log
 *.hprof
 
-# ===== Claves / firmas (no subir) =====
+# Claves de firma
 *.jks
 *.keystore
 keystore.properties

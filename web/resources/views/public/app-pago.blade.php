@@ -12,7 +12,7 @@
             <p>No se ha cobrado nada. Tu moto sigue guardada un rato: vuelve a la app y pulsa <strong>Pagar</strong> para terminar.</p>
         @endif
 
-        {{-- Abre la app (Mis reservas) gracias al esquema registrado en su AndroidManifest. --}}
+        {{-- Esquema registrado en el AndroidManifest de la app. --}}
         <p><a href="motosparadisfrutar://reservas" class="btn btn-orange">Volver a la app</a></p>
         <p class="text-muted">Si el botón no funciona, cierra esta pestaña y abre la app.</p>
     </div>

@@ -12,8 +12,7 @@ use App\Models\Motorbike;
 use Illuminate\Http\JsonResponse;
 
 /**
- * Gestión de motos para administradores vía API (/api/admin/motorbikes).
- * El rol admin lo garantiza el middleware "admin" en las rutas.
+ * Motos por la API para administradores. El rol lo comprueba el middleware admin.
  */
 class MotorbikeController extends Controller
 {

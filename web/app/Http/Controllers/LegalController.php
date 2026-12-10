@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Contracts\View\View;
 
 /**
- * Aviso legal, privacidad y cookies. Los textos usan la configuración real
- * (pasarela de pago, motor del asistente, sesión) para no quedarse desfasados.
+ * Aviso legal, privacidad y cookies. Los textos leen la configuración real
+ * (pago, asistente, sesión) para que no se queden desfasados.
  */
 class LegalController extends Controller
 {

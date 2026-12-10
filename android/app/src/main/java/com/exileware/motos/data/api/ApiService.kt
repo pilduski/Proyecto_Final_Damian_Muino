@@ -21,7 +21,7 @@ import retrofit2.http.Query
 
 interface ApiService {
 
-    // AUTENTICACIÓN
+    // Autenticación
 
     @POST("register")
     suspend fun register(@Body body: RegisterRequest): Response<ApiResponse<AuthData>>
@@ -35,7 +35,7 @@ interface ApiService {
     @GET("user")
     suspend fun getCurrentUser(): Response<ApiResponse<User>>
 
-    // MOTOS
+    // Motos
 
     @GET("motorbikes")
     suspend fun getMotorbikes(
@@ -45,7 +45,7 @@ interface ApiService {
     @GET("motorbikes/{id}")
     suspend fun getMotorbike(@Path("id") id: Int): Response<ApiResponse<Motorbike>>
 
-    // DISPONIBILIDAD
+    // Disponibilidad
 
     @GET("availability")
     suspend fun getAvailability(
@@ -53,7 +53,7 @@ interface ApiService {
         @Query("time") time: String    // "HH:MM"
     ): Response<ApiResponse<Availability>>
 
-    // RESERVAS
+    // Reservas
 
     @GET("reservations")
     suspend fun getReservations(): Response<ApiResponse<List<Reservation>>>
@@ -75,7 +75,7 @@ interface ApiService {
     @DELETE("reservations/{id}")
     suspend fun deleteReservation(@Path("id") id: Int): Response<ApiResponse<Unit>>
 
-    // PAGO CON STRIPE
+    // Pago con Stripe
 
     @POST("reservations/{id}/checkout")
     suspend fun checkout(@Path("id") id: Int): Response<ApiResponse<Checkout>>

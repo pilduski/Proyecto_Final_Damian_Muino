@@ -34,17 +34,14 @@ class Motorbike extends Model
         return $this->hasMany(Reservation::class);
     }
 
-    /** Solo motos operativas (no en reparación, disponibles para reservar). */
+    /** Motos operativas. */
     public function scopeOperational($query)
     {
         return $query->where('is_broken', false);
     }
 
     /**
-     * URL utilizable de la foto:
-     *  - Si "photo" es una URL completa (http...), se devuelve tal cual.
-     *  - Si es una ruta guardada en storage/app/public, se resuelve a /storage/...
-     *  - Si no hay foto, se devuelve un placeholder con el nombre de la moto.
+     * URL de la foto: la URL tal cual, la ruta de storage o un placeholder si no hay.
      */
     public function getPhotoUrlAttribute(): string
     {
@@ -56,13 +53,12 @@ class Motorbike extends Model
             return $this->photo;
         }
 
-        // Rutas que empiezan por "/" son recursos públicos del repo (public/...),
-        // p.ej. las fotos de ejemplo en public/images/motorbikes.
+        // Fotos de ejemplo en public/images/motorbikes.
         if (str_starts_with($this->photo, '/')) {
             return asset(ltrim($this->photo, '/'));
         }
 
-        // El resto son archivos subidos por el admin al disco "public" de storage.
+        // Fotos subidas por el admin (disco public).
         return asset('storage/'.ltrim($this->photo, '/'));
     }
 }

@@ -6,8 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     @php
-        // Descripción e imagen por defecto para SEO y para las previsualizaciones
-        // al compartir (WhatsApp, Facebook, Telegram, LinkedIn, X...).
+        // Descripción e imagen por defecto para buscadores y al compartir el enlace.
         $defaultDesc = 'Pista de motocross "Motos para disfrutar": reserva online tus tandas con motos de cross los sábados y domingos. Elige moto, turno y paga online.';
         $ogImage = asset('images/og-motos.jpg');
     @endphp
@@ -16,7 +15,7 @@
     <meta name="description" content="@yield('meta_description', $defaultDesc)">
     <link rel="canonical" href="{{ url()->current() }}">
 
-    {{-- Open Graph (WhatsApp, Facebook, Telegram, LinkedIn...) --}}
+    {{-- Open Graph --}}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Motos para disfrutar">
     <meta property="og:title" content="@yield('og_title', 'Motos para disfrutar — tandas de motocross')">
@@ -30,14 +29,13 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:locale" content="es_ES">
 
-    {{-- Twitter / X Card --}}
+    {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('og_title', 'Motos para disfrutar — tandas de motocross')">
     <meta name="twitter:description" content="@yield('meta_description', $defaultDesc)">
     <meta name="twitter:image" content="{{ $ogImage }}">
 
-    {{-- Favicon (emoji de moto, sin archivo externo) --}}
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏍️</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23FF6F00'/><text x='50' y='72' font-family='Arial' font-weight='bold' font-size='64' text-anchor='middle' fill='%231A1A1A'>M</text></svg>">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @stack('head')
@@ -45,7 +43,7 @@
 <body>
     <nav class="navbar">
         <div class="container">
-            <a href="{{ route('home') }}" class="brand">🏍️ Motos para disfrutar</a>
+            <a href="{{ route('home') }}" class="brand">Motos para disfrutar</a>
             <div class="nav-links">
                 <a href="{{ route('home') }}">Inicio</a>
                 <a href="{{ route('servicios') }}">Servicios</a>
@@ -76,7 +74,7 @@
         @endif
 
         <div class="container section">
-            {{-- Mensajes flash y errores de validación --}}
+            {{-- Mensajes y errores de validación --}}
             @if (session('status'))
                 <div class="alert alert-success">{{ session('status') }}</div>
             @endif
@@ -109,7 +107,7 @@
         </div>
     </footer>
 
-    {{-- Aviso informativo: solo hay cookies técnicas, así que no bloquea nada. --}}
+    {{-- Aviso de cookies: solo hay técnicas, es informativo. --}}
     <div id="cookie-note" class="cookie-note" role="region" aria-label="Aviso de cookies" hidden>
         <span>Solo usamos cookies técnicas, necesarias para iniciar sesión y enviar formularios. Sin análisis ni publicidad. <a href="{{ route('cookies') }}">Más información</a></span>
         <button type="button" class="btn btn-orange btn-sm" id="cookie-ok">Entendido</button>

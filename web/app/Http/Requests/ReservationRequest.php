@@ -10,12 +10,8 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Validación compartida para crear y editar reservas.
- *
- * - Las reglas estructurales (campos obligatorios, formatos, enum) van en rules().
- * - Las reglas de NEGOCIO (fin de semana, horario, aforo, moto averiada, etc.)
- *   se delegan en ReservationService::assertCanReserve(), que es la única fuente
- *   de verdad, y se añaden como errores de validación del campo correspondiente.
+ * Validación al crear y editar reservas. Formatos en rules(); las reglas de la pista
+ * las comprueba ReservationService::assertCanReserve() y salen como error del campo.
  */
 abstract class ReservationRequest extends FormRequest
 {
@@ -24,7 +20,7 @@ abstract class ReservationRequest extends FormRequest
         return $this->user() !== null;
     }
 
-    /** Reserva que se está editando (null al crear). Se excluye de los conteos. */
+    /** Reserva que se edita (null al crear). */
     abstract protected function ignoredReservation(): ?Reservation;
 
     public function rules(): array
@@ -50,8 +46,7 @@ abstract class ReservationRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator) {
-            // Si ya hay errores estructurales, no comprobamos reglas de negocio
-            // (los datos podrían no ser parseables todavía).
+            // Con errores de formato no se miran las reglas de la pista.
             if ($validator->errors()->isNotEmpty()) {
                 return;
             }

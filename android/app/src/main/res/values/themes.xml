@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Tema base de la app: oscuro como la web, con el naranja como acento. -->
+    <!-- Tema oscuro como la web -->
     <style name="Theme.Motos" parent="Theme.MaterialComponents.NoActionBar">
-        <!-- Colores principales. -->
         <item name="colorPrimary">@color/orange</item>
         <item name="colorPrimaryVariant">@color/orange_strong</item>
         <item name="colorOnPrimary">@color/bg_dark</item>
 
-        <!-- Colores secundarios. -->
         <item name="colorSecondary">@color/orange</item>
         <item name="colorSecondaryVariant">@color/orange_strong</item>
         <item name="colorOnSecondary">@color/bg_dark</item>
 
-        <!-- Fondos y superficies. -->
         <item name="android:colorBackground">@color/bg_dark</item>
         <item name="colorSurface">@color/surface_dark</item>
         <item name="colorOnSurface">@color/text_primary</item>
@@ -21,12 +18,11 @@
         <item name="colorError">@color/error_red</item>
         <item name="android:textColorHint">@color/text_muted</item>
 
-        <!-- Barras del sistema. -->
         <item name="android:statusBarColor">@color/bar_dark</item>
         <item name="android:navigationBarColor">@color/bg_dark</item>
     </style>
 
-    <!-- Tema con ActionBar para las pantallas que muestran toolbar/menú. -->
+    <!-- Pantallas con barra superior -->
     <style name="Theme.Motos.WithActionBar" parent="Theme.MaterialComponents">
         <item name="colorPrimary">@color/bar_dark</item>
         <item name="colorPrimaryVariant">@color/bar_dark</item>
@@ -43,7 +39,7 @@
         <item name="android:textColorHint">@color/text_muted</item>
         <item name="android:statusBarColor">@color/bar_dark</item>
         <item name="android:navigationBarColor">@color/bg_dark</item>
-        <!-- Diálogos (cancelar reserva, calendario) con el naranja de acento. -->
+        <!-- Diálogos -->
         <item name="alertDialogTheme">@style/ThemeOverlay.Motos.Dialog</item>
         <item name="android:datePickerDialogTheme">@style/ThemeOverlay.Motos.DatePicker</item>
     </style>
@@ -59,7 +55,7 @@
         <item name="android:textColorSecondary">@color/text_secondary</item>
     </style>
 
-    <!-- Calendario del formulario: fondo oscuro y día elegido en naranja. -->
+    <!-- Calendario -->
     <style name="ThemeOverlay.Motos.DatePicker" parent="Theme.MaterialComponents.Dialog">
         <item name="colorPrimary">@color/orange</item>
         <item name="colorAccent">@color/orange</item>
@@ -76,7 +72,7 @@
         <item name="android:headerBackground">@color/bar_dark</item>
     </style>
 
-    <!-- Campos de texto con contorno naranja al enfocar. -->
+    <!-- Campos de texto -->
     <style name="Widget.Motos.TextInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <item name="boxStrokeColor">@color/orange</item>
         <item name="hintTextColor">@color/orange</item>

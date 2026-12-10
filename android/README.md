@@ -1,47 +1,40 @@
-# App Android · Motos para disfrutar
+# App Android de Motos para disfrutar
 
-App nativa en Kotlin para reservar tandas de motocross desde el móvil. Usa la misma API REST que la web (`/api`, tokens Sanctum), así que las reglas de la pista son las mismas en los dos sitios.
+App en Kotlin para reservar tandas desde el móvil. Usa la misma API que la web (Laravel Sanctum con token Bearer), así que las reglas de la pista son las mismas.
 
-## Qué hace
+## Pantallas
 
-- Registro (con aceptación obligatoria de la política de privacidad) e inicio de sesión.
-- **Mis reservas**: lista de próximas tandas con su estado de pago; editar y cancelar (si estaba pagada con Stripe, la web devuelve el dinero).
-- **Nueva reserva**: fecha (hasta 30 días), turno (10–13 h), moto operativa y señal (20 %) o pago total.
-- **Pagar**: si la web cobra con Stripe, la app abre la página de pago en el navegador. Al terminar, el botón "Volver a la app" (`motosparadisfrutar://reservas`) devuelve a la lista ya actualizada.
-- **Nuestras motos**: fotos, modelo y si están operativas o averiadas.
+- Portada, login y registro (con la casilla de privacidad).
+- Mis reservas: estado del pago, pagar, editar y cancelar. Si se cancela una reserva pagada, la web devuelve el dinero.
+- Nueva reserva: fecha (hasta 30 días), turno, moto operativa y señal o pago total.
+- Pagar: abre Stripe Checkout en el navegador. Al terminar, el enlace motosparadisfrutar://reservas vuelve a la app.
+- Nuestras motos: foto, modelo y si está operativa.
 
-## Cómo está hecha
+## Estructura
 
-MVVM con una sola fuente de datos (la API):
+MVVM. Las Activities usan ViewBinding, los ViewModel guardan el estado en StateFlow y los repositorios llaman a la API con Retrofit.
 
-```
-ui/ (Activities + ViewBinding) → viewmodel/ (StateFlow) → data/repository/ → data/api/ (Retrofit + OkHttp)
-```
+- `ui/`: pantallas y adaptadores.
+- `viewmodel/`: ViewModels y la factoría que los crea.
+- `data/api/`: Retrofit, OkHttp y el interceptor del token.
+- `data/repository/`: llamadas a la API; `SafeApiCall` convierte la respuesta en `Resource`.
+- `data/local/TokenManager.kt`: token y datos del usuario en SharedPreferences.
+- `util/ServiceLocator.kt`: crea las dependencias.
 
-- `util/ServiceLocator.kt` crea las dependencias; `viewmodel/ViewModelFactory.kt` las inyecta.
-- `data/local/TokenManager.kt` guarda el token en `SharedPreferences` (copia de seguridad del sistema desactivada).
-- `data/repository/SafeApiCall.kt` convierte cualquier respuesta en `Resource.Success` o `Resource.Error` con el mensaje de la API en español.
-- El log de red solo se activa en las compilaciones de depuración y nunca muestra el token.
+Las fotos de las motos se cargan con Coil. El log de red solo está en debug y no muestra el token.
 
 ## Compilar
 
-Requisitos: Android Studio (o su JDK en `JAVA_HOME`) y el SDK de Android 34.
+Con el JDK de Android Studio en `JAVA_HOME` y el SDK de Android 34:
 
 ```bash
-# Depuración contra producción
-./gradlew assembleDebug
-
-# Depuración contra el Laravel local (docker compose up en web/), desde el emulador
-./gradlew assembleDebug -PmotosWebUrl=http://10.0.2.2:8000/
-
-# Versión publicada (firmada)
-./gradlew assembleRelease
+./gradlew assembleDebug                                     # contra producción
+./gradlew assembleDebug -PmotosWebUrl=http://10.0.2.2:8000/ # contra el Laravel local, desde el emulador
+./gradlew assembleRelease                                   # APK firmada
 ```
 
-La versión publicada se firma con una clave que **no está en el repositorio**. Gradle lee `~/.secrets/motos-app-keystore.properties` (o la ruta de `-PmotosKeystore=...`) con `storeFile`, `storePassword`, `keyAlias` y `keyPassword`. Sin ese archivo, `assembleRelease` genera un APK sin firmar.
+La clave de firma no está en el repositorio. Gradle lee `~/.secrets/motos-app-keystore.properties` (o la ruta de `-PmotosKeystore`) con `storeFile`, `storePassword`, `keyAlias` y `keyPassword`.
 
-El APK resultante (`app/build/outputs/apk/release/app-release.apk`) se publica en la web como `web/public/downloads/motos-app.apk`; la portada muestra el botón de descarga solo cuando ese archivo existe.
+La APK se publica en la web como `web/public/downloads/motos-app.apk`; la portada enseña el botón de descarga solo si el archivo existe.
 
-## Requisitos del móvil
-
-Android 8.0 (API 26) o superior.
+Necesita Android 8.0 o superior.

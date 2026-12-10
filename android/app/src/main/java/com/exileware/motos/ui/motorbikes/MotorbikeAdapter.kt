@@ -35,7 +35,7 @@ class MotorbikeAdapter : ListAdapter<Motorbike, MotorbikeAdapter.MotorbikeViewHo
             binding.tvName.text = motorbike.name
             binding.tvModel.text = motorbike.model ?: "—"
 
-            // Foto de la moto (si falla, se queda el fondo oscuro).
+            // Foto con Coil; si falla se queda el fondo.
             binding.ivPhoto.load(motorbike.photoUrl) {
                 crossfade(true)
                 placeholder(R.color.surface_dark)
@@ -45,7 +45,7 @@ class MotorbikeAdapter : ListAdapter<Motorbike, MotorbikeAdapter.MotorbikeViewHo
                 })
             }
 
-            // Estado (operativa/averiada) con color.
+            // Operativa o averiada.
             if (motorbike.isBroken) {
                 binding.tvStatus.text = ctx.getString(R.string.motorbike_broken)
                 binding.tvStatus.setTextColor(ContextCompat.getColor(ctx, R.color.error_red))
@@ -54,7 +54,7 @@ class MotorbikeAdapter : ListAdapter<Motorbike, MotorbikeAdapter.MotorbikeViewHo
                 binding.tvStatus.setTextColor(ContextCompat.getColor(ctx, R.color.success_green))
             }
 
-            // Observaciones del mecánico (solo si existen).
+            // Notas del mecánico.
             if (!motorbike.observations.isNullOrBlank()) {
                 binding.tvObservations.visibility = View.VISIBLE
                 binding.tvObservations.text = motorbike.observations

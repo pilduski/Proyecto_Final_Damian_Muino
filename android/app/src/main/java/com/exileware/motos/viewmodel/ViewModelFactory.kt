@@ -4,15 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.exileware.motos.util.ServiceLocator
 
-/**
- * Capa VIEWMODEL: fábrica que inyecta los repositorios en los ViewModels.
- *
- * Los ViewModels no tienen constructor vacío (reciben repositorios), por eso
- * Android necesita una Factory para crearlos. Toma los repos del ServiceLocator.
- *
- * Uso en una Activity:
- *   val vm: AuthViewModel by viewModels { ViewModelFactory() }
- */
+/** Crea los ViewModels con sus repositorios del ServiceLocator. */
 class ViewModelFactory : ViewModelProvider.Factory {
 
     @Suppress("UNCHECKED_CAST")

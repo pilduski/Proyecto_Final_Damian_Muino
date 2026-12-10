@@ -9,11 +9,7 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Datos de ejemplo coherentes para poder probar todo el flujo:
-     *  - 1 administrador.
-     *  - 3 usuarios normales de prueba.
-     *  - 8 motos (6 operativas, 2 averiadas)  -> MotorbikeSeeder.
-     *  - Reservas futuras y una pasada     -> ReservationSeeder.
+     * Datos de ejemplo: un admin, tres pilotos, ocho motos y algunas reservas.
      */
     public function run(): void
     {
@@ -28,7 +24,7 @@ class DatabaseSeeder extends Seeder
             ],
         );
 
-        // Usuarios normales de prueba.
+        // Pilotos de prueba.
         $users = [
             ['name' => 'Lucía Gómez',   'email' => 'lucia@motos.test',  'phone' => '600333444'],
             ['name' => 'Marcos Pérez',  'email' => 'marcos@motos.test', 'phone' => '600555666'],

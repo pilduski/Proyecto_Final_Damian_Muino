@@ -7,8 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Hasta cuándo una reserva "pendiente de pago" bloquea su moto y su plaza.
-     * Pasado ese momento se libera sola (ver Reservation::releaseExpiredHolds).
+     * Hasta cuándo una reserva pendiente de pago guarda la moto (Reservation::releaseExpiredHolds).
      */
     public function up(): void
     {

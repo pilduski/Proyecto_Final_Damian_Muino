@@ -8,8 +8,7 @@ use Illuminate\Http\Request;
 
 /**
  * Asistente virtual de la web.
- * POST /asistente/mensaje   → responde a una pregunta
- * POST /asistente/reiniciar → borra la conversación de la sesión
+ * POST /asistente/mensaje responde una pregunta, POST /asistente/reiniciar borra la conversación.
  */
 class ChatbotController extends Controller
 {
@@ -18,7 +17,7 @@ class ChatbotController extends Controller
         abort_unless(ChatbotService::isAvailable(), 404);
 
         $validated = $request->validate([
-            // Margen sobre el límite real: el servicio da el mensaje amable si se pasa.
+            // Margen sobre el límite real; el servicio da el aviso si se pasa.
             'message' => ['required', 'string', 'max:2000'],
         ]);
 

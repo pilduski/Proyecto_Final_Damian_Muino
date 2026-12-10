@@ -33,7 +33,7 @@ class FakeChatModel implements ChatModel
 }
 
 /**
- * Barandillas del asistente. Nunca llama a la API real.
+ * Filtros del asistente. No llama al modelo real.
  */
 class ChatbotTest extends TestCase
 {
@@ -53,7 +53,7 @@ class ChatbotTest extends TestCase
         return $this->postJson('/asistente/mensaje', ['message' => $message]);
     }
 
-    /* --------------------------- Filtros puros --------------------------- */
+    // Filtros puros
 
     public function test_detecta_tarjetas_iban_y_dni_pero_no_telefonos(): void
     {
@@ -97,7 +97,7 @@ class ChatbotTest extends TestCase
         $this->assertStringNotContainsString('<script>', $out);
     }
 
-    /* ------------------------------ Flujo ------------------------------ */
+    // Flujo
 
     public function test_responde_y_usa_los_datos_reales_de_la_web(): void
     {
@@ -153,7 +153,7 @@ class ChatbotTest extends TestCase
             $this->ask($q)->assertOk();
         }
 
-        // Tercera llamada: 2 turnos anteriores (4 mensajes) + la pregunta nueva.
+        // Tercera llamada: 4 mensajes anteriores más la pregunta nueva.
         $last = $this->model->calls[2]['messages'];
         $this->assertCount(5, $last);
         $this->assertSame('user', $last[0]['role']);
@@ -203,7 +203,7 @@ class ChatbotTest extends TestCase
         $this->get('/')->assertOk()->assertSee('cb-toggle');
     }
 
-    /* ------------------------ Modelo local (Ollama) ------------------------ */
+    // Modelo local (Ollama)
 
     public function test_el_modelo_local_recibe_la_peticion_correcta(): void
     {

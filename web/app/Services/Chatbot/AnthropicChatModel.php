@@ -4,7 +4,7 @@ namespace App\Services\Chatbot;
 
 use Anthropic\Client;
 
-/** Claude Haiku a través del SDK oficial de Anthropic para PHP. */
+/** Claude Haiku con el SDK de Anthropic para PHP. */
 class AnthropicChatModel implements ChatModel
 {
     private ?Client $client = null;
@@ -25,7 +25,7 @@ class AnthropicChatModel implements ChatModel
         $message = $this->client()->messages->create(
             model: (string) config('chatbot.model', 'claude-haiku-4-5'),
             maxTokens: (int) config('chatbot.max_output_tokens', 400),
-            // Instrucciones fijas al principio y cacheadas: se repiten en cada mensaje.
+            // Instrucciones fijas y cacheadas, se repiten en cada mensaje.
             system: [
                 ['type' => 'text', 'text' => $system, 'cacheControl' => ['type' => 'ephemeral']],
             ],

@@ -19,18 +19,18 @@ suspend fun <T, R> safeApiCall(
             if (body != null && body.success) {
                 Resource.Success(transform(body.data))
             } else {
-                // 2xx pero el servidor marca success=false.
+                // 2xx con success=false.
                 Resource.Error(
                     message = body?.message ?: "La operación no se pudo completar.",
                     fieldErrors = body?.errors
                 )
             }
         } else {
-            // Error HTTP: parseamos el cuerpo de error (422/401/403/404/...).
+            // Error HTTP: se lee el mensaje de la API.
             ApiErrorParser.parseError(response.errorBody(), response.code())
         }
     } catch (e: IOException) {
-        // Sin conexión a internet o timeout.
+        // Sin conexión o tiempo agotado.
         Resource.Error("Sin conexión. Comprueba tu acceso a internet.")
     } catch (e: Exception) {
         Resource.Error("Error inesperado: ${e.message ?: "desconocido"}")

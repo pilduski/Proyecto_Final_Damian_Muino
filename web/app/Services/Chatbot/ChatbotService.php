@@ -11,17 +11,11 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Asistente virtual de "Motos para disfrutar" (modelo local con Ollama, o Claude Haiku por API).
- *
- * Capas de protección, en orden:
- *  1. Apagado general y tope global de mensajes al día.
- *  2. Entrada: limpieza, longitud máxima, datos sensibles (no salen hacia la API),
- *     intentos de manipulación y ocultación de emails/teléfonos.
- *  3. Historial guardado en la sesión del servidor (el navegador no puede inventarlo).
- *  4. Instrucciones del sistema cerradas al negocio, con los datos reales de la web.
- *  5. Salida: marcador secreto contra filtraciones, enlaces solo a dominios permitidos,
- *     longitud máxima y respuestas fijas para negativas o errores.
- * Los límites por visitante (minuto/día) los pone el middleware "throttle:chatbot".
+ * Asistente virtual de la web (Ollama en local o Claude Haiku).
+ * Controles: interruptor y tope diario, filtro de la entrada (datos sensibles,
+ * manipulación, emails y teléfonos), historial en la sesión del servidor,
+ * instrucciones con los datos reales de la web y revisión de la salida.
+ * El límite por visitante lo pone el middleware throttle:chatbot.
  */
 class ChatbotService
 {
@@ -52,7 +46,7 @@ class ChatbotService
     }
 
     /**
-     * Procesa un mensaje del usuario y devuelve la respuesta a mostrar.
+     * Responde un mensaje del usuario.
      *
      * @return array{reply: string, status: string}
      */
@@ -125,9 +119,8 @@ class ChatbotService
     }
 
     /**
-     * Instrucciones fijas del asistente. Los datos salen de config/motocross.php,
-     * así el bot nunca contradice a la web. No llevan nada variable (hora, usuario…)
-     * para que se puedan cachear.
+     * Instrucciones del asistente con los datos de config/motocross.php.
+     * No llevan nada variable para que se puedan cachear.
      */
     public function systemPrompt(): string
     {
@@ -175,7 +168,7 @@ class ChatbotService
         PROMPT;
     }
 
-    /** Marcador secreto: si aparece en una respuesta, es que se están filtrando las instrucciones. */
+    /** Marcador secreto: si sale en una respuesta, se están filtrando las instrucciones. */
     private function canary(): string
     {
         return 'MPD-'.substr(hash_hmac('sha256', 'chatbot-canary', (string) config('app.key')), 0, 12);
@@ -193,7 +186,7 @@ class ChatbotService
     {
         $max = 2 * max(1, (int) config('chatbot.max_history_turns', 6));
         $history = array_slice($history, -$max);
-        // El historial siempre debe empezar por un mensaje del usuario.
+        // El historial empieza siempre por un mensaje del usuario.
         while ($history !== [] && $history[0]['role'] !== 'user') {
             array_shift($history);
         }
@@ -209,7 +202,7 @@ class ChatbotService
     }
 
     /**
-     * Registro sin contenido: solo qué pasó y cuánto costó, nunca lo que escribió el usuario.
+     * Log sin el texto del usuario, solo qué pasó.
      *
      * @return array{reply: string, status: string}
      */

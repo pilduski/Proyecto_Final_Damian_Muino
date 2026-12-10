@@ -21,7 +21,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Botón "Volver a la app" de la web tras pagar con Stripe. -->
+            <!-- Enlace "Volver a la app" de la página de pago -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

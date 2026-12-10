@@ -11,7 +11,7 @@ object ServiceLocator {
 
     private lateinit var appContext: Context
 
-    // Se inicializa una sola vez desde la primera Activity (MainActivity).
+    // Se llama desde MainActivity.
     fun init(context: Context) {
         appContext = context.applicationContext
     }

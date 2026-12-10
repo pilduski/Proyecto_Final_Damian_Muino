@@ -34,7 +34,7 @@ class ReservationFactory extends Factory
         ];
     }
 
-    /** Reserva en un turno futuro concreto (fecha/hora dados). */
+    /** Reserva en un turno concreto. */
     public function onSlot(string $date, string $time): static
     {
         return $this->state(fn () => [
@@ -43,7 +43,7 @@ class ReservationFactory extends Factory
         ]);
     }
 
-    /** Reserva pasada (para comprobar que NO se muestra entre las futuras). */
+    /** Reserva pasada. */
     public function past(): static
     {
         return $this->state(fn () => [

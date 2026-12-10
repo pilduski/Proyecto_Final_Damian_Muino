@@ -9,8 +9,6 @@ class TokenManager(context: Context) {
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
 
-    // TOKEN
-
     fun saveToken(token: String) {
         prefs.edit().putString(Constants.KEY_TOKEN, token).apply()
     }
@@ -18,8 +16,6 @@ class TokenManager(context: Context) {
     fun getToken(): String? = prefs.getString(Constants.KEY_TOKEN, null)
 
     fun isLoggedIn(): Boolean = !getToken().isNullOrBlank()
-
-    // USUARIO
 
     fun saveSession(token: String, user: User) {
         prefs.edit()
@@ -41,9 +37,7 @@ class TokenManager(context: Context) {
 
     fun isAdmin(): Boolean = getUserRole() == "admin"
 
-    // CIERRE DE SESIÓN
-
-    /** Borra todo (token y datos del usuario). */
+    /** Cierra la sesión: borra token y datos del usuario. */
     fun clear() {
         prefs.edit().clear().apply()
     }

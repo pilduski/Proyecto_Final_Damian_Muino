@@ -12,12 +12,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Gestión de usuarios para el administrador (panel web).
- *
- * Salvaguardas críticas:
- *  - Un admin NO puede operar sobre su propia cuenta (bloquear, degradar, borrar)
- *    para evitar quedarse fuera. Edita datos básicos sí, pero no rol ni estado.
- *  - El último admin del sistema NO puede ser degradado ni eliminado.
+ * Gestión de usuarios para el administrador.
+ * Un admin no puede bloquearse, quitarse el rol ni borrarse a sí mismo,
+ * y el último admin no se puede degradar ni eliminar.
  */
 class UserController extends Controller
 {
@@ -63,14 +60,14 @@ class UserController extends Controller
     {
         $data = $request->validated();
 
-        // Salvaguarda: si pretende degradar a un admin, comprobar que no sea el último.
+        // No se puede degradar al último admin.
         if ($usuario->isAdmin() && $data['role'] === 'user' && $this->isLastAdmin($usuario)) {
             return back()->withInput()->withErrors([
                 'role' => 'No puedes degradar al último administrador del sistema.',
             ]);
         }
 
-        // Salvaguarda: el admin actual no puede cambiarse el rol a sí mismo.
+        // Un admin no puede cambiarse el rol a sí mismo.
         if ($usuario->id === $request->user()->id && $data['role'] !== 'admin') {
             return back()->withInput()->withErrors([
                 'role' => 'No puedes cambiar tu propio rol. Pide a otro administrador que lo haga.',
@@ -106,7 +103,7 @@ class UserController extends Controller
             'blocked_at' => now(),
         ]);
 
-        // Invalidar todas sus sesiones activas en BD (driver "database").
+        // Cierra sus sesiones (driver de sesión "database").
         DB::table('sessions')->where('user_id', $usuario->id)->delete();
 
         return back()->with('status', "{$usuario->name} ha sido bloqueado. No podrá iniciar sesión.");
@@ -138,7 +135,7 @@ class UserController extends Controller
             ->with('status', "Usuario {$usuario->name} eliminado.");
     }
 
-    /** ¿Este admin es el único admin que queda? */
+    /** true si es el único admin. */
     private function isLastAdmin(User $user): bool
     {
         return $user->isAdmin()

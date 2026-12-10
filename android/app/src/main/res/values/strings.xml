@@ -2,19 +2,19 @@
 <resources>
     <string name="app_name">Motos para disfrutar</string>
 
-    <!-- ===== Portada / bienvenida ===== -->
+    <!-- Portada -->
     <string name="welcome_tagline">Tandas de motocross los fines de semana</string>
     <string name="action_go_login">Iniciar sesión</string>
     <string name="action_go_register">Crear cuenta</string>
 
-    <!-- ===== Login ===== -->
+    <!-- Login -->
     <string name="login_title">Iniciar sesión</string>
     <string name="hint_email">Correo electrónico</string>
     <string name="hint_password">Contraseña</string>
     <string name="action_login">Entrar</string>
     <string name="login_no_account">¿No tienes cuenta? Regístrate</string>
 
-    <!-- ===== Registro ===== -->
+    <!-- Registro -->
     <string name="register_title">Crear cuenta</string>
     <string name="hint_name">Nombre</string>
     <string name="hint_phone">Teléfono (opcional)</string>
@@ -24,7 +24,7 @@
     <string name="action_register">Registrarme</string>
     <string name="register_have_account">¿Ya tienes cuenta? Inicia sesión</string>
 
-    <!-- ===== Lista de reservas ===== -->
+    <!-- Lista de reservas -->
     <string name="reservations_title">Mis reservas</string>
     <string name="action_new_reservation">Nueva reserva</string>
     <string name="action_edit">Editar</string>
@@ -43,7 +43,7 @@
     <string name="status_pending">Pendiente de pago</string>
     <string name="status_failed">Pago no completado</string>
 
-    <!-- Confirmación de cancelación -->
+    <!-- Cancelar -->
     <string name="delete_dialog_title">Cancelar reserva</string>
     <string name="delete_dialog_message">¿Seguro que quieres cancelar esta reserva?</string>
     <string name="delete_dialog_message_refund">¿Seguro que quieres cancelar esta reserva? Te devolveremos el pago automáticamente.</string>
@@ -51,7 +51,7 @@
     <string name="action_confirm">Cancelar reserva</string>
     <string name="reservation_deleted">Reserva cancelada</string>
 
-    <!-- ===== Formulario de reserva ===== -->
+    <!-- Formulario de reserva -->
     <string name="form_title_new">Nueva reserva</string>
     <string name="form_title_edit">Editar reserva</string>
     <string name="hint_select_date">Selecciona una fecha</string>
@@ -65,16 +65,16 @@
     <string name="reservation_created_pay">Reserva guardada. Completa el pago para confirmarla.</string>
     <string name="reservation_updated">Reserva actualizada correctamente</string>
 
-    <!-- Reglas de la pista (ayuda al usuario) -->
+    <!-- Reglas -->
     <string name="rules_help">Solo sábados y domingos · Turnos: 10:00, 11:00, 12:00 y 13:00 · Hasta 30 días de antelación · Máximo 5 pilotos por turno.</string>
 
-    <!-- ===== Motos ===== -->
+    <!-- Motos -->
     <string name="motorbikes_title">Nuestras motos</string>
     <string name="motorbike_broken">Averiada (no disponible)</string>
     <string name="motorbike_operational">Operativa</string>
     <string name="motorbikes_empty">No hay motos para mostrar.</string>
 
-    <!-- ===== Errores genéricos ===== -->
+    <!-- Errores -->
     <string name="error_empty_fields">Rellena todos los campos obligatorios.</string>
     <string name="error_passwords_dont_match">Las contraseñas no coinciden.</string>
     <string name="error_privacy_required">Para crear la cuenta tienes que aceptar la política de privacidad.</string>

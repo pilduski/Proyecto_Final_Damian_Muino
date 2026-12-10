@@ -7,10 +7,8 @@ use App\Models\Reservation;
 use Illuminate\Support\Carbon;
 
 /**
- * Calcula la disponibilidad de un turno concreto: qué motos quedan libres,
- * cuántas plazas hay y si el turno está completo.
- *
- * Lo usan tanto el endpoint /api/availability como el formulario web de reserva.
+ * Disponibilidad de un turno: motos libres, plazas y si está completo.
+ * Lo usan /api/availability y el formulario de reserva.
  */
 class AvailabilityService
 {
@@ -32,7 +30,7 @@ class AvailabilityService
         $weekdayValid = in_array($carbon->dayOfWeekIso, config('motocross.allowed_weekdays', [6, 7]), true);
         $timeValid = in_array($time, config('motocross.slot_times', []), true);
 
-        // Reservas activas (no canceladas) ya existentes en este turno.
+        // Reservas activas en el turno.
         $slotReservations = Reservation::query()
             ->whereDate('reservation_date', $date)
             ->where('reservation_time', $time)
@@ -42,7 +40,7 @@ class AvailabilityService
         $taken = $slotReservations->count();
         $bookedMotorbikeIds = $slotReservations->pluck('motorbike_id')->all();
 
-        // Motos operativas que no están ya reservadas en este turno.
+        // Motos operativas sin reservar en el turno.
         $availableMotorbikes = Motorbike::query()
             ->operational()
             ->whereNotIn('id', $bookedMotorbikeIds)

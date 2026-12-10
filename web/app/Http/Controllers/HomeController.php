@@ -11,13 +11,13 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 /**
- * Web pública: páginas informativas de la pista de motocross.
+ * Páginas públicas de la web.
  */
 class HomeController extends Controller
 {
     public function index(): View
     {
-        // Mostramos algunas motos operativas como escaparate en la home.
+        // Algunas motos operativas para la portada.
         $motorbikes = Motorbike::operational()->orderBy('name')->take(6)->get();
 
         return view('public.home', compact('motorbikes'));
@@ -38,7 +38,7 @@ class HomeController extends Controller
         return view('public.ubicacion', ['tracks' => config('motocross.public_tracks', [])]);
     }
 
-    /** Página a la que vuelve Stripe cuando el pago se abrió desde la app Android. */
+    /** Vuelta de Stripe cuando se pagó desde la app. */
     public function appPago(string $estado): View
     {
         return view('public.app-pago', ['completado' => $estado === 'completado']);
@@ -50,8 +50,8 @@ class HomeController extends Controller
     }
 
     /**
-     * Formulario de contacto: llega al buzón del negocio (reservas@exileware.com).
-     * El campo "web" es una trampa para bots: es invisible y una persona lo deja vacío.
+     * Formulario de contacto al buzón reservas@exileware.com.
+     * El campo "web" está oculto: si viene relleno es un bot.
      */
     public function contactoEnviar(Request $request): RedirectResponse
     {

@@ -5,11 +5,8 @@ namespace App\Http\Concerns;
 use Illuminate\Http\JsonResponse;
 
 /**
- * Pequeño trait para que TODAS las respuestas de la API tengan la misma forma:
- *
- *   { "success": bool, "message": string|null, "data": mixed, "errors": object|null }
- *
- * Así la app Android puede parsear siempre la misma estructura.
+ * Respuestas de la API siempre con la misma forma, para la app Android:
+ * { "success": bool, "message": string|null, "data": mixed, "errors": object|null }
  */
 trait ApiResponses
 {

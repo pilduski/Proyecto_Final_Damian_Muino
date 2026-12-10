@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Mail;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
-/** Correo real con el buzón de exileware.com (aquí con el mailer de pruebas). */
+/** Correo de confirmación y de contacto (con el mailer de pruebas). */
 class EmailTest extends TestCase
 {
     use RefreshDatabase;

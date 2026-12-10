@@ -6,8 +6,7 @@ use App\Models\Reservation;
 use App\Models\User;
 
 /**
- * Un usuario normal solo puede ver/editar/borrar SUS reservas.
- * El administrador puede gestionar todas.
+ * El piloto solo ve, edita y borra sus reservas; el admin, todas.
  */
 class ReservationPolicy
 {

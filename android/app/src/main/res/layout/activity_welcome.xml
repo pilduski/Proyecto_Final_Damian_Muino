@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Portada de bienvenida con foto de fondo, marca y los botones para entrar o crear cuenta. -->
+<!-- Portada: foto, título y botones de entrar y registrarse -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_dark">
 
-    <!-- Foto de fondo (motocross) recortada a pantalla completa. -->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -14,13 +13,12 @@
         android:scaleType="centerCrop"
         android:src="@drawable/bg_welcome" />
 
-    <!-- Degradado oscuro para legibilidad. -->
+    <!-- Degradado para que se lea el texto -->
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/scrim_welcome" />
 
-    <!-- Contenido: identidad arriba y botones abajo. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -71,7 +69,6 @@
             android:textColor="@color/text_secondary"
             android:textSize="16sp" />
 
-        <!-- Empuja los botones al fondo. -->
         <View
             android:layout_width="match_parent"
             android:layout_height="0dp"

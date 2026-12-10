@@ -3,7 +3,7 @@
 @section('title', 'Ubicación · Motos para disfrutar')
 
 @push('head')
-    {{-- Mapa con Leaflet + OpenStreetMap: sin clave de API ni cuenta de Google. --}}
+    {{-- Mapa con Leaflet y OpenStreetMap, sin clave de API. --}}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
           integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw=="
           crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -61,7 +61,7 @@
         const tracks = @json($tracks);
         const estado = document.getElementById('geo-estado');
 
-        // Los iconos de Leaflet se cargan desde el mismo CDN.
+        // Iconos de Leaflet desde el mismo CDN.
         L.Icon.Default.imagePath = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/';
 
         const map = L.map('mapa', { scrollWheelZoom: false });
@@ -85,7 +85,7 @@
             document.getElementById('mapa').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }));
 
-        // Distancia en línea recta (fórmula del haversine), en km.
+        // Distancia en línea recta en km (haversine).
         const km = (a, b) => {
             const R = 6371, rad = x => x * Math.PI / 180;
             const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
@@ -106,7 +106,7 @@
                 yo = L.circleMarker([p.lat, p.lng], { radius: 9, color: '#FF6F00', fillColor: '#FF6F00', fillOpacity: .9 })
                     .addTo(map).bindPopup('Estás aquí');
                 const cercana = tracks.map((t, i) => ({ ...t, i, d: km(p, t) })).sort((a, b) => a.d - b.d)[0];
-                // Primero el popup y después el encuadre, para que el desplazamiento del popup no saque tu punto del mapa.
+                // Primero el popup y luego el encuadre, si no el popup saca tu punto del mapa.
                 markers[cercana.i].openPopup();
                 map.fitBounds(L.latLngBounds([[p.lat, p.lng], [cercana.lat, cercana.lng]]), { paddingTopLeft: [150, 130], paddingBottomRight: [50, 40] });
                 estado.innerHTML = `La pista más cercana es <strong>${cercana.name}</strong>, a unos ${cercana.d.toFixed(0)} km en línea recta. ` +

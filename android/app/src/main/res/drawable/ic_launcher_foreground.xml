@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Primer plano del icono adaptativo (vector, sin binarios).
-  Moto de motocross estilizada en negro asfalto sobre el fondo naranja.
-  El "viewport" es 108x108 (estándar de iconos adaptativos); el contenido
-  visible debe quedar dentro del círculo central de seguridad (~66dp).
--->
+<!-- Icono de la app: moto en negro sobre el fondo naranja (108x108) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Ruedas (anillos). -->
+    <!-- Ruedas -->
     <path
         android:fillColor="#1A1A1A"
         android:fillType="evenOdd"
@@ -21,12 +16,12 @@
         android:fillType="evenOdd"
         android:pathData="M73,63 m-11,0 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z M73,63 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z" />
 
-    <!-- Chasis, depósito y sillín. -->
+    <!-- Chasis -->
     <path
         android:fillColor="#1A1A1A"
         android:pathData="M35,61 L47,47 L44,43 L50,40 L62,44 L70,41 L74,44 L64,49 L58,60 Z" />
 
-    <!-- Horquilla delantera y manillar. -->
+    <!-- Horquilla -->
     <path
         android:fillColor="#1A1A1A"
         android:pathData="M71,62 L64,42 L61,40 L63,37 L69,38 L67,41 L75,61 Z" />

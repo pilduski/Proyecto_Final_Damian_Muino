@@ -13,7 +13,7 @@ class MotorbikeController extends Controller
 {
     use ApiResponses;
 
-    /** GET /api/motorbikes — lista de motos. ?only_operational=1 filtra las operativas. */
+    /** GET /api/motorbikes. Con ?only_operational=1 solo las operativas. */
     public function index(Request $request): JsonResponse
     {
         $motorbikes = Motorbike::query()

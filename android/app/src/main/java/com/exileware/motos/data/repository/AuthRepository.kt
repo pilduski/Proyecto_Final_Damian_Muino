@@ -24,14 +24,14 @@ class AuthRepository(
             apiCall = { api.register(request) },
             transform = { it!! } // en éxito (201) data nunca es null
         )
-        // Efecto secundario: persistir la sesión al registrarse correctamente.
+        // Guarda la sesión.
         if (result is Resource.Success) {
             tokenManager.saveSession(result.data.token, result.data.user)
         }
         return result
     }
 
-    /** Inicia sesión y guarda el token + datos del usuario. */
+    /** Login y guarda la sesión. */
     suspend fun login(email: String, password: String): Resource<AuthData> {
         val result = safeApiCall(
             apiCall = { api.login(LoginRequest(email, password)) },
@@ -51,7 +51,7 @@ class AuthRepository(
         return result
     }
 
-    /** Obtiene el usuario actual desde el servidor (endpoint protegido). */
+    /** Usuario actual. */
     suspend fun getCurrentUser(): Resource<User> {
         return safeApiCall(
             apiCall = { api.getCurrentUser() },

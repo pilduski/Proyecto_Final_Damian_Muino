@@ -82,7 +82,7 @@
         input.value = ''; $('cb-count').textContent = `0 / ${max}`;
         send.disabled = true;
         const wait = add('Escribiendo…', 'bot'); wait.classList.add('cb-wait');
-        // Si el modelo estaba dormido, la primera respuesta puede tardar.
+        // Si el modelo estaba sin cargar, la primera respuesta tarda.
         const slow = setTimeout(() => { wait.textContent = 'El asistente se está despertando, la primera respuesta puede tardar hasta un minuto…'; }, 8000);
         try {
             const res = await fetch('{{ route('chatbot.message') }}', { method: 'POST', headers, body: JSON.stringify({ message: text }) });

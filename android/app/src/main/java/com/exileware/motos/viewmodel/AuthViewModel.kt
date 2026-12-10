@@ -10,16 +10,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/**
- * Capa VIEWMODEL (MVVM): expone el estado de login/registro a la UI.
- *
- * - No conoce nada de Android (Activities/Views): solo expone StateFlow.
- * - Lanza las operaciones en viewModelScope (corrutinas atadas al ciclo de vida).
- * - La UI observa [authState] y reacciona (Loading/Success/Error).
- */
+/** Estado del login y del registro. */
 class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
 
-    // Estado mutable interno (privado) y su versión solo-lectura para la UI.
     private val _authState = MutableStateFlow<Resource<AuthData>?>(null)
     val authState: StateFlow<Resource<AuthData>?> = _authState.asStateFlow()
 
@@ -45,8 +38,7 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
     }
 
     /**
-     * Resetea el estado tras consumir un Success/Error, para que al volver a
-     * la pantalla no se vuelva a disparar el mismo evento.
+     * Limpia el estado para que el mensaje no salga otra vez.
      */
     fun clearState() {
         _authState.value = null

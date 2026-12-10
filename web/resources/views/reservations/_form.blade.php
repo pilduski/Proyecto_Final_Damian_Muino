@@ -1,9 +1,5 @@
-{{--
-    Formulario compartido de reserva (crear / editar).
-    Variables esperadas:
-      $action, $method ('POST'|'PUT'), $reservation (Reservation|null),
-      $motorbikes, $slotTimes, $price, $depositPercent, $maxAdvanceDays
---}}
+{{-- Formulario de reserva (crear y editar). Recibe $action, $method, $reservation,
+     $motorbikes, $slotTimes, $price, $depositPercent y $maxAdvanceDays. --}}
 @php
     $r = $reservation ?? null;
     $selDate = old('reservation_date', $r?->reservation_date?->format('Y-m-d'));

@@ -13,13 +13,13 @@ use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 /**
- * Tests de las reglas de negocio de reservas a través de la API REST.
+ * Reglas de la pista probadas por la API.
  */
 class ReservationApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** Próximo sábado (siempre dentro de los 30 días). */
+    /** Próximo sábado. */
     private function nextSaturday(): string
     {
         return Carbon::now()->next(Carbon::SATURDAY)->toDateString();
@@ -55,7 +55,7 @@ class ReservationApiTest extends TestCase
         $this->assertSame('mock_paid', $reservation->payment_status);
         $this->assertTrue((bool) $reservation->confirmation_email_sent);
 
-        // Pago y avisos mockeados registrados en BD.
+        // Pago y aviso guardados en la BD.
         $this->assertDatabaseCount('payments', 1);
         $this->assertSame(1, Payment::where('status', 'mock_paid')->count());
         $this->assertSame(1, NotificationLog::where('channel', 'email')->count());
@@ -81,12 +81,12 @@ class ReservationApiTest extends TestCase
         $motorbike = Motorbike::factory()->create();
         $date = $this->nextSaturday();
 
-        // Primera reserva (usuario A) ocupa la moto en el turno.
+        // El piloto A coge la moto en el turno.
         Reservation::factory()->for(User::factory())->onSlot($date, '11:00')->create([
             'motorbike_id' => $motorbike->id,
         ]);
 
-        // Usuario B intenta la misma moto en el mismo turno.
+        // El piloto B intenta la misma moto.
         $this->actingAsUser();
         $this->postJson('/api/reservations', [
             'reservation_date' => $date,
@@ -101,14 +101,14 @@ class ReservationApiTest extends TestCase
         $date = $this->nextSaturday();
         $motorbikes = Motorbike::factory()->count(6)->create();
 
-        // Llenamos el turno con 5 reservas (5 motos distintas).
+        // Turno lleno con 5 reservas.
         foreach (range(0, 4) as $i) {
             Reservation::factory()->for(User::factory())->onSlot($date, '12:00')->create([
                 'motorbike_id' => $motorbikes[$i]->id,
             ]);
         }
 
-        // El 6º piloto (moto libre) debe ser rechazado por aforo.
+        // El sexto piloto no entra aunque haya moto libre.
         $this->actingAsUser();
         $this->postJson('/api/reservations', [
             'reservation_date' => $date,
@@ -137,7 +137,7 @@ class ReservationApiTest extends TestCase
         $this->actingAsUser();
         $motorbike = Motorbike::factory()->create();
 
-        // Primer sábado posterior a hoy + 31 días (> límite y en fin de semana).
+        // Sábado a más de 30 días.
         $farDate = Carbon::today()->addDays(31)->next(Carbon::SATURDAY)->toDateString();
 
         $this->postJson('/api/reservations', [
