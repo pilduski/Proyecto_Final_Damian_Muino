@@ -37,4 +37,12 @@ La clave de firma no está en el repositorio. Gradle lee `~/.secrets/motos-app-k
 
 La APK se publica en la web como `web/public/downloads/motos-app.apk`; la portada enseña el botón de descarga solo si el archivo existe.
 
+## Tests
+
+```bash
+./gradlew testDebugUnitTest
+```
+
+14 tests unitarios que no necesitan emulador. Usan MockWebServer como servidor falso para probar los repositorios (reservas, motos, pago y cancelación), los errores de la API y el ViewModel de reservas.
+
 Necesita Android 8.0 o superior.

@@ -21,8 +21,9 @@ En producción: https://motos.exileware.com
 - Stripe Checkout (modo pruebas)
 - Ollama con un modelo local para el asistente
 - Leaflet y OpenStreetMap para el mapa
+- Vídeo de la portada con el reproductor de YouTube (youtube-nocookie)
 - Kotlin, MVVM, Retrofit y Coil en la app
 - Docker y Apache con HTTPS en un VPS
-- PHPUnit (69 tests)
+- PHPUnit (70 tests de la web) y JUnit con MockWebServer (14 tests de la app)
 
 Cómo levantar la web en local: ver [`web/README.md`](web/README.md).

@@ -28,6 +28,8 @@ Los datos de prueba crean un administrador (`admin@motos.test`) y varios pilotos
 php artisan test
 ```
 
+Son 70 tests: reglas de la pista, permisos, usuarios, pagos con Stripe, correo, asistente, páginas legales y vídeo de la portada.
+
 Usan la base de datos de `.env.testing` (`motos_test`), que se vacía en cada ejecución.
 
 ## Reglas del negocio
