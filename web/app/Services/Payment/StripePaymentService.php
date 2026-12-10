@@ -34,8 +34,12 @@ class StripePaymentService
      * Crea una sesión de Checkout para la reserva y devuelve la URL de pago.
      * Antes caduca cualquier sesión anterior todavía abierta, para que no se
      * pueda pagar dos veces la misma reserva.
+     *
+     * Si el pago se abre desde la app ($fromApp), Stripe vuelve a una página
+     * pública que manda al piloto de vuelta a la app: el navegador del móvil
+     * no tiene la sesión de la web iniciada.
      */
-    public function createCheckout(Reservation $reservation): string
+    public function createCheckout(Reservation $reservation, bool $fromApp = false): string
     {
         $this->expireOpenSessions($reservation);
 
@@ -74,8 +78,12 @@ class StripePaymentService
             'metadata' => ['reservation_id' => $reservation->id, 'payment_id' => $payment->id],
             'payment_intent_data' => ['metadata' => ['reservation_id' => $reservation->id, 'payment_id' => $payment->id]],
             'expires_at' => $expiresAt->timestamp,
-            'success_url' => route('reservas.pago.completado').'?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('reservas.pago.cancelado', $reservation),
+            'success_url' => $fromApp
+                ? route('app.pago', 'completado')
+                : route('reservas.pago.completado').'?session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => $fromApp
+                ? route('app.pago', 'cancelado')
+                : route('reservas.pago.cancelado', $reservation),
         ], ['idempotency_key' => 'checkout-payment-'.$payment->id]);
 
         $payment->update([

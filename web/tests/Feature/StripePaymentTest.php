@@ -80,7 +80,9 @@ class StripePaymentTest extends TestCase
     public function test_con_stripe_la_reserva_queda_pendiente_y_devuelve_la_url_de_pago(): void
     {
         $this->partialMock(StripePaymentService::class, fn ($mock) => $mock
-            ->shouldReceive('createCheckout')->once()->andReturn('https://checkout.stripe.com/c/pay/cs_test_x'));
+            // Desde la API (app Android) Stripe debe volver a la página pública de la app.
+            ->shouldReceive('createCheckout')->once()->with(\Mockery::type(Reservation::class), true)
+            ->andReturn('https://checkout.stripe.com/c/pay/cs_test_x'));
 
         Sanctum::actingAs(User::factory()->create(), ['*']);
         $motorbike = Motorbike::factory()->create(['is_broken' => false]);
@@ -166,5 +168,30 @@ class StripePaymentTest extends TestCase
             ->assertJsonPath('data.refunded', true);
 
         $this->assertSoftDeleted($reservation);
+    }
+
+    public function test_la_app_pide_la_url_de_pago_de_una_reserva_pendiente(): void
+    {
+        $this->partialMock(StripePaymentService::class, fn ($mock) => $mock
+            ->shouldReceive('createCheckout')->once()->with(\Mockery::type(Reservation::class), true)
+            ->andReturn('https://checkout.stripe.com/c/pay/cs_test_z'));
+
+        $reservation = $this->pendingReservation();
+        Sanctum::actingAs($reservation->user, ['*']);
+
+        $this->postJson("/api/reservations/{$reservation->id}/checkout")
+            ->assertOk()
+            ->assertJsonPath('data.checkout_url', 'https://checkout.stripe.com/c/pay/cs_test_z');
+
+        // Otro piloto no puede pagar (ni ver) la reserva ajena.
+        Sanctum::actingAs(User::factory()->create(), ['*']);
+        $this->postJson("/api/reservations/{$reservation->id}/checkout")->assertForbidden();
+    }
+
+    public function test_la_pagina_de_vuelta_a_la_app_es_publica(): void
+    {
+        $this->get('/app/pago/completado')->assertOk()->assertSee('Pago recibido')->assertSee('motosparadisfrutar://reservas');
+        $this->get('/app/pago/cancelado')->assertOk()->assertSee('Pago no completado');
+        $this->get('/app/pago/otra-cosa')->assertNotFound();
     }
 }

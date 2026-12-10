@@ -38,6 +38,12 @@ class HomeController extends Controller
         return view('public.ubicacion', ['tracks' => config('motocross.public_tracks', [])]);
     }
 
+    /** Página a la que vuelve Stripe cuando el pago se abrió desde la app Android. */
+    public function appPago(string $estado): View
+    {
+        return view('public.app-pago', ['completado' => $estado === 'completado']);
+    }
+
     public function contacto(): View
     {
         return view('public.contacto');

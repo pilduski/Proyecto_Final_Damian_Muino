@@ -1,0 +1,39 @@
+# ===== Android / Gradle =====
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Salidas de compilación de cada módulo
+app/build/
+build/
+
+# Kotlin
+*.kotlin_module
+
+# ===== Android Studio =====
+.idea/caches
+.idea/libraries
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/deploymentTargetDropDown.xml
+
+# ===== Logs y temporales =====
+*.log
+*.hprof
+
+# ===== Claves / firmas (no subir) =====
+*.jks
+*.keystore
+keystore.properties
+
+# Caché de Kotlin
+.kotlin/

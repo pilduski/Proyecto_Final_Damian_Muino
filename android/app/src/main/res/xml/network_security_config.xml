@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Configuración de seguridad de red.
+
+  Por defecto la app usa HTTPS (motos.exileware.com), así que NO se permite
+  tráfico en claro (cleartext) en general.
+
+  EXCEPCIÓN: se permite cleartext SOLO para 10.0.2.2, que es la IP especial con
+  la que el emulador de Android accede a "localhost" del PC anfitrión. Así puedes
+  probar contra un backend Laravel local (http://10.0.2.2:8000/api/) sin abrir
+  agujeros de seguridad en producción.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

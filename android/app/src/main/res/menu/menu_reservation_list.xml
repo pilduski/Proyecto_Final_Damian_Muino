@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menú de la barra de la lista de reservas. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_motorbikes"
+        android:title="@string/action_motorbikes"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_privacy"
+        android:title="@string/action_privacy"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_logout"
+        android:title="@string/action_logout"
+        app:showAsAction="never" />
+</menu>

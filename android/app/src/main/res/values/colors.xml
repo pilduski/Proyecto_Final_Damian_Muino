@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta de motos.exileware.com: asfalto, naranja y amarillo señal. -->
+<resources>
+    <!-- Fondos (negro asfalto). -->
+    <color name="bg_dark">#1A1A1A</color>
+    <color name="surface_dark">#2A2A2A</color>
+    <color name="bar_dark">#1F1F1F</color>
+    <color name="line_dark">#3A3A3A</color>
+
+    <!-- Acentos. -->
+    <color name="orange">#FF6F00</color>
+    <color name="orange_strong">#E55A00</color>
+    <color name="warning_yellow">#FFD600</color>
+
+    <!-- Texto. -->
+    <color name="white">#FFFFFF</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#C0C0C0</color>
+    <color name="text_muted">#888888</color>
+
+    <!-- Estado. -->
+    <color name="error_red">#E40521</color>
+    <color name="success_green">#84FF00</color>
+</resources>

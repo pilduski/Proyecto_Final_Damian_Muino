@@ -32,6 +32,11 @@ Route::get('/aviso-legal', [LegalController::class, 'avisoLegal'])->name('aviso-
 Route::get('/privacidad', [LegalController::class, 'privacidad'])->name('privacidad');
 Route::get('/cookies', [LegalController::class, 'cookies'])->name('cookies');
 
+// Vuelta desde Stripe cuando el pago se abrió en la app (el navegador del móvil no tiene sesión).
+Route::get('/app/pago/{estado}', [HomeController::class, 'appPago'])
+    ->whereIn('estado', ['completado', 'cancelado'])
+    ->name('app.pago');
+
 // --- Asistente virtual (Claude Haiku), con límite de uso por visitante ---
 Route::middleware('throttle:chatbot')->group(function () {
     Route::post('/asistente/mensaje', [ChatbotController::class, 'message'])->name('chatbot.message');

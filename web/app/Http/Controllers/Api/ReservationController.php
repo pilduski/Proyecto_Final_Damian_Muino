@@ -52,7 +52,7 @@ class ReservationController extends Controller
 
         if ($this->reservations->usesStripe()) {
             try {
-                $resource->withCheckoutUrl($this->reservations->checkoutUrl($reservation));
+                $resource->withCheckoutUrl($this->reservations->checkoutUrl($reservation, fromApp: true));
             } catch (\Stripe\Exception\ApiErrorException $e) {
                 // La reserva queda pendiente; la app puede pedir la URL otra vez con /checkout.
                 report($e);
@@ -74,7 +74,7 @@ class ReservationController extends Controller
         }
 
         try {
-            $url = $this->reservations->checkoutUrl($reservation);
+            $url = $this->reservations->checkoutUrl($reservation, fromApp: true);
         } catch (\Stripe\Exception\ApiErrorException $e) {
             report($e);
 

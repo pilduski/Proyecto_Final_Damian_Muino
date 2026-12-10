@@ -190,13 +190,13 @@ class ReservationService
      * URL de la página de pago de Stripe para una reserva pendiente.
      * Se llama fuera de la transacción porque habla con Stripe por red.
      */
-    public function checkoutUrl(Reservation $reservation): string
+    public function checkoutUrl(Reservation $reservation, bool $fromApp = false): string
     {
         if (! $reservation->isAwaitingPayment()) {
             throw new BusinessRuleException('payment_type', 'Esta reserva no está pendiente de pago.');
         }
 
-        return $this->stripe->createCheckout($reservation);
+        return $this->stripe->createCheckout($reservation, $fromApp);
     }
 
     /**
