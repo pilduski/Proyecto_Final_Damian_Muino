@@ -2,6 +2,7 @@ package com.exileware.motos.data.repository
 
 import com.exileware.motos.data.api.ApiService
 import com.exileware.motos.data.model.Availability
+import com.exileware.motos.data.model.CalendarData
 import com.exileware.motos.data.model.Checkout
 import com.exileware.motos.data.model.Reservation
 import com.exileware.motos.data.model.ReservationRequest
@@ -41,6 +42,14 @@ class ReservationRepository(private val api: ApiService) {
     suspend fun updateReservation(id: Int, request: ReservationRequest): Resource<Reservation> {
         return safeApiCall(
             apiCall = { api.updateReservation(id, request) },
+            transform = { it!! }
+        )
+    }
+
+    /** Ocupación de los próximos fines de semana. */
+    suspend fun getCalendar(): Resource<CalendarData> {
+        return safeApiCall(
+            apiCall = { api.getCalendar() },
             transform = { it!! }
         )
     }

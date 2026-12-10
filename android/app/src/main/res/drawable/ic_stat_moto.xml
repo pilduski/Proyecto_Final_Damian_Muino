@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono de las notificaciones (blanco, Android lo tiñe) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M37,63 m-11,0 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z M37,63 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M73,63 m-11,0 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z M73,63 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M35,61 L47,47 L44,43 L50,40 L62,44 L70,41 L74,44 L64,49 L58,60 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M71,62 L64,42 L61,40 L63,37 L69,38 L67,41 L75,61 Z" />
+</vector>

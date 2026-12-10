@@ -48,6 +48,7 @@
                 <a href="{{ route('home') }}">Inicio</a>
                 <a href="{{ route('servicios') }}">Servicios</a>
                 <a href="{{ route('ubicacion') }}">Ubicación</a>
+                <a href="{{ route('calendario') }}">Calendario</a>
                 <a href="{{ route('contacto') }}">Contacto</a>
 
                 @auth

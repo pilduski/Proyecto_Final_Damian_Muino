@@ -28,6 +28,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Disponibilidad de un turno
     Route::get('/availability', [AvailabilityController::class, 'index']);
+    Route::get('/calendar', [AvailabilityController::class, 'calendar']);
 
     // Reservas
     Route::apiResource('reservations', ReservationController::class);

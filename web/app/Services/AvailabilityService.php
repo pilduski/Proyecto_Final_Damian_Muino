@@ -59,4 +59,50 @@ class AvailabilityService
             'available_motorbikes' => $availableMotorbikes,
         ];
     }
+
+    /**
+     * Ocupación de los fines de semana de aquí a max_advance_days, para el calendario.
+     * Por cada día y turno: plazas ocupadas y libres. Las plazas libres no pasan de las
+     * motos operativas, y los turnos que ya han pasado salen cerrados.
+     *
+     * @return array{max_per_slot: int, days: list<array{date: string, day_of_week: int, slots: list<array>}>}
+     */
+    public function calendar(): array
+    {
+        Reservation::releaseExpiredHolds();
+
+        $maxPerSlot = (int) config('motocross.max_per_slot', 5);
+        $capacity = min($maxPerSlot, Motorbike::operational()->count());
+        $from = Carbon::today();
+        $to = Carbon::today()->addDays((int) config('motocross.max_advance_days', 30));
+
+        // Reservas activas por día y turno, en una sola consulta.
+        $taken = Reservation::query()
+            ->whereBetween('reservation_date', [$from->toDateString(), $to->toDateString()])
+            ->get(['reservation_date', 'reservation_time'])
+            ->countBy(fn ($r) => $r->reservation_date->toDateString().' '.$r->reservation_time);
+
+        $days = [];
+        for ($day = $from->copy(); $day->lte($to); $day->addDay()) {
+            if (! in_array($day->dayOfWeekIso, config('motocross.allowed_weekdays', [6, 7]), true)) {
+                continue;
+            }
+            $slots = [];
+            foreach (config('motocross.slot_times', []) as $time) {
+                $count = $taken[$day->toDateString().' '.$time] ?? 0;
+                $past = Carbon::parse($day->toDateString().' '.$time)->isPast();
+                $free = $past ? 0 : max(0, $capacity - $count);
+                $slots[] = [
+                    'time' => $time,
+                    'taken' => $count,
+                    'free' => $free,
+                    'is_full' => ! $past && $free === 0,
+                    'is_past' => $past,
+                ];
+            }
+            $days[] = ['date' => $day->toDateString(), 'day_of_week' => $day->dayOfWeekIso, 'slots' => $slots];
+        }
+
+        return ['max_per_slot' => $maxPerSlot, 'days' => $days];
+    }
 }

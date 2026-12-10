@@ -1,14 +1,19 @@
 package com.exileware.motos.ui.reservations
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -17,6 +22,7 @@ import com.exileware.motos.R
 import com.exileware.motos.data.model.Reservation
 import com.exileware.motos.databinding.ActivityReservationListBinding
 import com.exileware.motos.data.api.Constants
+import com.exileware.motos.ui.calendar.CalendarActivity
 import com.exileware.motos.ui.motorbikes.MotorbikeListActivity
 import com.exileware.motos.ui.login.LoginActivity
 import com.exileware.motos.ui.reservationform.ReservationFormActivity
@@ -34,6 +40,9 @@ class ReservationListActivity : AppCompatActivity() {
 
     private lateinit var adapter: ReservationAdapter
 
+    // Permiso de notificaciones (Android 13 o superior); si lo niega, la app funciona igual.
+    private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityReservationListBinding.inflate(layoutInflater)
@@ -46,6 +55,12 @@ class ReservationListActivity : AppCompatActivity() {
         observeReservations()
         observeDelete()
         observeCheckout()
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
 
         viewModel.loadReservations()
     }
@@ -179,6 +194,10 @@ class ReservationListActivity : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
+            R.id.action_calendar -> {
+                startActivity(Intent(this, CalendarActivity::class.java))
+                true
+            }
             R.id.action_motorbikes -> {
                 startActivity(Intent(this, MotorbikeListActivity::class.java))
                 true

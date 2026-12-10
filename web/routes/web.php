@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/servicios', [HomeController::class, 'servicios'])->name('servicios');
 Route::get('/ubicacion', [HomeController::class, 'ubicacion'])->name('ubicacion');
+Route::get('/calendario', [HomeController::class, 'calendario'])->name('calendario');
 Route::get('/contacto', [HomeController::class, 'contacto'])->name('contacto');
 Route::post('/contacto', [HomeController::class, 'contactoEnviar'])
     ->middleware('throttle:contacto')->name('contacto.enviar');

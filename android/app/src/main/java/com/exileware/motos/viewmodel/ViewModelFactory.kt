@@ -13,6 +13,9 @@ class ViewModelFactory : ViewModelProvider.Factory {
             modelClass.isAssignableFrom(AuthViewModel::class.java) ->
                 AuthViewModel(ServiceLocator.authRepository) as T
 
+            modelClass.isAssignableFrom(CalendarViewModel::class.java) ->
+                CalendarViewModel(ServiceLocator.reservationRepository) as T
+
             modelClass.isAssignableFrom(MotorbikeViewModel::class.java) ->
                 MotorbikeViewModel(ServiceLocator.motorbikeRepository) as T
 

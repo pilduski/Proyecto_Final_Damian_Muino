@@ -98,4 +98,19 @@ class ReservationRepositoryTest {
         assertEquals("DELETE", request.method)
         assertEquals("/api/reservations/3", request.path)
     }
+
+    @Test
+    fun el_calendario_trae_los_turnos_de_cada_dia() = runTest {
+        server.enqueue(json(200, """{"success":true,"message":null,"data":{"max_per_slot":5,"days":[
+            {"date":"2026-12-12","day_of_week":6,"slots":[
+              {"time":"10:00","taken":5,"free":0,"is_full":true,"is_past":false},
+              {"time":"11:00","taken":1,"free":4,"is_full":false,"is_past":false}]}]}}"""))
+
+        val result = repo.getCalendar() as Resource.Success
+        assertEquals(5, result.data.maxPerSlot)
+        assertEquals(6, result.data.days[0].dayOfWeek)
+        assertTrue(result.data.days[0].slots[0].isFull)
+        assertEquals(4, result.data.days[0].slots[1].free)
+        assertEquals("/api/calendar", server.takeRequest().path)
+    }
 }

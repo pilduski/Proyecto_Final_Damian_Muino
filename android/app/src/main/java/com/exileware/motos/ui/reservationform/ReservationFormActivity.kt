@@ -30,6 +30,9 @@ class ReservationFormActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_RESERVATION_ID = "extra_reservation_id"
+        // Fecha y hora elegidas en el calendario.
+        const val EXTRA_DATE = "extra_date"
+        const val EXTRA_TIME = "extra_time"
         // Turnos de la pista.
         private val TIME_OPTIONS = listOf("10:00", "11:00", "12:00", "13:00")
     }
@@ -60,6 +63,7 @@ class ReservationFormActivity : AppCompatActivity() {
         setupTimeSpinner()
         setupDatePicker()
         setupListeners()
+        if (!isEdit) prefillFromCalendar()
 
         observeMotorbikes()
         observeSave()
@@ -105,6 +109,15 @@ class ReservationFormActivity : AppCompatActivity() {
             dialog.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(orange)
             dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setTextColor(orange)
         }
+    }
+
+    private fun prefillFromCalendar() {
+        intent.getStringExtra(EXTRA_DATE)?.let {
+            selectedDate = it
+            binding.etDate.setText(it)
+        }
+        val timeIndex = TIME_OPTIONS.indexOf(intent.getStringExtra(EXTRA_TIME))
+        if (timeIndex >= 0) binding.spinnerTime.setSelection(timeIndex)
     }
 
     private fun setupListeners() {

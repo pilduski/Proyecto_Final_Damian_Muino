@@ -210,6 +210,22 @@ tbody tr:hover { background: rgba(255,111,0,.06); }
 .filter-row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
 .filter-row .input, .filter-row input, .filter-row select { flex: 1 1 180px; min-width: 0; }
 
+/* Calendario de ocupación */
+.cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.cal-day { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; }
+.cal-day h3 { margin: 0 0 .6rem; font-size: 1rem; color: var(--text); text-transform: capitalize; }
+.cal-slot { display: grid; grid-template-columns: 3.2rem 1fr 5.5rem; gap: .6rem; align-items: center; padding: .35rem 0; border-top: 1px solid var(--line); font-size: .9rem; }
+.cal-bar { height: .55rem; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.cal-bar span { display: block; height: 100%; background: var(--ok); }
+.cal-bar.is-mid span { background: var(--yellow); }
+.cal-bar.is-full span { background: var(--danger); }
+.cal-state { text-align: right; color: var(--text-dim); }
+.cal-state a { color: var(--orange); font-weight: 600; }
+.cal-state.full { color: var(--danger); }
+.cal-state.past { color: var(--muted); }
+.cal-legend { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
+.cal-legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
+
 /* Vídeo de la portada */
 .video-loop { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid var(--line); }
 .video-loop iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }

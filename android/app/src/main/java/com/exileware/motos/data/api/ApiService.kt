@@ -2,6 +2,7 @@ package com.exileware.motos.data.api
 
 import com.exileware.motos.data.model.ApiResponse
 import com.exileware.motos.data.model.AuthData
+import com.exileware.motos.data.model.CalendarData
 import com.exileware.motos.data.model.Availability
 import com.exileware.motos.data.model.Checkout
 import com.exileware.motos.data.model.LoginRequest
@@ -52,6 +53,9 @@ interface ApiService {
         @Query("date") date: String,   // "YYYY-MM-DD"
         @Query("time") time: String    // "HH:MM"
     ): Response<ApiResponse<Availability>>
+
+    @GET("calendar")
+    suspend fun getCalendar(): Response<ApiResponse<CalendarData>>
 
     // Reservas
 

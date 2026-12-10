@@ -74,6 +74,20 @@
     <string name="motorbike_operational">Operativa</string>
     <string name="motorbikes_empty">No hay motos para mostrar.</string>
 
+    <!-- Calendario -->
+    <string name="action_calendar">Calendario</string>
+    <string name="calendar_title">Calendario de ocupación</string>
+    <string name="calendar_empty">No hay fines de semana abiertos ahora mismo.</string>
+    <string name="calendar_closed">Cerrado</string>
+    <string name="calendar_full">Completo</string>
+    <plurals name="calendar_free">
+        <item quantity="one">%d libre</item>
+        <item quantity="other">%d libres</item>
+    </plurals>
+
+    <!-- Avisos -->
+    <string name="notify_channel">Reservas</string>
+
     <!-- Errores -->
     <string name="error_empty_fields">Rellena todos los campos obligatorios.</string>
     <string name="error_passwords_dont_match">Las contraseñas no coinciden.</string>

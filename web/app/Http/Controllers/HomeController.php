@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\ContactMessage;
 use App\Models\Motorbike;
+use App\Services\AvailabilityService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -36,6 +37,12 @@ class HomeController extends Controller
     public function ubicacion(): View
     {
         return view('public.ubicacion', ['tracks' => config('motocross.public_tracks', [])]);
+    }
+
+    /** Calendario de ocupación de los próximos fines de semana. */
+    public function calendario(AvailabilityService $availability): View
+    {
+        return view('public.calendario', $availability->calendar());
     }
 
     /** Vuelta de Stripe cuando se pagó desde la app. */

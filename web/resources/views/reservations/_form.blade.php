@@ -2,8 +2,8 @@
      $motorbikes, $slotTimes, $price, $depositPercent y $maxAdvanceDays. --}}
 @php
     $r = $reservation ?? null;
-    $selDate = old('reservation_date', $r?->reservation_date?->format('Y-m-d'));
-    $selTime = old('reservation_time', $r?->reservation_time);
+    $selDate = old('reservation_date', $r?->reservation_date?->format('Y-m-d') ?? request('date'));
+    $selTime = old('reservation_time', $r?->reservation_time ?? request('time'));
     $selMotorbike = old('motorbike_id', $r?->motorbike_id);
     $selType = old('payment_type', $r?->payment_type ?? 'deposit');
     $minDate = \Illuminate\Support\Carbon::today()->toDateString();

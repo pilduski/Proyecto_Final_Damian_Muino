@@ -39,4 +39,10 @@ class AvailabilityController extends Controller
             'available_motorbikes' => MotorbikeResource::collection($result['available_motorbikes']),
         ]);
     }
+
+    /** GET /api/calendar: ocupación de los próximos fines de semana. */
+    public function calendar(AvailabilityService $availability): JsonResponse
+    {
+        return $this->ok($availability->calendar());
+    }
 }

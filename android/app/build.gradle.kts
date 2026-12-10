@@ -103,6 +103,9 @@ dependencies {
     // Coil para las fotos
     implementation("io.coil-kt:coil:2.7.0")
 
+    // WorkManager para los avisos de las reservas
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
+
     // Tests
     testImplementation("junit:junit:4.13.2")
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
