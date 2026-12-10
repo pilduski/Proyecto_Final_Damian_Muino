@@ -23,7 +23,7 @@
             <a href="{{ route('reservas.index') }}" style="color:#E55A00">Mis reservas</a>.</p>
         <p style="margin:18px 0 0;font-size:13px;color:#666">¿Dudas? Responde a este correo o escríbenos a {{ config('motocross.contact_email') }}.</p>
     </td></tr>
-    <tr><td style="background:#f9f9f9;padding:14px 28px;font-size:11px;color:#888">Motos para disfrutar · {{ config('app.url') }} · Proyecto académico: los pagos son simulados.</td></tr>
+    <tr><td style="background:#f9f9f9;padding:14px 28px;font-size:11px;color:#888">Motos para disfrutar · {{ config('app.url') }} · Proyecto académico: {{ config('motocross.payment_driver') === 'stripe' ? 'los pagos son de prueba, sin cobros reales' : 'los pagos son simulados' }}.</td></tr>
 </table>
 </td></tr>
 </table>

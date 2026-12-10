@@ -39,8 +39,14 @@
                 </div>
             @endforeach
 
+            @php $support = config('motocross.pilot_support'); @endphp
             <h3 class="mt-2">Atención al piloto</h3>
-            <p>Sábados y domingos de 9:30 a 14:00.</p>
+            <p class="support">
+                {{ $support['hours'] }}, en la {{ \Illuminate\Support\Str::lcfirst($support['place']) }}.<br>
+                Teléfono: <a href="tel:{{ str_replace(' ', '', $support['phone']) }}">{{ $support['phone'] }}</a><br>
+                Email: <a href="mailto:{{ $support['email'] }}">{{ $support['email'] }}</a><br>
+                <span class="text-muted">{{ $support['weekdays'] }}.</span>
+            </p>
         </div>
 
         <div class="panel">

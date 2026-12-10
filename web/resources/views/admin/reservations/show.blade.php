@@ -24,7 +24,7 @@
         </div>
 
         <div class="panel">
-            <h2>Pagos simulados</h2>
+            <h2>Pagos</h2>
             @forelse ($reservation->payments as $p)
                 <p class="mb-2">
                     <span class="badge badge-info">{{ $p->status }}</span>

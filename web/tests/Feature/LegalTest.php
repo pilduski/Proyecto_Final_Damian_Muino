@@ -88,4 +88,17 @@ class LegalTest extends TestCase
         config(['motocross.home_video.youtube_id' => '']);
         $this->get('/')->assertDontSee('youtube-nocookie.com', false);
     }
+
+    public function test_atencion_al_piloto_y_texto_de_los_pagos(): void
+    {
+        $this->get('/ubicacion')->assertOk()
+            ->assertSee('Atención al piloto')
+            ->assertSee('mailto:pilotos@exileware.com', false)
+            ->assertSee('tel:951000000', false);
+
+        config(['motocross.payment_driver' => 'stripe']);
+        $this->get('/')->assertSee('Stripe en modo pruebas')->assertDontSee('Los pagos son simulados');
+        config(['motocross.payment_driver' => 'mock']);
+        $this->get('/')->assertSee('Los pagos son simulados');
+    }
 }

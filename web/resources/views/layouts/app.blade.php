@@ -98,7 +98,7 @@
     <footer class="footer">
         <div class="container">
             <strong>Motos para disfrutar</strong> — Pista de motocross · Tandas los fines de semana.<br>
-            <span class="text-muted">Proyecto académico. Los pagos son simulados.</span><br>
+            <span class="text-muted">Proyecto académico. {{ config('motocross.payment_driver') === 'stripe' ? 'Los pagos son de prueba (Stripe en modo pruebas), sin cobros reales.' : 'Los pagos son simulados.' }}</span><br>
             <span class="footer-links">
                 <a href="{{ route('aviso-legal') }}">Aviso legal</a> ·
                 <a href="{{ route('privacidad') }}">Privacidad</a> ·

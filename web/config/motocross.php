@@ -55,6 +55,16 @@ return [
         'updated' => '10 de diciembre de 2026',
     ],
 
+    // Atención al piloto en la página de Ubicación. Teléfono ficticio (proyecto académico);
+    // pilotos@exileware.com es un alias del buzón de reservas.
+    'pilot_support' => [
+        'phone' => env('PILOT_SUPPORT_PHONE', '951 000 000'),
+        'email' => env('PILOT_SUPPORT_EMAIL', 'pilotos@exileware.com'),
+        'hours' => 'Sábados y domingos de 9:30 a 14:00',
+        'weekdays' => 'De lunes a viernes, por email; respondemos en 24 horas',
+        'place' => 'Caseta de la entrada de la pista',
+    ],
+
     // Buzón que envía las confirmaciones y recibe el formulario de contacto.
     'contact_email' => env('CONTACT_EMAIL', 'reservas@exileware.com'),
 

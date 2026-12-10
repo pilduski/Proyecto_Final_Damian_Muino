@@ -20,4 +20,4 @@ Puedes editar o cancelar la reserva en: {!! route('reservas.index') !!}
 
 --
 Motos para disfrutar · {!! config('app.url') !!}
-Proyecto académico: los pagos son simulados.
+Proyecto académico: {{ config('motocross.payment_driver') === 'stripe' ? 'los pagos son de prueba, sin cobros reales' : 'los pagos son simulados' }}.
