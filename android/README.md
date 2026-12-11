@@ -43,6 +43,6 @@ La APK se publica en la web como `web/public/downloads/motos-app.apk`; la portad
 ./gradlew testDebugUnitTest
 ```
 
-14 tests unitarios que no necesitan emulador. Usan MockWebServer como servidor falso para probar los repositorios (reservas, motos, pago y cancelación), los errores de la API y el ViewModel de reservas.
+18 tests unitarios que no necesitan emulador. Usan MockWebServer como servidor falso para probar los repositorios (reservas, motos, calendario, pago y cancelación), los errores de la API, el ViewModel de reservas y cuándo toca cada aviso.
 
 Necesita Android 8.0 o superior.
